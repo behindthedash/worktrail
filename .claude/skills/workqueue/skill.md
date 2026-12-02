@@ -85,9 +85,11 @@ move-a-brief mechanism never diverges between callers.
   `kind: "needs-tasks"` and `"<repo>:spec:<spec>"`. `_normalize_tasks_brief_kwargs` writes a
   Route-C `planning-only` brief whose focus names
   `worktrail-normalize-openspec-task-ids` and explicitly forbids running spec-to-tasks or
-  changing task wording — id normalization only. That CLI refuses an id-like but untrackable
-  line (`3.1A`, `3.1.2`): it exits 2 with a line-numbered error and writes nothing, so the
-  brief must surface the ambiguity rather than expect a rewrite.
+  changing task wording — id normalization only. That CLI refuses an unmatched grouped
+  top-level checkbox whose text starts with an id-like shape (`3.1A`, `3.1.2`): it prints a
+  line-numbered error to stderr and exits 2 without writing, in both default and `--check`
+  modes; a checkbox before any group heading has no group to scope an id to and is left
+  untouched.
 - **`--duplicate-of BRIEF-ID` stamps `duplicate-of:` frontmatter and waives the
   consolidation-evidence gate** — a consolidated batch closed as a duplicate has its sub-items
   carried by the surviving brief, not shipped by this one; `done()` appends a
