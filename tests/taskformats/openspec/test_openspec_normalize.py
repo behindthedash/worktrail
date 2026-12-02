@@ -31,6 +31,62 @@ def test_leaves_ungrouped_checkboxes_unchanged_and_is_idempotent():
     assert normalize_untrackable_task_ids(normalized) == normalized
 
 
+def test_letter_suffixed_group_with_no_existing_ids_starts_at_one():
+    text = "## 3A. Extended\n- [ ] first\n- [ ] second\n"
+    assert normalize_untrackable_task_ids(text) == (
+        "## 3A. Extended\n- [ ] 3A.1 first\n- [ ] 3A.2 second\n"
+    )
+
+
+def test_letter_suffixed_group_continues_above_existing_ids_without_renumbering():
+    text = (
+        "## 3A. Extended\n"
+        "- [ ] 3A.2 existing\n"
+        "- [ ] 3A.7 also existing\n"
+        "- [ ] missing\n"
+    )
+    assert normalize_untrackable_task_ids(text) == (
+        "## 3A. Extended\n"
+        "- [ ] 3A.2 existing\n"
+        "- [ ] 3A.7 also existing\n"
+        "- [ ] 3A.8 missing\n"
+    )
+
+
+def test_fully_letter_suffixed_file_normalizes_to_itself():
+    text = (
+        "## 1A. Extension\n- [ ] 1A.1 first\n- [x] 1A.2 second\n"
+        "## 3B. More\n- [ ] 3B.10 tenth\n"
+    )
+    assert normalize_untrackable_task_ids(text) == text
+
+
+def test_numeric_and_letter_suffixed_groups_keep_separate_sequences():
+    text = (
+        "## 1. First\n"
+        "- [ ] 1.1 existing\n"
+        "- [ ] missing\n"
+        "## 1A. Extended\n"
+        "- [ ] 1A.1 existing\n"
+        "- [ ] missing too\n"
+    )
+    assert normalize_untrackable_task_ids(text) == (
+        "## 1. First\n"
+        "- [ ] 1.1 existing\n"
+        "- [ ] 1.2 missing\n"
+        "## 1A. Extended\n"
+        "- [ ] 1A.1 existing\n"
+        "- [ ] 1A.2 missing too\n"
+    )
+
+
+def test_letter_suffixed_id_does_not_advance_numeric_group():
+    text = "## 1. First\n- [ ] 1A.1 other group\n- [ ] missing\n"
+    assert normalize_untrackable_task_ids(text) == (
+        "## 1. First\n- [ ] 1A.1 other group\n- [ ] 1.1 missing\n"
+    )
+
+
 def test_cli_default_rewrites_change_directory_and_check_is_read_only(
     tmp_path: Path, capsys
 ):

@@ -27,9 +27,11 @@ def normalize_untrackable_task_ids(text: str) -> str:
             scan_group = heading.group(1)
             continue
         task = TASK_RE.match(body)
-        if task and scan_group and task.group(3).startswith(f"{scan_group}."):
-            suffix = int(task.group(3)[len(scan_group) + 1 :])
-            highest[scan_group] = max(highest.get(scan_group, 0), suffix)
+        if task and scan_group:
+            major, _, suffix_text = task.group(3).partition(".")
+            if major == scan_group:
+                suffix = int(suffix_text)
+                highest[scan_group] = max(highest.get(scan_group, 0), suffix)
 
     group: str | None = None
     next_suffix = dict(highest)
