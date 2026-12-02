@@ -14,24 +14,50 @@ from .schema import GROUP_RE, TASK_RE, parse_tasks_md
 
 CHECKBOX_RE = re.compile(r"^(-\s+\[(?: |x|X)\])(\s*)(.*)$")
 
+# Text that starts like a task id but is not one the grammar can track: the
+# minor component may be non-numeric (`3.1A`) or carry an extra component
+# (`3.1.2`). Rewriting such a line would prepend a second id to text that
+# already looks like one, silently corrupting it.
+ID_LIKE_RE = re.compile(r"^\d+[A-Za-z]?\.\d+")
+
+
+class AmbiguousTaskIdError(ValueError):
+    """A grouped checkbox already starts with id-like text the grammar rejects."""
+
+    def __init__(self, line_number: int, text: str) -> None:
+        self.line_number = line_number
+        self.text = text
+        super().__init__(
+            f"line {line_number}: ambiguous id-like task text: {text.strip()!r}"
+        )
+
 
 def normalize_untrackable_task_ids(text: str) -> str:
-    """Assign stable group-scoped ids, leaving ungrouped checkboxes untouched."""
+    """Assign stable group-scoped ids, leaving ungrouped checkboxes untouched.
+
+    Raises `AmbiguousTaskIdError` before returning anything if a grouped
+    checkbox already starts with id-like text the grammar cannot track.
+    """
     lines = text.splitlines(keepends=True)
     highest: dict[str, int] = {}
     scan_group: str | None = None
-    for line in lines:
+    for number, line in enumerate(lines, start=1):
         body = line.rstrip("\r\n")
         heading = GROUP_RE.match(body)
         if heading:
             scan_group = heading.group(1)
             continue
         task = TASK_RE.match(body)
-        if task and scan_group:
-            major, _, suffix_text = task.group(3).partition(".")
-            if major == scan_group:
-                suffix = int(suffix_text)
-                highest[scan_group] = max(highest.get(scan_group, 0), suffix)
+        if task:
+            if scan_group:
+                major, _, suffix_text = task.group(3).partition(".")
+                if major == scan_group:
+                    suffix = int(suffix_text)
+                    highest[scan_group] = max(highest.get(scan_group, 0), suffix)
+            continue
+        checkbox = CHECKBOX_RE.match(body)
+        if checkbox and scan_group is not None and ID_LIKE_RE.match(checkbox.group(3)):
+            raise AmbiguousTaskIdError(number, body)
 
     group: str | None = None
     next_suffix = dict(highest)
@@ -97,7 +123,11 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     parsed = parse_tasks_md(original)
-    normalized = normalize_untrackable_task_ids(original)
+    try:
+        normalized = normalize_untrackable_task_ids(original)
+    except AmbiguousTaskIdError as exc:
+        print(exc, file=sys.stderr)
+        return 2
     for item in parsed.untrackable:
         print(f"line {item.line_number}: {item.text}")
     if normalized == original:
