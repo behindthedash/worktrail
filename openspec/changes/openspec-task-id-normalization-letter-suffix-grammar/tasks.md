@@ -57,7 +57,7 @@
 
 ## 3. Documentation
 
-- [ ] 3.1 Update the grammar claims the change invalidates: `.claude/skills/worktrail/skill.md`
+- [x] 3.1 Update the grammar claims the change invalidates: `.claude/skills/worktrail/skill.md`
       (the "no `N.M` id" untrackable rule, the "highest existing `N.M`" normalizer rule, and the
       `## N.` group wording) and `.claude/skills/workqueue/skill.md` (the normalize-tasks
       classification) to state the optional single letter suffix on the group component and the
