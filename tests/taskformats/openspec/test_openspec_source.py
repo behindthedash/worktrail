@@ -66,6 +66,57 @@ def test_multi_digit_ids_parse():
     assert [t.id for t in parsed.tasks] == ["2.9", "2.10"]
 
 
+def test_letter_suffixed_group_and_tasks_parse():
+    """A group heading may carry a single letter suffix, and its tasks carry it
+    too: `## 3A.` with `3A.1`/`3A.2` is trackable, not untrackable."""
+    parsed = os_schema.parse_tasks_md(
+        "## 3A. Extended work\n\n- [ ] 3A.1 First extension\n- [ ] 3A.2 Second extension\n"
+    )
+    assert [t.id for t in parsed.tasks] == ["3A.1", "3A.2"]
+    assert [t.group for t in parsed.tasks] == ["3A", "3A"]
+    assert [t.group_title for t in parsed.tasks] == ["Extended work", "Extended work"]
+    assert parsed.untrackable == []
+
+
+MIXED_NUMERIC_AND_LETTER_MD = textwrap.dedent(
+    """\
+    ## 3. Base work
+
+    - [ ] 3.1 First base
+    - [ ] 3.2 Second base
+
+    ## 3A. Extended work
+
+    - [ ] 3A.1 First extension
+    - [ ] 3A.2 Second extension
+    """
+)
+
+
+def test_numeric_and_letter_suffixed_groups_coexist():
+    parsed = os_schema.parse_tasks_md(MIXED_NUMERIC_AND_LETTER_MD)
+    assert [t.id for t in parsed.tasks] == ["3.1", "3.2", "3A.1", "3A.2"]
+    assert [t.group for t in parsed.tasks] == ["3", "3", "3A", "3A"]
+    assert parsed.untrackable == []
+
+
+def test_letter_suffixed_multi_digit_ids_are_not_truncated():
+    """`3A.10` must keep its full id, exactly as `2.10` does for a numeric group."""
+    parsed = os_schema.parse_tasks_md(
+        "## 3A. Big\n\n- [ ] 3A.9 nine\n- [ ] 3A.10 ten\n"
+    )
+    assert [t.id for t in parsed.tasks] == ["3A.9", "3A.10"]
+
+
+def test_letter_suffix_on_the_minor_component_is_untrackable():
+    """Only the group component may carry a letter: `3.1A` has no trackable id
+    and must surface as untrackable rather than parse as a truncated `3.1`."""
+    parsed = os_schema.parse_tasks_md("## 3. G\n\n- [ ] 3.1A alpha\n- [ ] 3.1 fine\n")
+    assert [t.id for t in parsed.tasks] == ["3.1"]
+    assert [item.text for item in parsed.untrackable] == ["- [ ] 3.1A alpha"]
+    assert any("not trackable" in w for w in parsed.warnings)
+
+
 def test_untrackable_checkbox_is_warned_not_dropped_silently():
     """OpenSpec's own tracker ignores a checkbox with no `N.M` id. Silently
     matching that behavior would leave an author with a task that never runs and
@@ -120,6 +171,21 @@ def test_load_makes_tasks_sequential_within_a_group_and_groups_independent(tmp_p
     assert by_id["2.2"]["deps"] == ["2.1"]
 
 
+def test_load_chains_letter_suffixed_group_while_numeric_group_stays_independent(
+    tmp_path,
+):
+    """`3A` is its own group: `3A.2` chains on `3A.1`, and neither group's chain
+    leaks into the other despite the shared numeric prefix."""
+    _, tasks = OpenSpecTaskSource(
+        _change(tmp_path, tasks=MIXED_NUMERIC_AND_LETTER_MD)
+    ).load("add-export")
+    by_id = {t["id"]: t for t in tasks}
+    assert by_id["3.1"]["deps"] == []
+    assert by_id["3.2"]["deps"] == ["3.1"]
+    assert by_id["3A.1"]["deps"] == []
+    assert by_id["3A.2"]["deps"] == ["3A.1"]
+
+
 def test_load_declares_no_file_scope(tmp_path):
     """Inventing a file scope would be worse than declaring none: an empty set
     reads as 'collides with nothing' to runnable_frontier(), so a guess would
@@ -154,6 +220,28 @@ def test_load_carries_declared_files_into_task_dict(tmp_path):
     assert by_id["1.1"]["files"] == ["src/export/__init__.py", "src/export/csv.py"]
     # a task with no continuation line still carries an empty list
     assert by_id["1.2"]["files"] == []
+
+
+LETTER_SUFFIXED_FILES_MD = textwrap.dedent(
+    """\
+    ## 3A. Extended work
+
+    - [ ] 3A.1 First extension
+      files: src/ext.py, tests/test_ext.py
+    - [ ] 3A.2 Second extension
+    """
+)
+
+
+def test_files_continuation_still_attaches_to_a_letter_suffixed_task(tmp_path):
+    """Continuation-line parsing inherits the id grammar: an indented `files:`
+    under `3A.1` attaches to it, and the next `3A.2` line ends the window."""
+    _, tasks = OpenSpecTaskSource(
+        _change(tmp_path, tasks=LETTER_SUFFIXED_FILES_MD)
+    ).load("add-export")
+    by_id = {t["id"]: t for t in tasks}
+    assert by_id["3A.1"]["files"] == ["src/ext.py", "tests/test_ext.py"]
+    assert by_id["3A.2"]["files"] == []
 
 
 NO_PATHS_DECLARED_MD = textwrap.dedent(
@@ -259,6 +347,20 @@ def test_mark_status_ticks_only_the_named_task(tmp_path):
     text = (root / "openspec/changes/add-export/tasks.md").read_text()
     assert "- [x] 1.1 Create export module structure" in text
     assert "- [ ] 1.2 Add CSV encoder dependency" in text  # untouched
+
+
+def test_mark_status_ticks_exactly_the_letter_suffixed_line(tmp_path):
+    root = _change(tmp_path, tasks=MIXED_NUMERIC_AND_LETTER_MD)
+    p = root / "openspec/changes/add-export/tasks.md"
+    before = p.read_text()
+    src = OpenSpecTaskSource(root)
+    assert src.mark_status("3A.1", "completed", spec_ref="add-export") is True
+    after = p.read_text()
+    assert sum(1 for a, b in zip(before, after) if a != b) == 1
+    assert "- [x] 3A.1 First extension" in after
+    assert "- [ ] 3A.2 Second extension" in after
+    assert "- [ ] 3.1 First base" in after
+    assert "- [ ] 3.2 Second base" in after
 
 
 def test_mark_status_is_idempotent_and_reports_no_change(tmp_path):
