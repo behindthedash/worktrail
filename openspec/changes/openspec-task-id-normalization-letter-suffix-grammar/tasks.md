@@ -1,6 +1,6 @@
 ## 1. Canonical grammar and normalizer
 
-- [ ] 1.1 In `src/worktrail/taskformats/openspec/schema.py`, extend the OpenSpec task model:
+- [x] 1.1 In `src/worktrail/taskformats/openspec/schema.py`, extend the OpenSpec task model:
       define one local group-component fragment (`\d+[A-Za-z]?`) and use it in both `GROUP_RE`
       (heading `## <group>. <title>`) and `TASK_RE`'s id group (`<group>.<digits>`), so
       `## 3A.` and `3A.1` are trackable and `3A.10` is not truncated. Keep the minor component
