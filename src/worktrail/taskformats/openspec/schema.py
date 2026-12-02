@@ -34,10 +34,15 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
-# `## 1. Setup` / `## 12. Core Implementation`
-GROUP_RE = re.compile(r"^##\s+(\d+)\.\s*(.*?)\s*$")
-# `- [ ] 1.1 Create module` / `- [x] 2.10 Wire endpoint`
-TASK_RE = re.compile(r"^(\s*)-\s+\[( |x|X)\]\s+(\d+\.\d+)\s+(.*?)\s*$")
+# A group component: digits with an optional single letter suffix (`3`, `3A`).
+# Shared so a `## 3A.` heading and its `3A.1` task ids stay in lockstep; the
+# minor component stays strictly numeric, so `3.1A` is not a trackable id.
+_GROUP_COMPONENT = r"\d+[A-Za-z]?"
+
+# `## 1. Setup` / `## 3A. Extra Tasks` / `## 12. Core Implementation`
+GROUP_RE = re.compile(rf"^##\s+({_GROUP_COMPONENT})\.\s*(.*?)\s*$")
+# `- [ ] 1.1 Create module` / `- [x] 3A.10 Wire endpoint`
+TASK_RE = re.compile(rf"^(\s*)-\s+\[( |x|X)\]\s+({_GROUP_COMPONENT}\.\d+)\s+(.*?)\s*$")
 
 STATUS_PENDING = "pending"
 STATUS_COMPLETED = "completed"
