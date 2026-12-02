@@ -16,7 +16,7 @@
       `mark_status("3A.1", "completed")` ticks exactly that line.
       files: src/worktrail/taskformats/openspec/schema.py tests/taskformats/openspec/test_openspec_source.py
 
-- [ ] 1.2 In `src/worktrail/taskformats/openspec/normalize.py`, make the highest-suffix scan
+- [x] 1.2 In `src/worktrail/taskformats/openspec/normalize.py`, make the highest-suffix scan
       split each matching id at its dot and compare the major component to the enclosing group,
       replacing the prefix-slice check, so `3A.1` advances group `3A` and does not advance group
       `3`. Assigned ids must preserve the heading's exact group text (`3A.3` under `## 3A.`)
@@ -29,7 +29,7 @@
       idempotence tests remain green.
       files: src/worktrail/taskformats/openspec/normalize.py tests/taskformats/openspec/test_openspec_normalize.py
 
-- [ ] 1.3 In `src/worktrail/taskformats/openspec/normalize.py`, add `AmbiguousTaskIdError` and an
+- [x] 1.3 In `src/worktrail/taskformats/openspec/normalize.py`, add `AmbiguousTaskIdError` and an
       id-like check (`^\d+[A-Za-z]?\.\d+`) for top-level grouped checkboxes the normalizer would
       otherwise rewrite; raise before producing any output. In `main()`, catch it, print a
       line-numbered error to stderr, and return 2 without calling `_atomic_write`, in both
