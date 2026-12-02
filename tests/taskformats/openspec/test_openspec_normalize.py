@@ -102,19 +102,21 @@ def test_cli_refuses_ambiguous_id_like_text_without_writing(
     tmp_path: Path, capsys, ambiguous
 ):
     tasks = tmp_path / "tasks.md"
-    original = f"## 3. Group\n- [ ] {ambiguous}\n"
-    tasks.write_text(original, encoding="utf-8")
+    # CRLF bytes: `read_text()` translates CRLF to LF, so it would hide a
+    # rewrite that only changed line endings. Compare the raw bytes instead.
+    original = f"## 3. Group\r\n- [ ] {ambiguous}\r\n".encode()
+    tasks.write_bytes(original)
     assert main([str(tasks)]) == 2
-    assert tasks.read_text(encoding="utf-8") == original
+    assert tasks.read_bytes() == original
     assert "line 2" in capsys.readouterr().err
 
 
 def test_cli_check_refuses_ambiguous_id_like_text(tmp_path: Path, capsys):
     tasks = tmp_path / "tasks.md"
-    original = "## 3. Group\n- [ ] 3.1A gamma\n"
-    tasks.write_text(original, encoding="utf-8")
+    original = b"## 3. Group\r\n- [ ] 3.1A gamma\r\n"
+    tasks.write_bytes(original)
     assert main([str(tasks), "--check"]) == 2
-    assert tasks.read_text(encoding="utf-8") == original
+    assert tasks.read_bytes() == original
     assert "line 2" in capsys.readouterr().err
 
 
@@ -122,10 +124,10 @@ def test_cli_does_not_write_fixable_sibling_when_ambiguous_line_present(
     tmp_path: Path,
 ):
     tasks = tmp_path / "tasks.md"
-    original = "## 3. Group\n- [ ] fixable\n- [ ] 3.1.2 nested\n"
-    tasks.write_text(original, encoding="utf-8")
+    original = b"## 3. Group\r\n- [ ] fixable\r\n- [ ] 3.1.2 nested\r\n"
+    tasks.write_bytes(original)
     assert main([str(tasks)]) == 2
-    assert tasks.read_text(encoding="utf-8") == original
+    assert tasks.read_bytes() == original
 
 
 def test_letter_suffixed_id_does_not_trigger_refusal(tmp_path: Path):
