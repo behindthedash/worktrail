@@ -171,18 +171,18 @@ schedulable plan, fanning work out across git worktrees, and handing finished wo
   (`taskformats/openspec/normalize.py` `normalize_untrackable_task_ids`): each unmatched
   top-level checkbox whose text does not begin with an id-like shape takes the next suffix
   above the highest existing `<group>.<digits>` id in its enclosing `## <group>.` group — the
-  group is the heading's exact text, digits with an optional single trailing letter — so
-  `1.4` stays `1.4`, a missing id becomes `1.5`, and `3A.1` advances group `3A` only, never
-  numeric group `3`; checkbox state (`[ ]`/`[x]`), indented `files:`/`depends:` continuation
-  lines, and CRLF endings are preserved. An unmatched grouped checkbox whose text starts with
-  an id-like shape (`^\d+[A-Za-z]?\.\d+`, e.g. `3.1A` or `3.1.2`) is refused, not rewritten:
-  `normalize_untrackable_task_ids` raises `AmbiguousTaskIdError` before producing output, and
-  the CLI prints a line-numbered error to stderr and exits 2 without writing, in both default
-  and `--check` modes. Checkboxes that appear before any group heading are left untouched
-  (there is no group to scope an id to) and a second run is a no-op. The CLI accepts a change
-  directory or `tasks.md`, rewrites atomically (temp file + `os.replace`, original mode
-  preserved, fsync), `--check` is read-only and exits 1 when normalization is needed, and
-  read/write failures exit 2.
+  group is the exact id before the heading's dot, digits with an optional single trailing
+  letter — so `1.4` stays `1.4`, a missing id becomes `1.5`, and `3A.1` advances group `3A`
+  only, never numeric group `3`; checkbox state (`[ ]`/`[x]`), indented `files:`/`depends:`
+  continuation lines, and CRLF endings are preserved. An unmatched grouped top-level checkbox
+  whose text starts with an id-like shape (`^\d+[A-Za-z]?\.\d+`, e.g. `3.1A` or `3.1.2`) is
+  refused, not rewritten: `normalize_untrackable_task_ids` raises `AmbiguousTaskIdError` before
+  producing output, and the CLI prints a line-numbered error to stderr and exits 2 without
+  writing, in both default and `--check` modes. Checkboxes that appear before any group heading
+  are left untouched (there is no group to scope an id to) and a second run is a no-op. The CLI
+  accepts a change directory or `tasks.md`, rewrites atomically (temp file + `os.replace`,
+  original mode preserved, fsync), `--check` is read-only and exits 1 when normalization is
+  needed, and read/write failures exit 2.
 - **A timed-out review/ci-fix worker's uncommitted work is salvaged, not discarded**
   (`verify.Verifier._salvage_uncommitted`): tracked modifications only (`git add -u`), committed
   and pushed to the group branch before the strike is counted; a salvage failure never masks the
