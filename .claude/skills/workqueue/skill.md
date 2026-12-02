@@ -76,12 +76,18 @@ move-a-brief mechanism never diverges between callers.
   apply (live 2026-09-02: the first unattended intake-triage pass rolled back 9 of 27 verdicts on it).
 - **A spec whose `tasks.md` has untrackable top-level checkboxes seeds a `normalize-tasks`
   brief ahead of every `needs-tasks` finding.** `seed_backlog.find_needs_tasks_specs()`
-  classifies the dashboard row's `untrackable_task_checkboxes` count: non-zero produces
-  `kind: "normalize-tasks"` with `seed_key "<repo>:normalize:<spec>"`, and all such findings are
-  returned before the ordinary `needs-tasks` ones; zero keeps `kind: "needs-tasks"` and
-  `"<repo>:spec:<spec>"`. `_normalize_tasks_brief_kwargs` writes a Route-C `planning-only` brief
-  whose focus names `worktrail-normalize-openspec-task-ids` and explicitly forbids running
-  spec-to-tasks or changing task wording — id normalization only.
+  classifies the dashboard row's `untrackable_task_checkboxes` count, which comes from the
+  shared parser grammar: a trackable id is `<group>.<digits>` with an optional single letter
+  suffix on the group component, so `3A.1` is trackable and cannot trigger a `normalize-tasks`
+  brief, while the minor component never takes a letter and `3.1A` stays untrackable. Non-zero
+  produces `kind: "normalize-tasks"` with `seed_key "<repo>:normalize:<spec>"`, and all such
+  findings are returned before the ordinary `needs-tasks` ones; zero keeps
+  `kind: "needs-tasks"` and `"<repo>:spec:<spec>"`. `_normalize_tasks_brief_kwargs` writes a
+  Route-C `planning-only` brief whose focus names
+  `worktrail-normalize-openspec-task-ids` and explicitly forbids running spec-to-tasks or
+  changing task wording — id normalization only. That CLI refuses an id-like but untrackable
+  line (`3.1A`, `3.1.2`): it exits 2 with a line-numbered error and writes nothing, so the
+  brief must surface the ambiguity rather than expect a rewrite.
 - **`--duplicate-of BRIEF-ID` stamps `duplicate-of:` frontmatter and waives the
   consolidation-evidence gate** — a consolidated batch closed as a duplicate has its sub-items
   carried by the surviving brief, not shipped by this one; `done()` appends a

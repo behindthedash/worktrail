@@ -154,8 +154,10 @@ schedulable plan, fanning work out across git worktrees, and handing finished wo
   existing modules. Devkit `TASK-NNN.md` tasks keep the "possibly already implemented" WARN. The
   WARN false-fired (exit 1) on every unattended launch touching existing files on 2026-09-02.
 - **Untrackable OpenSpec checkboxes are recorded, never just warned about**
-  (`taskformats/openspec/schema.py` `parse_tasks_md`): a **top-level** `- [ ]`/`- [x]` line with
-  no `N.M` id is appended to `ParsedTasks.untrackable` as
+  (`taskformats/openspec/schema.py` `parse_tasks_md`): a task id is `<group>.<digits>`, where
+  the group component is digits with an optional single trailing letter (`3A.1`, `3A.10`) and
+  the minor component stays numeric (`3.1A` is not trackable). A **top-level** `- [ ]`/`- [x]`
+  line with no such id is appended to `ParsedTasks.untrackable` as
   `UntrackableCheckbox(line_number, text)` (1-based line number) and still produces the existing
   "not trackable" warning. Indented checkboxes are tolerated sub-items — not tasks, not
   warnings, not untrackable. OpenSpec's own tracker silently drops id-less lines, so this list
@@ -167,14 +169,20 @@ schedulable plan, fanning work out across git worktrees, and handing finished wo
   `untrackable_task_checkboxes`. A clean change keeps its existing stage and reports `0`.
 - **`worktrail-normalize-openspec-task-ids` assigns group-scoped ids without renumbering**
   (`taskformats/openspec/normalize.py` `normalize_untrackable_task_ids`): each unmatched
-  top-level checkbox takes the next suffix above the highest existing `N.M` in its enclosing
-  `## N.` group, so `1.4` stays `1.4` and a missing id becomes `1.5`; checkbox state
-  (`[ ]`/`[x]`), indented `files:`/`depends:` continuation lines, and CRLF endings are
-  preserved. Checkboxes that appear before any group heading are left untouched (there is no
-  group to scope an id to) and a second run is a no-op. The CLI accepts a change directory or
-  `tasks.md`, rewrites atomically (temp file + `os.replace`, original mode preserved, fsync),
-  `--check` is read-only and exits 1 when normalization is needed, and read/write failures
-  exit 2.
+  top-level checkbox whose text does not begin with an id-like shape takes the next suffix
+  above the highest existing `<group>.<digits>` id in its enclosing `## <group>.` group — the
+  group is the heading's exact text, digits with an optional single trailing letter — so
+  `1.4` stays `1.4`, a missing id becomes `1.5`, and `3A.1` advances group `3A` only, never
+  numeric group `3`; checkbox state (`[ ]`/`[x]`), indented `files:`/`depends:` continuation
+  lines, and CRLF endings are preserved. An unmatched grouped checkbox whose text starts with
+  an id-like shape (`^\d+[A-Za-z]?\.\d+`, e.g. `3.1A` or `3.1.2`) is refused, not rewritten:
+  `normalize_untrackable_task_ids` raises `AmbiguousTaskIdError` before producing output, and
+  the CLI prints a line-numbered error to stderr and exits 2 without writing, in both default
+  and `--check` modes. Checkboxes that appear before any group heading are left untouched
+  (there is no group to scope an id to) and a second run is a no-op. The CLI accepts a change
+  directory or `tasks.md`, rewrites atomically (temp file + `os.replace`, original mode
+  preserved, fsync), `--check` is read-only and exits 1 when normalization is needed, and
+  read/write failures exit 2.
 - **A timed-out review/ci-fix worker's uncommitted work is salvaged, not discarded**
   (`verify.Verifier._salvage_uncommitted`): tracked modifications only (`git add -u`), committed
   and pushed to the group branch before the strike is counted; a salvage failure never masks the
