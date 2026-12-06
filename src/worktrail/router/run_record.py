@@ -39,6 +39,9 @@ finish PATH --status completed_pr_open [--pr URL] [--merge-result ...]
             `claim --remote`, also best-effort deletes the remote claim ref
             on `origin` (failure here never affects `finish`'s exit code or
             JSON output; the claim just expires via its own TTL instead).
+            After saving the terminal record, reconciles consumed queue briefs
+            best-effort and reports outcomes to stderr; failures do not change
+            the exit code or JSON output.
             Also applies the `go:risk-*` PR label correction
             (`pr_labels.ensure_pr_risk_label`) whenever the record carries a
             `pull_request`, unconditional on route or completion state --
@@ -1238,6 +1241,42 @@ def _enforce_merge_state_gate(
         )
 
 
+def _reconcile_consumed_briefs(path: Path, record: dict[str, Any]) -> None:
+    """Best-effort queue reconciliation after the terminal record is durable."""
+    try:
+        from ..workqueue import work_queue
+        from . import classifier_coverage
+
+        ids, diagnostics = classifier_coverage._consumed_ids(
+            record.get("handoffs_consumed")
+        )
+        for diagnostic in diagnostics:
+            print(
+                f"warning: run_record: malformed handoffs_consumed: {diagnostic}",
+                file=sys.stderr,
+            )
+        if not ids:
+            return
+        report = work_queue.reconcile_terminal_run(
+            ids,
+            record["final_status"],
+            path,
+            record["run_id"],
+            record.get("dispatch_id"),
+        )
+        for category in ("closed", "released", "skipped", "failed"):
+            for outcome in report[category]:
+                if isinstance(outcome, dict):
+                    detail = f"{outcome['id']}: {outcome['reason']}"
+                else:
+                    detail = outcome
+                print(f"run_record: brief {category}: {detail}", file=sys.stderr)
+    except Exception as exc:  # noqa: BLE001 -- terminal record is already durable
+        print(
+            f"warning: run_record: brief reconciliation failed: {exc}", file=sys.stderr
+        )
+
+
 def cmd_finish(args: argparse.Namespace) -> int:
     if args.status not in COMPLETION_STATES:
         raise SystemExit(
@@ -1290,6 +1329,7 @@ def cmd_finish(args: argparse.Namespace) -> int:
     if args.merge_result:
         record["merge_result"] = args.merge_result
     _save(path, record)
+    _reconcile_consumed_briefs(path, record)
     pr_url = record.get("pull_request")
     if pr_url:
         # Code-enforced, not agent-narrated: every finish carrying a PR gets

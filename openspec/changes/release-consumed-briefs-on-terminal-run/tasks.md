@@ -28,7 +28,7 @@
       picked and reported; and a repeat invocation mutating nothing (idempotence).
       files: src/worktrail/workqueue/work_queue.py tests/workqueue/test_work_queue.py
 
-- [ ] 1.2 In `src/worktrail/router/run_record.py`, call the reconciliation helper from
+- [x] 1.2 In `src/worktrail/router/run_record.py`, call the reconciliation helper from
       `cmd_finish` after `_save` has written the terminal state, so the run-evidenced closure
       verifies a record that is already `status: done` with its `final_status` and
       `pull_request`. Normalize `handoffs_consumed` through the existing

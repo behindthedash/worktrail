@@ -4236,3 +4236,99 @@ class TestManagedCodexAttestation(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
+
+
+def test_finish_reconciles_consumed_briefs(tmp_path, monkeypatch, capsys):
+    from worktrail.workqueue import work_queue
+
+    monkeypatch.setenv("WORK_QUEUE_DIR", str(tmp_path / "queue-root"))
+    queue = work_queue.queue_dir()
+    queue.mkdir(parents=True)
+
+    def claim(ident, owner="dispatch"):
+        (queue / f"{ident}.md").write_text(
+            f"---\nid: {ident}\nstatus: queued\nfocus: test\n---\n\nTest\n"
+        )
+        assert work_queue.claim(ident, by=owner)["status"] == "claimed"
+        return work_queue.picked_dir() / f"{ident}.md"
+
+    def finish(ident, status, *, owner="dispatch", scalar=None, pr=False):
+        path = claim(ident, owner)
+        run = _start(str(tmp_path / ident), dispatch_id="dispatch")
+        if scalar is None:
+            main(["set-list", run["path"], "handoffs_consumed", ident])
+        else:
+            main(["set", run["path"], "handoffs_consumed", scalar])
+        args = ["finish", run["path"], "--status", status]
+        if pr:
+            _complete_scope_review(run["path"])
+            args += ["--pr", "https://github.com/x/y/pull/1"]
+        capsys.readouterr()
+        assert main(args) == 0
+        return path, run, capsys.readouterr()
+
+    path, run, output = finish("failed", "failed_recoverable")
+    assert not path.exists()
+    assert "released-at" in work_queue._read_frontmatter(queue / "failed.md")
+    assert "brief released: failed" in output.err
+    assert json.loads(output.out) == {
+        "final_status": "failed_recoverable",
+        "path": run["path"],
+    }
+
+    with (
+        patch("worktrail.router.run_record._enforce_merge_state_gate"),
+        patch("worktrail.router.run_record._enforce_review_thread_gate"),
+        patch("worktrail.router.pr_labels.ensure_pr_risk_label"),
+    ):
+        path, _, output = finish("merged", "completed_and_merged", pr=True)
+    assert work_queue._read_frontmatter(path)["status"] == "done"
+    assert "brief closed: merged" in output.err
+
+    path, _, output = finish("foreign", "failed_recoverable", owner="foreign")
+    assert path.exists()
+    assert "brief skipped: foreign: claim is live" in output.err
+
+    path, _, output = finish("malformed", "failed_recoverable", scalar='["malformed"]')
+    assert path.exists()
+    assert "malformed handoffs_consumed" in output.err
+
+    path = claim("done")
+    work_queue._set_fm_fields(path, {"status": "done"})
+    before = path.read_bytes()
+    run = _start(str(tmp_path / "done"), dispatch_id="dispatch")
+    main(["set-list", run["path"], "handoffs_consumed", "done"])
+    capsys.readouterr()
+    assert main(["finish", run["path"], "--status", "failed_recoverable"]) == 0
+    assert path.read_bytes() == before
+    assert "brief skipped: done: not picked" in capsys.readouterr().err
+
+
+def test_finish_queue_failure_and_empty_stdout(tmp_path, monkeypatch, capsys):
+    from worktrail.workqueue import work_queue
+
+    monkeypatch.setenv("WORK_QUEUE_DIR", str(tmp_path / "queue-root"))
+    run = _start(str(tmp_path / "failure"), dispatch_id="dispatch")
+    main(["set-list", run["path"], "handoffs_consumed", "brief"])
+    monkeypatch.setattr(
+        work_queue,
+        "picked_dir",
+        lambda: (_ for _ in ()).throw(OSError("queue unavailable")),
+    )
+    capsys.readouterr()
+    assert main(["finish", run["path"], "--status", "failed_recoverable"]) == 0
+    output = capsys.readouterr()
+    assert "queue unavailable" in output.err
+    assert _load(Path(run["path"]))["status"] == "done"
+    assert json.loads(output.out)["final_status"] == "failed_recoverable"
+
+    empty = _start(str(tmp_path / "empty"))
+    capsys.readouterr()
+    assert main(["finish", empty["path"], "--status", "investigation_complete"]) == 0
+    output = capsys.readouterr()
+    assert (
+        output.out
+        == json.dumps({"final_status": "investigation_complete", "path": empty["path"]})
+        + "\n"
+    )
+    assert output.err == ""
