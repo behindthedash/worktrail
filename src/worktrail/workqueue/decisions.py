@@ -351,6 +351,8 @@ def ask(
     resolved record reports "already-resolved" without recreating (supersede
     it explicitly when circumstances genuinely changed). The result carries
     the versioned envelope under `"envelope"` either way.
+    When `run_record` is supplied, stamp its pending-decisions audit list
+    with the asked hop and return the event result as `run_record_event`.
     """
     question = _require(question, "question")
     background = _require(background, "background")
@@ -516,6 +518,15 @@ def ask(
                         f"release it manually with `worktrail-work-queue "
                         f"release`"
                     )
+    if run_record:
+        from ..router.run_record import record_decision_event
+
+        note = "pending-decision envelope filed"
+        if result["released"]:
+            note += "; brief released awaiting the answer"
+        result["run_record_event"] = record_decision_event(
+            run_record, "asked", path.stem, note=note
+        )
     work_queue._git_backup(f"decision ask {path.stem}")
     return result
 
@@ -973,7 +984,10 @@ def main(argv: list[str] | None = None) -> int:
     )
     ap.add_argument("--repo")
     ap.add_argument("--brief", help="source brief id to stamp awaiting-decision")
-    ap.add_argument("--run-record")
+    ap.add_argument(
+        "--run-record",
+        help="stamp the [asked] hop on the record's pending_decisions audit list",
+    )
     ap.add_argument(
         "--release",
         action="store_true",

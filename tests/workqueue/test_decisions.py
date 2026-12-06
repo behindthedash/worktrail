@@ -2,8 +2,10 @@
 
 import datetime as dt
 import json
+import re
 
 import pytest
+import yaml
 
 from worktrail.shared.brief_frontmatter import split_frontmatter
 from worktrail.workqueue import decisions, work_queue
@@ -43,6 +45,82 @@ def _mk_picked_brief(qbase, brief_id="20260813-120000-export-scope"):
 
 # ---------------------------------------------------------------------------
 # ask
+
+
+def test_ask_records_asked_hop_once_on_replay(qbase, tmp_path):
+    run = tmp_path / "run.yaml"
+    run.write_text("pending_decisions:\n", encoding="utf-8")
+    result = _ask(qbase, run_record=str(run), decision_id="export-decision")
+    assert result["status"] == "created"
+    assert result["run_record_event"]["status"] == "recorded"
+    entries = yaml.safe_load(run.read_text(encoding="utf-8"))["pending_decisions"]
+    assert len(entries) == 1
+    assert re.match(
+        r"^\S+ \[asked\] export-decision — pending-decision envelope filed$", entries[0]
+    )
+
+    replay = _ask(qbase, run_record=str(run), decision_id="export-decision")
+    assert replay["run_record_event"]["status"] == "already-recorded"
+    assert (
+        yaml.safe_load(run.read_text(encoding="utf-8"))["pending_decisions"] == entries
+    )
+
+
+def test_ask_records_successful_brief_release(qbase, tmp_path):
+    run = tmp_path / "run.yaml"
+    run.write_text("pending_decisions:\n", encoding="utf-8")
+    result = _ask(
+        qbase, run_record=str(run), brief=_mk_picked_brief(qbase), release_brief=True
+    )
+    assert result["released"] is True
+    assert result["run_record_event"]["entry"].endswith(
+        "pending-decision envelope filed; brief released awaiting the answer"
+    )
+
+
+def test_ask_without_run_record_has_no_event(qbase, tmp_path):
+    result = _ask(qbase)
+    assert "run_record_event" not in result
+    assert list(tmp_path.glob("*.yaml")) == []
+
+
+def test_cli_ask_run_record_stamps_event_and_provenance(qbase, tmp_path, capsys):
+    run = tmp_path / "run.yaml"
+    run.write_text("pending_decisions:\n", encoding="utf-8")
+    rc = decisions.main(
+        [
+            "--queue-dir",
+            str(qbase),
+            "ask",
+            "--question",
+            "Choose?",
+            "--background",
+            "Background",
+            "--why",
+            "Why",
+            "--context",
+            "Context",
+            "--option",
+            "A",
+            "--option",
+            "B",
+            "--run-record",
+            str(run),
+            "--json",
+        ]
+    )
+    assert rc == 0
+    result = json.loads(capsys.readouterr().out)
+    assert result["run_record_event"]["status"] == "recorded"
+    entries = yaml.safe_load(run.read_text(encoding="utf-8"))["pending_decisions"]
+    assert len(entries) == 1
+    assert f"[asked] {result['id']}" in entries[0]
+    fm, _ = split_frontmatter(
+        (qbase / "decisions" / "open" / f"{result['id']}.md").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert fm["run-record"] == str(run)
 
 
 def test_ask_creates_structured_open_record(qbase):

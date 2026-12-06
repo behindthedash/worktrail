@@ -1,6 +1,6 @@
 ## 1. Stamp the asked hop inside `ask()`
 
-- [ ] 1.1 In `src/worktrail/workqueue/decisions.py`: at the end of `ask()` — after the brief
+- [x] 1.1 In `src/worktrail/workqueue/decisions.py`: at the end of `ask()` — after the brief
       stamp/release block and before `work_queue._git_backup(...)` — when `run_record` is
       non-empty, lazily import `record_decision_event` from `..router.run_record` (lazy so
       importing `workqueue.decisions` does not pull in the router package at module load, the
