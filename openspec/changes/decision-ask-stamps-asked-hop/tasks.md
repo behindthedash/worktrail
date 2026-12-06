@@ -48,7 +48,7 @@
 
 ## 3. Follow the new contract in the plugin-surface test
 
-- [ ] 3.1 In `tests/test_plugin_surface.py`, rewrite
+- [x] 3.1 In `tests/test_plugin_surface.py`, rewrite
       `test_auto_mode_filing_blocks_stamp_the_asked_audit_hop` (and its docstring) as the
       contract for delegated stamping: for each `blocked_product_decision` bash block in the
       three guard docs and `decision-queue.md`, assert the block contains
@@ -63,7 +63,7 @@
 
 ## 4. Verification
 
-- [ ] 4.1 [e2e] Run `PYTHONPATH=src python3.14 -m pytest -q` and
+- [x] 4.1 [e2e] Run `PYTHONPATH=src python3.14 -m pytest -q` and
       `PYTHONPATH=src python3.14 -m worktrail.orchestrator.orchestrate check`, confirming both
       repository gates pass; run `openspec validate decision-ask-stamps-asked-hop --strict`
       and `worktrail-compile openspec/changes/decision-ask-stamps-asked-hop` as the change
