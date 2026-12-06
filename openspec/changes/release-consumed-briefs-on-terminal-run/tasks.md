@@ -69,7 +69,7 @@
 
 ## 3. Verification
 
-- [ ] 3.1 [e2e] Run `PYTHONPATH=src python3.14 -m pytest -q
+- [x] 3.1 [e2e] Run `PYTHONPATH=src python3.14 -m pytest -q
       tests/workqueue/test_work_queue.py tests/router/test_run_record.py
       tests/router/test_check_related_brief_claims.py`, then `PYTHONPATH=src python3.14 -m pytest
       -q` and `PYTHONPATH=src python3.14 -m worktrail.orchestrator.orchestrate check`, then
