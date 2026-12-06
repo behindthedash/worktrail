@@ -1168,14 +1168,8 @@ def test_guard_docs_carry_their_guard_s_envelope_provenance():
         )
 
 
-def test_auto_mode_filing_blocks_stamp_the_asked_audit_hop():
-    """Filing a decision must be auditable on the originating run record in
-    every unattended fallback: each `blocked_product_decision` bash block in
-    the three guard docs and decision-queue.md's own filing procedure must run
-    `worktrail-decision ask`, then stamp the `[asked]` hop via
-    `worktrail-run-record decision --event asked`, then finish — in that
-    order. An unstamped ask leaves a blocked run whose own audit trail never
-    shows why a human was asked."""
+def test_auto_mode_filing_blocks_delegate_asked_hop_to_ask():
+    """Every unattended filing delegates the asked hop to ask before finishing."""
     block_re = re.compile(r"```bash\n(.*?)```", re.DOTALL)
     targets = [doc for _m, doc in _GUARD_DOC_PAIRS] + ["decision-queue.md"]
     for doc_name in targets:
@@ -1183,15 +1177,19 @@ def test_auto_mode_filing_blocks_stamp_the_asked_audit_hop():
         blocks = [b for b in block_re.findall(text) if "blocked_product_decision" in b]
         assert blocks, f"{doc_name}: no auto-mode blocked_product_decision block found"
         for block in blocks:
-            assert "--event asked" in block, (
-                f"{doc_name}: blocked_product_decision block never stamps the "
-                "[asked] hop onto the run record's pending_decisions audit list"
+            ask = re.search(r"worktrail-decision ask(?:[^\n]*\\\n)*[^\n]*", block)
+            assert ask, f"{doc_name}: missing `worktrail-decision ask`"
+            assert '--run-record "$RUN"' in ask.group(), (
+                f"{doc_name}: ask must pass the run record to stamp the [asked] hop"
             )
-            assert block.index("worktrail-decision ask") < block.index(
-                "--event asked"
-            ), f"{doc_name}: the [asked] stamp must follow `worktrail-decision ask`"
-            assert block.index("--event asked") < block.index("run-record finish"), (
-                f"{doc_name}: the [asked] stamp must precede `run-record finish`"
+            assert "run-record finish" in block, (
+                f"{doc_name}: missing run-record finish"
+            )
+            assert ask.start() < block.index("run-record finish"), (
+                f"{doc_name}: ask must precede `run-record finish`"
+            )
+            assert "--event asked" not in block, (
+                f"{doc_name}: ask stamps the [asked] hop; remove the manual stamp"
             )
 
 
