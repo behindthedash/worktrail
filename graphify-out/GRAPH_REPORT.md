@@ -1,16 +1,16 @@
-# Graph Report - graphify-terminal-run-update  (2026-12-06)
+# Graph Report - fix-sync-draft-converge-main-delta  (2026-12-06)
 
 ## Corpus Check
-- 1854 files · ~1,834,714 words
+- 1856 files · ~1,836,150 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 34115 nodes · 57038 edges · 2210 communities (2040 shown, 170 thin omitted)
-- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 2903 edges (avg confidence: 0.72)
+- 34220 nodes · 57173 edges · 2237 communities (2066 shown, 171 thin omitted)
+- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 2904 edges (avg confidence: 0.72)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `aa4452d8`
+- Built from commit: `c657545f`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -2155,6 +2155,33 @@
 - [[_COMMUNITY_Community 2175|Community 2175]]
 - [[_COMMUNITY_Community 2176|Community 2176]]
 - [[_COMMUNITY_Community 2177|Community 2177]]
+- [[_COMMUNITY_Community 2210|Community 2210]]
+- [[_COMMUNITY_Community 2211|Community 2211]]
+- [[_COMMUNITY_Community 2212|Community 2212]]
+- [[_COMMUNITY_Community 2213|Community 2213]]
+- [[_COMMUNITY_Community 2214|Community 2214]]
+- [[_COMMUNITY_Community 2215|Community 2215]]
+- [[_COMMUNITY_Community 2216|Community 2216]]
+- [[_COMMUNITY_Community 2217|Community 2217]]
+- [[_COMMUNITY_Community 2218|Community 2218]]
+- [[_COMMUNITY_Community 2219|Community 2219]]
+- [[_COMMUNITY_Community 2220|Community 2220]]
+- [[_COMMUNITY_Community 2221|Community 2221]]
+- [[_COMMUNITY_Community 2222|Community 2222]]
+- [[_COMMUNITY_Community 2223|Community 2223]]
+- [[_COMMUNITY_Community 2224|Community 2224]]
+- [[_COMMUNITY_Community 2225|Community 2225]]
+- [[_COMMUNITY_Community 2226|Community 2226]]
+- [[_COMMUNITY_Community 2227|Community 2227]]
+- [[_COMMUNITY_Community 2228|Community 2228]]
+- [[_COMMUNITY_Community 2229|Community 2229]]
+- [[_COMMUNITY_Community 2230|Community 2230]]
+- [[_COMMUNITY_Community 2231|Community 2231]]
+- [[_COMMUNITY_Community 2232|Community 2232]]
+- [[_COMMUNITY_Community 2233|Community 2233]]
+- [[_COMMUNITY_Community 2234|Community 2234]]
+- [[_COMMUNITY_Community 2235|Community 2235]]
+- [[_COMMUNITY_Community 2236|Community 2236]]
 
 ## God Nodes (most connected - your core abstractions)
 1. `load_policy()` - 216 edges
@@ -2173,12 +2200,12 @@
   tests/orchestrator/test_integrate_addons.py → src/worktrail/addons/base.py
 - `test_first_run_lookback_is_n_days_before_now()` --calls--> `timedelta`  [INFERRED]
   tests/router/test_audit_postmerge.py → src/worktrail/drain/stuck_remediation.py
-- `SpawnResult` --uses--> `SpawnResult`  [INFERRED]
-  tests/workqueue/test_triage_evaluator_exhaustion.py → src/worktrail/orchestrator/spawnlib.py
 - `test_load_missing_change_raises()` --calls--> `OpenSpecTaskSource`  [INFERRED]
   tests/taskformats/openspec/test_openspec_source.py → src/worktrail/taskformats/openspec/source.py
 - `IngressResult` --uses--> `IngressResult`  [INFERRED]
   tests/workqueue/test_pullhook_ingress_cli.py → src/worktrail/workqueue/pullhook_ingress.py
+- `_FakeAddOn` --uses--> `AddOnResult`  [INFERRED]
+  tests/addons/test_runner.py → src/worktrail/addons/base.py
 
 ## Import Cycles
 - 1-file cycle: `src/worktrail/drain/drain.py -> src/worktrail/drain/drain.py`
@@ -2189,59 +2216,59 @@
 - 1-file cycle: `tests/orchestrator/test_check_agent_contract.py -> tests/orchestrator/test_check_agent_contract.py`
 - 3-file cycle: `src/worktrail/orchestrator/spawnlib.py -> src/worktrail/router/routing_cli.py -> src/worktrail/router/spawn_readiness.py -> src/worktrail/orchestrator/spawnlib.py`
 
-## Communities (2210 total, 170 thin omitted)
+## Communities (2237 total, 171 thin omitted)
 
 ### Community 0 - "Community 0"
 Cohesion: 0.02
-Nodes (213): Namespace, Path, Verdict, _answered_guidance(), _apply_close(), _apply_fold_into_change(), _apply_keep(), _apply_needs_decision() (+205 more)
+Nodes (203): Resolve a brief's `repo:` frontmatter value to an on-disk directory.      Absolu, Resolve a brief's `repo:` frontmatter value to an on-disk directory.      Absolu, _resolve_repo_dir(), Namespace, Path, Verdict, _answered_guidance(), _apply_close() (+195 more)
 
 ### Community 1 - "Community 1"
-Cohesion: 0.02
-Nodes (162): auto_pick_brief(), auto_pick_miss_log_path(), build_category_actions(), build_category_items(), constitution_status(), _count_epic_features(), _count_tasks(), _dashboard_repo_root() (+154 more)
+Cohesion: 0.03
+Nodes (138): auto_pick_brief(), auto_pick_miss_log_path(), build_category_actions(), build_category_items(), constitution_status(), _count_epic_features(), _count_tasks(), _dashboard_repo_root() (+130 more)
 
 ### Community 2 - "Community 2"
-Cohesion: 0.01
-Nodes (335): claimed_brief_ids(), classify_outcome(), find_resumable_quarantines(), Outcome, prune_stale_branch(), _queue_filenames(), Resume every verify-pending spec found under `repos_root` with a plain     full-, Resume every verify-pending spec found under `repos_root` with a plain     full- (+327 more)
+Cohesion: 0.02
+Nodes (118): claimed_brief_ids(), classify_outcome(), _queue_filenames(), Classify one iteration from its newest run record + queue movement.      record_, Classify one iteration from its newest run record + queue movement.      record_, Classify one iteration from its newest run record + queue movement.      record_, Fail closed before launch when a provider or hook runtime is absent., Fail closed before launch when a provider or hook runtime is absent. (+110 more)
 
 ### Community 3 - "Community 3"
 Cohesion: 0.03
-Nodes (40): _complete_scope_review(), Mirrors the label-correction/review-thread gates: this must not be         route, `--specification` is optional: the CLI invoked without it exits 0         and pr, Unchanged behavior: the missing-root exit 1 is derived from the         filesyst, `specification=None` classifies every non-terminal record whatever         its o, Two machines never share a local run-record dir, so this uses two         separa, The bare repo backing `origin` is removed after the claim succeeds,         so `, Two machines never share a local run-record dir, so this uses two         separa (+32 more)
+Nodes (44): Heartbeat freshness + dispatch-identity match + detached-owner state     for one, Heartbeat freshness + dispatch-identity match + detached-owner state     for one, _run_liveness(), _complete_scope_review(), Mirrors the label-correction/review-thread gates: this must not be         route, `--specification` is optional: the CLI invoked without it exits 0         and pr, Unchanged behavior: the missing-root exit 1 is derived from the         filesyst, `specification=None` classifies every non-terminal record whatever         its o (+36 more)
 
 ### Community 4 - "Community 4"
-Cohesion: 0.02
-Nodes (58): load_policy(), `routing.default_tier`: the tier row used absent any more specific     role/purp, Resolve `policy["routing"]["tiers"]` into the selector-ready     `{row: {target:, Resolve `policy["routing"]["tiers"]` into the selector-ready     `{row: {target:, Resolve verify.py's cumulative post-merge gate command.      `post_merge_smoke_c, Resolve verify.py's cumulative post-merge gate command.      `post_merge_smoke_c, `routing.tiers`: `{<row>: {<target>: {model, effort?}}}` — tier rows     keyed b, `routing.default_tier`: the tier row used absent any more specific     role/purp (+50 more)
+Cohesion: 0.03
+Nodes (28): load_policy(), Resolve `policy["routing"]["tiers"]` into the selector-ready     `{row: {target:, Resolve `policy["routing"]["tiers"]` into the selector-ready     `{row: {target:, Resolve verify.py's cumulative post-merge gate command.      `post_merge_smoke_c, Resolve verify.py's cumulative post-merge gate command.      `post_merge_smoke_c, `routing.tiers`: `{<row>: {<target>: {model, effort?}}}` — tier rows     keyed b, `routing.tiers`: `{<row>: {<target>: {model, effort?}}}` — tier rows     keyed b, resolve_post_merge_smoke_cmd() (+20 more)
 
 ### Community 5 - "Community 5"
 Cohesion: 0.02
-Nodes (203): acquire_lock(), acquire_lock_slot(), archive_openspec_change(), _base_branch_for(), build_agent_environment(), build_command(), build_full_real_resume_command(), build_sync_command() (+195 more)
+Nodes (144): acquire_lock_slot(), _added_title_to_existing_openspec(), _base_branch_for(), build_agent_environment(), build_command(), build_full_real_resume_command(), build_sync_command(), capacity_gated() (+136 more)
 
 ### Community 6 - "Community 6"
-Cohesion: 0.04
-Nodes (80): build_probe_command(), check_no_op_scope_violation(), extract_authenticated_marker(), extract_effective_identity(), extract_final_reply(), extract_session_started_marker(), GitStatusUnavailable, _home_preparation_succeeds_without_auth() (+72 more)
+Cohesion: 0.11
+Nodes (29): build_probe_command(), main(), prepare_environment(), Run the probe's environment-preparation stage.      Calls `prepare_codex_child_e, Build the probe's `codex` argv and an isolated scratch directory to     run it f, Snapshot the probe's no-op scope, run its `codex` command (wall-clock     bounde, CLI entry point: run one probe against the real `codex` CLI and print     the st, run_probe_command() (+21 more)
 
 ### Community 7 - "Community 7"
 Cohesion: 0.04
 Nodes (56): FakeRun, integrate_groups(), mock_group(), mock_task(), The incident case: a search match whose `headRefName` and         `baseRefName`, Marking a reused draft PR ready (`gh pr ready`) retries a transient         fail, The seed's go:risk-* label supplies the risk; the labels on the new PR         a, Route and gates parameters must be passed to open_or_update_pull_request. (+48 more)
 
 ### Community 8 - "Community 8"
-Cohesion: 0.27
-Nodes (5): check_spec(), Return a list of failure messages for this spec (empty = pass/skip).      `repo`, CheckSpecSyncTests, make_task(), write()
+Cohesion: 0.19
+Nodes (7): check_spec(), Return a list of failure messages for this spec (empty = pass/skip).      `repo`, CheckSpecSyncTests, FixSpecTests, make_task(), --fix / fix_spec(): Check B's STALE_PARENT_STATUSES case only., write()
 
 ### Community 9 - "Community 9"
 Cohesion: 0.03
-Nodes (146): Any, Path, _awaiting_decision_info(), base_dir(), _blocked_by_refs(), _blocked_on(), _check_fm_fields(), claim() (+138 more)
+Nodes (149): Any, Path, _awaiting_decision_info(), base_dir(), _blocked_by_refs(), _blocked_on(), brief_kind(), _check_fm_fields() (+141 more)
 
 ### Community 10 - "Community 10"
 Cohesion: 0.03
-Nodes (137): _active_conflicts(), _claim_ref(), _claim_slug(), cmd_active_conflicts(), cmd_append(), cmd_assert_terminal(), cmd_bind_detached_owner(), cmd_capacity_gate() (+129 more)
+Nodes (135): _active_conflicts(), _claim_ref(), _claim_slug(), cmd_active_conflicts(), cmd_append(), cmd_assert_terminal(), cmd_bind_detached_owner(), cmd_capacity_gate() (+127 more)
 
 ### Community 11 - "Community 11"
 Cohesion: 0.06
-Nodes (74): A fake opener registers, watches briefly, then vanishes; CI goes         red; re, Read and parse a brief frontmatter block, returning ``{}`` on I/O error., Re-read `path` from disk and validate it via `validate_brief_text`., read_frontmatter(), validate_brief(), Path, Path, create_handoff() (+66 more)
+Nodes (73): Read and parse a brief frontmatter block, returning ``{}`` on I/O error., Re-read `path` from disk and validate it via `validate_brief_text`., read_frontmatter(), validate_brief(), Path, Path, create_handoff(), Create one queued brief and auto-link high-confidence neighbours. (+65 more)
 
 ### Community 12 - "Community 12"
-Cohesion: 0.20
-Nodes (47): import_dep_edges(), `{importer id: [owner ids]}` inferred from on-disk imports, plus warnings., Tests for import-based dependency inference between tasks' declared files., repo(), _task(), test_absolute_import_at_repo_root(), test_absolute_import_under_src(), test_backward_edge_from_later_to_earlier_task() (+39 more)
+Cohesion: 0.07
+Nodes (96): _assignment_dynamic_paths(), _dynamic_imported_paths(), _dynamic_path_literal(), import_dep_edges(), _imported_paths(), _js_candidates(), _js_imported_paths(), _module_candidates() (+88 more)
 
 ### Community 13 - "Community 13"
 Cohesion: 0.06
@@ -2249,11 +2276,11 @@ Nodes (47): _make_picked_brief(), AC-005/AC-006 chained with AC-015: the same fi
 
 ### Community 14 - "Community 14"
 Cohesion: 0.03
-Nodes (107): append_decision_token(), apply_single_brief_verdict(), _atomic_private_write(), bootstrap_codex_skills(), brief_dispatch_mode(), _brief_guard_line(), build_command(), codex_home_write_remediation() (+99 more)
+Nodes (102): append_decision_token(), apply_single_brief_verdict(), _atomic_private_write(), bootstrap_codex_skills(), brief_dispatch_mode(), _brief_guard_line(), build_command(), codex_home_write_remediation() (+94 more)
 
 ### Community 15 - "Community 15"
 Cohesion: 0.03
-Nodes (87): build_worker_prompt(), Render the filled cold-worker brief. ctx is a WorkerPromptCtx (a plain     dict, Render the filled cold-worker brief. ctx is a WorkerPromptCtx (a plain     dict, _make_ctx(), _make_task(), A re-review round must carry the prior round's findings forward, while     round, A re-review round must carry the prior round's findings forward, while     round, An explicit `retry_count: 0` renders byte-identical to its absence. (+79 more)
+Nodes (87): build_worker_prompt(), Render the filled cold-worker brief. ctx is a WorkerPromptCtx (a plain     dict, Render the filled cold-worker brief. ctx is a WorkerPromptCtx (a plain     dict, _make_ctx(), _make_task(), REQ-004: path prefix is derived from ctx['spec_folder'], not hardcoded., REQ-004: path prefix is derived from ctx['spec_folder'], not hardcoded., REQ-NR006: missing spec_folder fails fast, no silent bare-path fallback. (+79 more)
 
 ### Community 16 - "Community 16"
 Cohesion: 0.05
@@ -2289,19 +2316,19 @@ Nodes (53): _all_done_entries(), E2EHappyPathTest, E2EParityTest, E2EQuarantineT
 
 ### Community 24 - "Community 24"
 Cohesion: 0.05
-Nodes (43): _extract_openspec_change(), _extract_openspec_spec(), extract_spec_summary(), _feature_summary_from_openspec_spec(), _feature_summary_from_proposal(), _feature_summary_from_spec(), _first_sentence(), _is_openspec_root() (+35 more)
+Nodes (40): _extract_openspec_change(), _extract_openspec_spec(), extract_spec_summary(), _feature_summary_from_openspec_spec(), _feature_summary_from_proposal(), _first_sentence(), _is_openspec_root(), main() (+32 more)
 
 ### Community 25 - "Community 25"
-Cohesion: 0.04
-Nodes (58): _add_stacked_worktree_kwargs(), _apply_skip_review_commit(), _apply_step_commit(), _build_pending_decision(), _carry_forward_keys(), _crash_terminal_status(), _default_remote(), _default_tier_and_prefer() (+50 more)
+Cohesion: 0.03
+Nodes (65): _add_stacked_worktree_kwargs(), _apply_missing_context_recovery(), _carry_forward_keys(), _crash_terminal_status(), _detect_default_agent(), _fire_notify(), _format_automerge_evidence_note(), _format_migration_quarantine_warning() (+57 more)
 
 ### Community 26 - "Community 26"
 Cohesion: 0.04
 Nodes (21): Constitution, ErrorIsolation, JSONOutput, NestedWorktreeScanTests, Multi-repo overview: scan_repos over a parent holding several git repos., Multi-repo overview: scan_repos over a parent holding several git repos., One unreadable spec folder degrades to an `error` row, never a crash., One unreadable spec folder degrades to an `error` row, never a crash. (+13 more)
 
 ### Community 27 - "Community 27"
-Cohesion: 0.02
-Nodes (39): BriefDispatchModeTests, CodexHomePreflightTests, DispatchDepthHermeticityTests, HeadlessWritePermissionTests, OpsxCommandNamespacingTests, The suite must be hermetic to an ambient WORKTRAIL_SKILL_DISPATCH_DEPTH.      Co, `select_dispatch_cell` (task 5.3): the front-door role's tier wins over     `def, The suite must be hermetic to an ambient WORKTRAIL_SKILL_DISPATCH_DEPTH.      Co (+31 more)
+Cohesion: 0.04
+Nodes (22): CodexHomePreflightTests, 4.3: single-brief intake triage runs the D2 repo-assignment pre-pass     (decisi, A repo-less brief whose focus names a known checkout is resolved         by the, A brief carrying an explicit `repo:` frontmatter value that is a         bare na, 4.3: single-brief intake triage runs the D2 repo-assignment pre-pass     (decisi, A repo-less brief that cannot be resolved by the D2 pre-pass and         is due, `keep` is never a stable verdict (design D2): it previews an         appended `#, A repo-less brief whose focus names a known checkout is resolved         by the (+14 more)
 
 ### Community 28 - "Community 28"
 Cohesion: 0.04
@@ -2312,24 +2339,24 @@ Cohesion: 0.06
 Nodes (65): build_outcome_digest(), Pure, bounded outcome digest of a run journal (design D1)., _signals(), _truncate(), _bullets(), load_learned_notes(), Load the retro agent's worker notes for injection into worker prompts (design D3, The `## Notes for workers` bullets, capped to whole bullets; `None` if none. (+57 more)
 
 ### Community 30 - "Community 30"
-Cohesion: 0.05
-Nodes (58): _annotate_external_deps(), bootstrap_worktree(), _default_bootstrap_cmd(), _default_merge_method(), _default_model_for_agent(), _default_post_merge_smoke_cmd(), _default_smoke_cmd(), _default_smoke_retries() (+50 more)
+Cohesion: 0.07
+Nodes (34): add_stacked_worktree(), bootstrap_worktree(), _branch_content_in_base(), _branch_exists(), dependency_start_ref(), _live_base_ref(), _missing_context_recovery(), Best-effort: on a pipeline resume, print how many commits `base` has     moved s (+26 more)
 
 ### Community 31 - "Community 31"
 Cohesion: 0.06
 Nodes (88): Path, _git(), _mark_orchestrator_stuck(), _mk_citing_openspec_change(), _mk_citing_openspec_change_by_future_spec_id(), _mk_citing_openspec_change_by_prose(), _mk_citing_openspec_spec(), _mk_citing_spec() (+80 more)
 
 ### Community 32 - "Community 32"
-Cohesion: 0.04
-Nodes (57): build_external_deps_by_ref(), _clear_integration_state(), _format_automerge_evidence_note(), _format_checkbox_divergence_note(), _format_unreconciled_tail_note(), _full_real_inner(), journal_foreign_task_ids(), _journaled_task_heads() (+49 more)
+Cohesion: 0.05
+Nodes (47): _annotate_external_deps(), build_external_deps_by_ref(), _clear_integration_state(), _dispatch_pending_tail(), _format_checkbox_divergence_note(), _format_unreconciled_tail_note(), journal_foreign_task_ids(), _journaled_task_heads() (+39 more)
 
 ### Community 33 - "Community 33"
-Cohesion: 0.05
-Nodes (69): add_stacked_worktree(), _apply_pre_commit_backstop(), _branch_content_in_base(), _branch_exists(), _carry_squash_merged_dependencies(), cleanup_task_in_python(), dependency_start_ref(), _git() (+61 more)
+Cohesion: 0.04
+Nodes (81): _apply_pre_commit_backstop(), cleanup_task_in_python(), _default_bootstrap_cmd(), _default_merge_method(), _default_model_for_agent(), _default_post_merge_smoke_cmd(), _default_remote(), _default_smoke_cmd() (+73 more)
 
 ### Community 34 - "Community 34"
-Cohesion: 0.04
-Nodes (32): `git worktree add` failed even after pruning a stale registration., `git worktree add` failed even after pruning a stale registration., WorktreeAddError, _brief(), 4.1(d): `parse_verdicts()`'s `premise_by_brief`/`no_repo` handling., 4.1(d): `evaluate_briefs()` chains evaluate_group -> parse_verdicts ->     apply, 4.1(d): `parse_verdicts()`'s `premise_by_brief`/`no_repo` handling., 4.1(d): `evaluate_briefs()` chains evaluate_group -> parse_verdicts ->     apply (+24 more)
+Cohesion: 0.05
+Nodes (21): _brief(), 4.1(d): `parse_verdicts()`'s `premise_by_brief`/`no_repo` handling., 4.1(d): `evaluate_briefs()` chains evaluate_group -> parse_verdicts ->     apply, 4.1(d): `parse_verdicts()`'s `premise_by_brief`/`no_repo` handling., 4.1(d): `evaluate_briefs()` chains evaluate_group -> parse_verdicts ->     apply, 1.1's `brief_focus_strict()` raises `EmptyBrief` where `_brief_focus()`     stil, 1.1: `refuted_span` is no longer scoped to `needs-update` alone., 1.1's `brief_focus_strict()` raises `EmptyBrief` where `_brief_focus()`     stil (+13 more)
 
 ### Community 35 - "Community 35"
 Cohesion: 0.07
@@ -2340,12 +2367,12 @@ Cohesion: 0.10
 Nodes (11): `--checks-only` runs just the five deterministic drift checks and     returns th, Exercises the docs_only_paths fast path against a real throwaway git repo., behindthedash/worktrail brief 20260819-212434: pre_pr_gate.py fails     closed o, PR #86 regression: a docs-only diff under openspec/changes/ whose     request pr, Exercises pre_pr_gate.py's wiring of check_dod_verification.py against     a rea, TestChecksOnly, TestDocsOnlyRiskCap, TestDocsOnlySkip (+3 more)
 
 ### Community 37 - "Community 37"
-Cohesion: 0.10
-Nodes (4): _add_dir_values(), CodexCanonicalCheckoutGuardTests, Codex is the only agent with a native working-root flag, so a `-C`/     `--add-d, SkillDispatchTests
+Cohesion: 0.03
+Nodes (20): _add_dir_values(), BriefDispatchModeTests, CodexCanonicalCheckoutGuardTests, DispatchDepthHermeticityTests, HeadlessWritePermissionTests, OpsxCommandNamespacingTests, The suite must be hermetic to an ambient WORKTRAIL_SKILL_DISPATCH_DEPTH.      Co, `select_dispatch_cell` (task 5.3): the front-door role's tier wins over     `def (+12 more)
 
 ### Community 38 - "Community 38"
-Cohesion: 0.12
-Nodes (15): owner_repo_from_git(), `owner/repo` parsed from the remote the PR will be opened against, or     None i, _FakeResult, _FakeRunner, Never silently answer about a different repository: the module's         posture, Scripted `subprocess.run`-alike keyed by the command's first two argv     tokens, Dispatches by URL content (rules vs repo-settings), independent of call     orde, Fork layout (aspens): origin is the read-only upstream and         `remote.pushD (+7 more)
+Cohesion: 0.13
+Nodes (14): Required status check contexts for `branch`, or None if the query failed.      A, required_status_check_contexts(), _FakeResult, _FakeRunner, The whole point: every `gh api` call must name the fork., Scripted `subprocess.run`-alike keyed by the command's first two argv     tokens, Dispatches by URL content (rules vs repo-settings), independent of call     orde, _repo_settings_response() (+6 more)
 
 ### Community 39 - "Community 39"
 Cohesion: 0.06
@@ -2356,20 +2383,20 @@ Cohesion: 0.04
 Nodes (25): Tests for claim-batch -- batch consumption of related briefs., Tests for claim-batch -- batch consumption of related briefs., Tests for the blocked-by dependency tracking feature., Lenient: a missing (stale) dep ID is treated as satisfied., Tests for the blocked-by dependency tracking feature., Lenient: stale dep IDs do not produce warnings., All claim outcomes include a warnings key., Lenient: a missing (stale) dep ID is treated as satisfied. (+17 more)
 
 ### Community 41 - "Community 41"
-Cohesion: 0.03
-Nodes (44): Typed failure from a remote (cross-machine) claim git/network operation.      `r, Typed failure from a remote (cross-machine) claim git/network operation.      `r, RemoteClaimError, _docstring_subcommand_entry(), _find_by_worktree(), `scope-review --status out-of-scope` rejects a reason that lacks the     `differ, `_scope_review_worktree_empty_diff` cross-checks a `complete` scope-review     e, `scope-review --status out-of-scope` rejects a reason that lacks the     `differ (+36 more)
+Cohesion: 0.05
+Nodes (23): Typed failure from a remote (cross-machine) claim git/network operation.      `r, Typed failure from a remote (cross-machine) claim git/network operation.      `r, RemoteClaimError, `scope-review --status out-of-scope` rejects a reason that lacks the     `differ, `_scope_review_worktree_empty_diff` cross-checks a `complete` scope-review     e, `scope-review --status out-of-scope` rejects a reason that lacks the     `differ, `_scope_review_worktree_empty_diff` cross-checks a `complete` scope-review     e, The gap `#post-delegation-verification` names: `git diff` alone never         sh (+15 more)
 
 ### Community 42 - "Community 42"
 Cohesion: 0.23
 Nodes (4): DefaultModelSelection, `live._default_model_for_agent()` (task 4.2's replacement for the     retired `s, SetTaskStatus, Path
 
 ### Community 43 - "Community 43"
-Cohesion: 0.05
-Nodes (34): parse_policy_yaml(), _parse_scalar(), Resolve `policy["add_ons"]` from the repo-local block, re-parsed with     real Y, `routing.fallback`: an ordered list of agent entries (`"codex"` or     `{agent_c, Fail loud on any pre-target-selector `routing:` shape, rather than     silently, Resolve `policy["add_ons"]` from the repo-local block, re-parsed with     real Y, Replace any wrong-typed policy value with its `DEFAULTS` entry, one     warning, Parse the supported YAML subset into a dict. (+26 more)
+Cohesion: 0.04
+Nodes (42): _load_yaml_mapping(), parse_policy_yaml(), _parse_scalar(), `yaml.safe_load` a full document, returning it only if it parsed to a     mappin, Resolve `policy["add_ons"]` from the repo-local block, re-parsed with     real Y, `routing.default_tier`: the tier row used absent any more specific     role/purp, `routing.fallback`: an ordered list of agent entries (`"codex"` or     `{agent_c, Resolve `policy["routing"]`: repo-local `routing:` block, else the     machine-w (+34 more)
 
 ### Community 44 - "Community 44"
-Cohesion: 0.09
-Nodes (13): Hermetically replace the detach-status seam: no pid/exit files are read.     `ca, Bulk-close non-terminal run records -- the gap named in     docs/specs/research/, `cmd_finish`'s own per-record print must be captured, not leaked --         othe, Hermetically replace the detach-status seam: no pid/exit files are read.     `ca, Bulk-close non-terminal run records -- the gap named in     docs/specs/research/, design.md D1-D3: bind the detached launch handle, read owner state     through t, A non-string ``detached_owner_state_dir`` (e.g. a hand-edited list)         must, `cmd_finish`'s own per-record print must be captured, not leaked --         othe (+5 more)
+Cohesion: 0.08
+Nodes (14): _legacy_record_text(), Hermetically replace the detach-status seam: no pid/exit files are read.     `ca, Bulk-close non-terminal run records -- the gap named in     docs/specs/research/, `cmd_finish`'s own per-record print must be captured, not leaked --         othe, Hermetically replace the detach-status seam: no pid/exit files are read.     `ca, Bulk-close non-terminal run records -- the gap named in     docs/specs/research/, design.md D1-D3: bind the detached launch handle, read owner state     through t, A non-string ``detached_owner_state_dir`` (e.g. a hand-edited list)         must (+6 more)
 
 ### Community 45 - "Community 45"
 Cohesion: 0.12
@@ -2380,8 +2407,8 @@ Cohesion: 0.08
 Nodes (35): _branch_with_file(), _by_id(), _frontier_ids(), _git(), _init_repo(), _live_module_argv(), _load(), Flip a task file's `status:` in place -- simulates the sibling task's     own or (+27 more)
 
 ### Community 47 - "Community 47"
-Cohesion: 0.08
-Nodes (59): _automerge_mechanism(), _checks_registered(), _commit_pending(), _current_branch(), _ensure_compile_markers(), _gh(), _git(), _git_failure_detail() (+51 more)
+Cohesion: 0.09
+Nodes (41): _checks_registered(), _commit_pending(), _current_branch(), _ensure_compile_markers(), _gh(), _git(), _git_failure_detail(), _log_excerpt() (+33 more)
 
 ### Community 48 - "Community 48"
 Cohesion: 0.06
@@ -2428,8 +2455,8 @@ Cohesion: 0.09
 Nodes (28): expr, _assigns_string_systemexit_detail(), _called_name(), capture_wrapper_violations(), capture_wrappers(), CaptureWrapperSymmetryTests, computed_outcome_sites(), detail_violations() (+20 more)
 
 ### Community 59 - "Community 59"
-Cohesion: 0.02
-Nodes (158): OperatorConfigError, _apply_env_profile(), build_child_env(), build_cmd(), codex_api_home(), _ensure_agent_memory_ignored(), explicit_cell_override(), _git_common_dir() (+150 more)
+Cohesion: 0.03
+Nodes (118): Raise when any declared routing cell cannot spawn, naming it and the file., refuse_unready_routing(), _apply_env_profile(), build_child_env(), build_cmd(), codex_api_home(), _ensure_agent_memory_ignored(), explicit_cell_override() (+110 more)
 
 ### Community 60 - "Community 60"
 Cohesion: 0.10
@@ -2452,8 +2479,8 @@ Cohesion: 0.09
 Nodes (27): _add_worktree(), _git(), _init_bare_remote(), _init_canonical(), _no_reconcile(), QuarantineSweepTestCase, Brief 20260918-213220 member 5: classifying against `origin/<base>` on     a for, `git cherry` compares patch-ids per commit, so a 2-commit branch         collaps (+19 more)
 
 ### Community 65 - "Community 65"
-Cohesion: 0.04
-Nodes (75): _check_shape(), compile_run_plan(), default_cache_dir(), _default_spawn(), _extract_json(), _git_repo_root(), _git_worktree_root(), main() (+67 more)
+Cohesion: 0.05
+Nodes (62): _check_shape(), compile_run_plan(), default_cache_dir(), _extract_json(), _git_repo_root(), _git_worktree_root(), main(), marker_path() (+54 more)
 
 ### Community 66 - "Community 66"
 Cohesion: 0.10
@@ -2480,8 +2507,8 @@ Cohesion: 0.11
 Nodes (52): _commit(), _init_repo(), Unit + real-git integration tests for router/audit_delivery.py.  Delivery verifi, A spec's own `new`/`modify` pipeline run journal lives one level down,     under, `conductor/compile.py`'s cached RunPlan files also match `run-*.json`     but ca, Two tasks squashed into the same commit both touch pyproject.toml;     later com, A delivered task whose file gets one later incidental edit (e.g. a     follow-up, Only a minority of added lines surviving is not "lightly touched up" --     it s (+44 more)
 
 ### Community 72 - "Community 72"
-Cohesion: 0.03
-Nodes (43): Verdict, 4.2's `apply_verdicts()`: `--confirm` false must be a pure dry run (no     files, The Route-C planning/implementation decision gate must not block a         triag, 4.2's `apply_verdicts()`: `--confirm` false must be a pure dry run (no     files, `keep` is never a stable verdict (design D2): it appends an         in-place `##, 3.5: without `--confirm`, fold-into-change/propose-change verdicts         previ, The Route-C planning/implementation decision gate must not block a         triag, 3.3's `work-directly` apply action: stamp `seeded-from`/`recommended-route` (+35 more)
+Cohesion: 0.04
+Nodes (37): Verdict, 3.3's `work-directly` apply action: stamp `seeded-from`/`recommended-route`, A backtick-quoted file path or brief id is not, on its own,         evidence of, 3.3's `work-directly` apply action: stamp `seeded-from`/`recommended-route`, Live 2026-09-03 (brief 20260903-111047): the evaluator's own         high-confid, `git history`, `gh workflow`, or "grep for it" are prose, not a         command, An inline interpreter invocation (`python3 -c ...`, `python -m ...`)         is, The bare interpreter name is ordinary prose -- only the `-c`/`-m`         flag m (+29 more)
 
 ### Community 73 - "Community 73"
 Cohesion: 0.08
@@ -2489,7 +2516,7 @@ Nodes (59): Any, datetime, Path, ValueError, answer(), ask(), _brief_path(), _cl
 
 ### Community 74 - "Community 74"
 Cohesion: 0.06
-Nodes (28): automerge_eligible(), detect_external_automerge(), _protected_path_match(), Scan `.github/workflows/*.yml`/`*.yaml` for a repo's own auto-merge automation., First pattern matching `path`, or None. A trailing '/' pattern is a     director, The deterministic part of the merge gate (CI/review state is checked live)., Scan `.github/workflows/*.yml`/`*.yaml` for a repo's own auto-merge automation., First pattern matching `path`, or None. A trailing '/' pattern is a     director (+20 more)
+Nodes (29): automerge_eligible(), _protected_path_match(), First pattern matching `path`, or None. A trailing '/' pattern is a     director, The deterministic part of the merge gate (CI/review state is checked live)., First pattern matching `path`, or None. A trailing '/' pattern is a     director, The deterministic part of the merge gate (CI/review state is checked live)., _permissive_policy(), The most permissive policy the loader accepts (max_risk tops out at medium). (+21 more)
 
 ### Community 75 - "Community 75"
 Cohesion: 0.11
@@ -2516,20 +2543,20 @@ Cohesion: 0.11
 Nodes (23): _commit_all(), _failed_report(), _fork_worktree(), _init_repo(), _merge_to_base(), MissingContextRecoveryApply, MissingContextRecoveryDetection, MissingContextRecoveryEndToEnd (+15 more)
 
 ### Community 81 - "Community 81"
-Cohesion: 0.11
+Cohesion: 0.12
 Nodes (5): Path, 1.1: `repo` must be resolved to an on-disk checkout (via     `_resolve_repo_dir(, 1.1: `repo` must be resolved to an on-disk checkout (via     `_resolve_repo_dir(, TestApplyRepoResolution, TestEvaluatorWorktree
 
 ### Community 83 - "Community 83"
 Cohesion: 0.04
-Nodes (18): NonSpecDirsGitignoreSync, OpenSpecSyncPending, OpenSpecUntrackableTaskIds, artifact-policy.md documents which _NON_SPEC_DIRS entries are gitignored     SDD, find_spec_file recognizes every naming era and excludes auxiliaries., artifact-policy.md documents which _NON_SPEC_DIRS entries are gitignored     SDD, find_spec_file recognizes every naming era and excludes auxiliaries., `_resolve_repo_dir` treats values that cannot be paths as unresolvable. (+10 more)
+Nodes (21): EpicsSectionInRenderDashboard, NonSpecDirsGitignoreSync, OpenSpecSyncPending, OpenSpecUntrackableTaskIds, artifact-policy.md documents which _NON_SPEC_DIRS entries are gitignored     SDD, artifact-policy.md documents which _NON_SPEC_DIRS entries are gitignored     SDD, `_resolve_repo_dir` treats values that cannot be paths as unresolvable., `_resolve_repo_dir` treats values that cannot be paths as unresolvable. (+13 more)
 
 ### Community 84 - "Community 84"
 Cohesion: 0.06
 Nodes (37): check_repo(), _ci_runs_tests(), _command_values(), _comment_lines(), _is_test_path(), _key_value(), lint_config_evidence(), main() (+29 more)
 
 ### Community 85 - "Community 85"
-Cohesion: 0.08
-Nodes (13): ClassifyTest, CliTest, HeartbeatTest, LedgerBase, Unit tests for the URL-keyed PR ledger and its recovery sweep., A runner that answers every `gh pr view` with `payload`., A brief write failure for one PR is recorded and skipped; the merged         PR', `register`/`heartbeat` must never block behind a slow `gh` call. (+5 more)
+Cohesion: 0.07
+Nodes (14): ClassifyTest, CliTest, HeartbeatTest, LedgerBase, Unit tests for the URL-keyed PR ledger and its recovery sweep., A runner that answers every `gh pr view` with `payload`., A fake opener registers, watches briefly, then vanishes; CI goes         red; re, A brief write failure for one PR is recorded and skipped; the merged         PR' (+6 more)
 
 ### Community 86 - "Community 86"
 Cohesion: 0.09
@@ -2568,8 +2595,8 @@ Cohesion: 0.08
 Nodes (56): parse(), Classify a raw front-door argument string.      Args:         raw: Everything th, _dispatch_fields(), Pin the front door's invocation grammar.  Every form in `worktrail-help`'s refer, Collision fact 1: `new` is also the plan-a-feature intent keyword, so the     no, `implement spec <id>` was the documented v1 form; the filler stays legal., `fix <request>` was advertised for years and matched by nothing, so it     reach, Collision fact 2: free text containing `handoff` scores Route E at high     conf (+48 more)
 
 ### Community 95 - "Community 95"
-Cohesion: 0.06
-Nodes (43): history_path(), load(), Cross-sweep detection of remediation-table findings that keep recurring despite, Extend the streak for every identity re-affirmed this sweep and drop     every o, record_and_detect(), save(), sweep_and_record(), _append() (+35 more)
+Cohesion: 0.26
+Nodes (15): _append(), default_log_path(), log_judged_pairs(), log_outcome(), log_shown(), Append one `judged` record per pair the relatedness judgment decided.      All r, Read every record from the log, skipping any unparseable line.     Returns `[]`, Compute `shown`/`consolidated`/`declined` counts and the derived     precision ( (+7 more)
 
 ### Community 96 - "Community 96"
 Cohesion: 0.12
@@ -2584,8 +2611,8 @@ Cohesion: 0.09
 Nodes (20): audit(), _jaccard(), main(), Lowercase word tokens with stop-word removal., Combine feature_summary + user_request_excerpt for a richer token set., Return only the fields useful for the LLM comparison., Audit the spec corpus under `specs_root` (and any `extra_roots`, e.g.     an Ope, _score_label() (+12 more)
 
 ### Community 99 - "Community 99"
-Cohesion: 0.07
-Nodes (8): classify(), Classify a request. `state` keys (all optional): active_specs (int),     pending, Classify a request. `state` keys (all optional): active_specs (int),     pending, resumable_state=False (from check_resumable_state.py) disqualifies Route E     o, resumable_state=False (from check_resumable_state.py) disqualifies Route E     o, TestOverridesAndSignals, TestResumableState, Any
+Cohesion: 0.06
+Nodes (10): classify(), Classify a request. `state` keys (all optional): active_specs (int),     pending, Classify a request. `state` keys (all optional): active_specs (int),     pending, resumable_state=False (from check_resumable_state.py) disqualifies Route E     o, The B ('epic-planning') scoring previously fired its 'epic-word' signal on     a, resumable_state=False (from check_resumable_state.py) disqualifies Route E     o, TestEpicWordIntent, TestOverridesAndSignals (+2 more)
 
 ### Community 100 - "Community 100"
 Cohesion: 0.14
@@ -2644,12 +2671,12 @@ Cohesion: 0.05
 Nodes (40): REMOVED Requirements, ADDED Requirements, MODIFIED Requirements, Requirement: A retired model gates its own cell with a distinct failure class, Requirement: A single selector walks a tier row across targets in preference order, Requirement: An infra failure hops within the same spawn after retries are exhausted, Requirement: Capacity gates key on target and model, Requirement: Effort values are validated per harness (+32 more)
 
 ### Community 114 - "Community 114"
-Cohesion: 0.15
-Nodes (13): Path, SpawnResult, _brief(), ExhaustionTestBase, A bare `repo:` frontmatter value (e.g. `repo: aspens`, not resolved     against, A partially evaluated run must still be applied by the drain pre-pass.      `cmd, A real `SpawnResult` carrying 1.1's exhaustion fields.      The real NamedTuple, _spawn_result() (+5 more)
+Cohesion: 0.10
+Nodes (21): SpawnResult, Path, Path, SpawnResult, IntakeConvergenceE2ETestBase, End-to-end regression for the motivating brief that drove autonomous-intake-brie, Fails only `gh` invocations; real `git grep` calls pass through         unpatche, A `git init`'d `<repos_root>/worktrail/` with the drain.py needle         and an (+13 more)
 
 ### Community 115 - "Community 115"
-Cohesion: 0.05
-Nodes (41): LiveSpawn, _merge_base_with_worktree_head(), Return `git merge-base <start_ref> <worktree HEAD>` computed in `repo`.      The, Return `git merge-base <start_ref> <worktree HEAD>` computed in `repo`.      The, The repo policy's `pre_commit_cmd`, read once on first access., Journal one `learned_notes` marker for the first prompt carrying notes., Format templates for where a worker reads its brief.          Resolved once per, The repo policy's `pre_commit_cmd`, read once on first access. (+33 more)
+Cohesion: 0.06
+Nodes (30): _call(), _call_capturing_timeout(), _fake_spawn_factory(), AC-1: WORKER_TIMEOUT_DEFAULT == 1800 (module imported without env override)., AC-2: ORCH_WORKER_TIMEOUT=600 overrides the 1800 default., AC-5: task["timeout"]=2700, run default 1800 → spawn_claude_p called with 2700., AC-6: task["timeout"]=900, run default 1800 → spawn_claude_p called with 900., AC-7: no task timeout key → spawn_claude_p called with run-level default 1800. (+22 more)
 
 ### Community 116 - "Community 116"
 Cohesion: 0.10
@@ -2709,7 +2736,7 @@ Nodes (19): ClearTasksCommand, FromVerifyLogicTests, GroupBranchReconstruction, 
 
 ### Community 130 - "Community 130"
 Cohesion: 0.08
-Nodes (28): _fake_report(), FakeSpawn, FakeVerifier, _make_integrate_one(), QuarantineIsLoggedLive, Return (integrate_one_fn, events_list).      events       — list that records ev, A group entering QUARANTINED must say so in the log at that moment. On     2026-, Stand-in for verify.Verifier.      verify_one adds the group to merged by defaul (+20 more)
+Nodes (29): _fake_report(), FakeSpawn, FakeVerifier, _make_integrate_one(), QuarantineIsLoggedLive, Return (integrate_one_fn, events_list).      events       — list that records ev, A group entering QUARANTINED must say so in the log at that moment. On     2026-, Stand-in for verify.Verifier.      verify_one adds the group to merged by defaul (+21 more)
 
 ### Community 131 - "Community 131"
 Cohesion: 0.11
@@ -2728,20 +2755,20 @@ Cohesion: 0.05
 Nodes (37): ADDED Requirements, Requirement: A CLI applies and checks normalization, Requirement: Changes with untrackable ids are not reported ready or complete, Requirement: Checkboxes outside a group are reported, never guessed, Requirement: Normalization assigns N.M ids under the enclosing group, Requirement: Untrackable top-level checkboxes are detected structurally, Scenario: A change without untrackable checkboxes is unchanged, Scenario: A checkbox before the first heading (+29 more)
 
 ### Community 135 - "Community 135"
-Cohesion: 0.09
-Nodes (10): JudgeRiskFailureModeTest, ParseAnswersTest, Every failure mode must return None -- the "use the keyword table" signal., Replay the whole recorded probe set through the real composition., The direction that matters: auto-merge lands low/medium unattended., The premise, pinned. If the keyword table is ever fixed to pass         these, t, The recorded answer for ``probe_id`` in the API's own response shape., A malformed response must fail into the fallback, not into a tier. (+2 more)
+Cohesion: 0.07
+Nodes (12): ComposeTierTest, JudgeRiskFailureModeTest, ParseAnswersTest, Every failure mode must return None -- the "use the keyword table" signal., Replay the whole recorded probe set through the real composition., The direction that matters: auto-merge lands low/medium unattended., The premise, pinned. If the keyword table is ever fixed to pass         these, t, The recorded answer for ``probe_id`` in the API's own response shape. (+4 more)
 
 ### Community 136 - "Community 136"
-Cohesion: 0.04
-Nodes (57): _console_scripts(), _first_bash_block_after(), CompletedProcess, Path, The Claude Code plugin surface must stay in lockstep with the package.  The skil, Handoff 20260813-104029: the Phase 5.5 guard docs' `$AUTO_MODE=true`     code bl, Handoff 20260813-104029: the Phase 5.5 guard docs' `$AUTO_MODE=true`     code bl, `references/foo.md` cross-links are load-bearing: the SKILL.md tells the     age (+49 more)
+Cohesion: 0.06
+Nodes (38): _console_scripts(), Path, The Claude Code plugin surface must stay in lockstep with the package.  The skil, `references/foo.md` cross-links are load-bearing: the SKILL.md tells the     age, `../worktrail-go/references/subagent-prompts.md#anchor` links between skills, Skills cite this repo's own docs (e.g. the GO design records under     `docs/des, The authoring layer dispatches to OpenSpec's `/opsx:*` commands now.      A skil, Both bundled sync entry points must use the fetched remote baseline and     refu (+30 more)
 
 ### Community 137 - "Community 137"
-Cohesion: 0.19
-Nodes (33): Any, Path, PullHookItem, exit_code(), 0 when every item is settled, 1 when any needs a retry or attention., 0 when every item is settled, 1 when any needs a retry or attention., briefs(), envelope() (+25 more)
+Cohesion: 0.18
+Nodes (36): Any, Path, PullHookItem, exit_code(), ingest_once(), Process at most one relay item. Returns None when the channel is empty., Process at most one relay item. Returns None when the channel is empty., 0 when every item is settled, 1 when any needs a retry or attention. (+28 more)
 
 ### Community 138 - "Community 138"
 Cohesion: 0.08
-Nodes (16): SpawnResult, Path, _brief(), QueueTriageTestBase, `inventory(exclude_repos=...)` drops whole repo groups the operator has     excl, `__none__` is a bucket, not a repo: even a (nonsensical) exclusion         entry, TestConsumeAnsweredGuidance, TestConsumeRepoDecision (+8 more)
+Nodes (15): Path, _brief(), QueueTriageTestBase, `inventory(exclude_repos=...)` drops whole repo groups the operator has     excl, `__none__` is a bucket, not a repo: even a (nonsensical) exclusion         entry, TestConsumeAnsweredGuidance, TestConsumeRepoDecision, TestEvaluateGroupPremiseCheckWiring (+7 more)
 
 ### Community 139 - "Community 139"
 Cohesion: 0.05
@@ -2752,8 +2779,8 @@ Cohesion: 0.05
 Nodes (37): dependabot-manifest-check-scaffold Specification, Requirements, Purpose, Requirement: absent or empty Dependabot config is a clean pass, Requirement: every checkable ecosystem entry must have a manifest under its directory, Requirement: multi-directory entries are checked per directory, with glob patterns skipped, Requirement: propose scaffolds the manifest check workflow and its vendored script, Requirement: scaffolded workflow targets the repo's actual branch model (+29 more)
 
 ### Community 141 - "Community 141"
-Cohesion: 0.07
-Nodes (38): _assert_archive_had_no_side_effects(), _fake_gh_and_openspec_archive_subprocess_run(), _fake_gh_subprocess_run(), _fake_openspec_archive_run(), _init_repo_with_origin(), Real `git`/other commands pass through to the real subprocess.run; the     `open, Defense-in-depth: even if a finding somehow reaches this action with an     unch, Commit a fully-checked change (plus an optional delta spec under     `specs/<cap (+30 more)
+Cohesion: 0.06
+Nodes (53): archive_openspec_change(), Resume every sync-pending spec found under `repos_root` by spawning     `/opsx:s, Resume every sync-pending spec found under `repos_root` by spawning     `/opsx:s, Resume every sync-pending spec found under `repos_root` by spawning     `/opsx:s, Archive a `complete`-stage OpenSpec change and open a PR. Reuses     `close_stal, Archive a `complete`-stage OpenSpec change and open a PR. Reuses     `close_stal, Archive a `complete`-stage OpenSpec change and open a PR. Reuses     `close_stal, resume_sync_pending() (+45 more)
 
 ### Community 142 - "Community 142"
 Cohesion: 0.05
@@ -2765,7 +2792,7 @@ Nodes (14): LiveSpawnRoleAgentsTests, LiveSpawnTierRoutingTests, role_agents let
 
 ### Community 144 - "Community 144"
 Cohesion: 0.05
-Nodes (30): AutoMergeEdgeCases, AutoMergeFailureQuarantines, BaseFailureQuarantinesDependents, CiFixExhaustionPath, CiFixTimeoutSalvageAndRetry, ClassifyChecks, CleanGreenPath, ConflictArisesDuringCiWaitPath (+22 more)
+Nodes (32): AutoMergeEdgeCases, AutoMergeFailureQuarantines, AutoMergeMethodFallback, BaseFailureQuarantinesDependents, CiFixExhaustionPath, CleanGreenPath, ConflictArisesDuringCiWaitPath, ConflictResolvePath (+24 more)
 
 ### Community 145 - "Community 145"
 Cohesion: 0.08
@@ -2792,15 +2819,15 @@ Cohesion: 0.07
 Nodes (14): classify_risk(), Risk tier and its labels for free-text change prose.      Two backends over the, Risk tier and its labels for free-text change prose.      Two backends over the, RISK_SIGNALS' 'docs-only' tier previously matched any bare mention of     docs/d, RISK_SIGNALS' 'authz' regex is `\\bauth(entication|orization)?\\b`, and     `\\b, Locks the two invariants the 2026-09-10 sibling audit (brief     20260910-110957, RISK_SIGNALS' 'docs-only' tier previously matched any bare mention of     docs/d, RISK_SIGNALS' 'authz' regex is `\\bauth(entication|orization)?\\b`, and     `\\b (+6 more)
 
 ### Community 151 - "Community 151"
-Cohesion: 0.06
-Nodes (29): _load_yaml_mapping(), `yaml.safe_load` a full document, returning it only if it parsed to a     mappin, Validate a raw `routing:` mapping (from either `go-policy.yaml` or the     machi, `yaml.safe_load` a full document, returning it only if it parsed to a     mappin, Validate a raw `routing:` mapping (from either `go-policy.yaml` or the     machi, _validate_routing(), _check(), list_opencode_models() (+21 more)
+Cohesion: 0.08
+Nodes (24): _check(), _init(), main(), _migrate(), Where `--init` writes and `load_policy()` looks: `policy.resolved_routing_file_p, Where `--init` writes and `load_policy()` looks: `policy.resolved_routing_file_p, `worktrail-routing --check`: walk every declared `routing.tiers` cell     and re, `worktrail-routing --check`: walk every declared `routing.tiers` cell     and re (+16 more)
 
 ### Community 152 - "Community 152"
 Cohesion: 0.16
 Nodes (35): _chain(), Tests for the DAG-shape signal (parallelism.py): profile()/estimate_minutes() st, _task(), test_a_completed_task_with_missing_test_scope_is_not_flagged(), test_a_completed_writer_no_longer_extends_a_same_file_chain(), test_a_fan_out_reports_its_width_and_its_longest_chain(), test_a_fully_pending_plan_evaluates_exactly_as_before(), test_a_fully_serialised_chain_is_reported_as_width_one() (+27 more)
 
 ### Community 153 - "Community 153"
-Cohesion: 0.09
+Cohesion: 0.08
 Nodes (35): _Edge, _apply_relatedness_judgment(), _coerce_id_list(), _compute_clusters_inner(), _id_matches(), _is_blocked_by_pair(), _judgment_candidates(), _llm_gate_clusters() (+27 more)
 
 ### Community 154 - "Community 154"
@@ -2868,8 +2895,8 @@ Cohesion: 0.19
 Nodes (25): changed_paths(), _current_branch(), _head_matches_pushed_remote(), is_docs_only(), is_promotion_pr(), main(), _matches_any(), fnmatch-based glob match with light gitignore-style '**' handling. (+17 more)
 
 ### Community 170 - "Community 170"
-Cohesion: 0.12
-Nodes (14): EnvProfileTestCase, Tests for `env_profile.resolve_env_profile` -- the `auth.profile` lane that supp, Refused, not resolved relative to the routing file: an explicit         `--model, An operator reading the error must know which target, which profile,         and, One sentinel, every raising path. The key holding SECRET is only         ever pr, Resolve, assert `OperatorConfigError`, and assert the sentinel secret         is, `keys` and `expect` are independent axes: asserting provenance on a         key, TestExpect (+6 more)
+Cohesion: 0.09
+Nodes (27): OperatorConfigError, _config_error(), _key_hint(), Resolve a routing target's `auth.profile` into the environment variables a harne, The one-line remediation shared by the "not set" and "is empty" cases., Build the one error shape every profile failure uses: what is wrong,     for whi, Return the `{key: value}` environment a target's `auth.profile` supplies.      `, resolve_env_profile() (+19 more)
 
 ### Community 171 - "Community 171"
 Cohesion: 0.08
@@ -2881,7 +2908,7 @@ Nodes (33): compile-import-dependency-inference Specification, Requirements, Pur
 
 ### Community 173 - "Community 173"
 Cohesion: 0.13
-Nodes (20): _RoutedRunner, is_preflight_query_error(), main(), push_remote_name(), Required status check contexts for `branch`, or None if the query failed.      A, `GET /repos/{owner}/{repo}` as a dict, or None if the query failed., True when a `required_checks_gate` failure `reason` reflects a failed     *read*, True only when `branch` has at least one required status check AND the     repo (+12 more)
+Nodes (21): _RoutedRunner, is_preflight_query_error(), main(), owner_repo_from_git(), push_remote_name(), `GET /repos/{owner}/{repo}` as a dict, or None if the query failed., True when a `required_checks_gate` failure `reason` reflects a failed     *read*, True only when `branch` has at least one required status check AND the     repo (+13 more)
 
 ### Community 174 - "Community 174"
 Cohesion: 0.06
@@ -2892,8 +2919,8 @@ Cohesion: 0.12
 Nodes (15): _GhWorldHelper, QuarantinedTailGroupPickedUpByQuarantineSelfcheck, reconcile_unreconciled_tail_evidence turns each detect_unreconciled_tail_evidenc, Stateful git+gh fake standing in for a real remote across repeated         recon, A repeated call over the same finding/journal must reuse the PR the         firs, A finding whose tail branch conflicts with base on merge is         quarantined, Two findings in the same call are reconciled independently: one         quaranti, Regression test for design.md's "no dashboard change needed" claim: a     synthe (+7 more)
 
 ### Community 176 - "Community 176"
-Cohesion: 0.13
-Nodes (9): _extract_signal(), Strip the leading YYYYMMDD-HHMMSS- timestamp prefix, if present.      A filename, Extract a Cluster Signal from a queued brief.      Returns a dict with `repo`, `, _slug(), ExtractSignalTests, Dashboard Advisory Surfaces Brief-vs-Task Matches: `target-task-match`     edges, TargetTaskMatchTests, _write_brief() (+1 more)
+Cohesion: 0.11
+Nodes (10): compute_clusters(), _extract_signal(), Extract a Cluster Signal from a queued brief.      Returns a dict with `repo`, `, Public entry point: scan `queue_dir` for queued briefs, extract Cluster     Sign, ComputeClustersTests, ExtractSignalTests, Dashboard Advisory Surfaces Brief-vs-Task Matches: `target-task-match`     edges, TargetTaskMatchTests (+2 more)
 
 ### Community 177 - "Community 177"
 Cohesion: 0.06
@@ -2952,8 +2979,8 @@ Cohesion: 0.12
 Nodes (20): AddOnContext, AddOnFailure, AddOnRunLog, _git(), Shared add-on runner: install/configure/run each configured add-on, then stage a, What an `AddOn`'s `install`/`configure`/`run` receive as `ctx`., What `run_addons` did for one configured add-on.      Returned to the caller (`i, A `required` add-on's install/configure/run step failed.      Per design D4, `ru (+12 more)
 
 ### Community 191 - "Community 191"
-Cohesion: 0.13
-Nodes (27): `--cwd` targets a worktree without relocating the calling session.      This rep, WorkingDirectoryTargetingTests, Path, Path, infer_repo(), InferenceResult, _known_repos(), Deterministic repo inference from a handoff brief's focus text.  Three rules, tr (+19 more)
+Cohesion: 0.19
+Nodes (25): Path, Path, infer_repo(), InferenceResult, _known_repos(), Deterministic repo inference from a handoff brief's focus text.  Three rules, tr, Map repo basename -> absolute resolved checkout path.      A known repo is a dir, Infer the repo a brief's `focus` refers to, per design D1.      Tries rule (a), (+17 more)
 
 ### Community 192 - "Community 192"
 Cohesion: 0.14
@@ -2964,8 +2991,8 @@ Cohesion: 0.12
 Nodes (11): AutoResolveAddAddInitTests, IntegrateOneDepOnQuarantinedTests, MarkIntegrateCompleteTests, Real-git tests for deterministic add/add package-init conflict resolution., Branch off main and ADD tools/__init__.py with `content`., Check out `into`, merge `other`, asserting the merge actually conflicts., add/add on a non-init file is left for the worker/quarantine path., A real modify/modify conflict on __init__.py is NOT auto-unioned. (+3 more)
 
 ### Community 194 - "Community 194"
-Cohesion: 0.10
-Nodes (9): CiFixRerunProbe, _FlipsToMergedAfterNViewsRun, LiveMergeRecheckIntegration, FakeRun whose failing CI log names a test file, plus a `gh pr diff     --name-on, A red check whose failing test lives outside this PR's diff can never     be fix, FakeRun that returns `flip_after`-many unmerged `view()`s for a branch,     then, PR #339 shape end-to-end through run_all: wait_and_fix_ci exhausts its     3-str, Guard against a false-positive recheck: if the PR genuinely never         merges (+1 more)
+Cohesion: 0.08
+Nodes (14): CiFixRerunProbe, CiFixTimeoutSalvageAndRetry, _DirtyRun, _FlipsToMergedAfterNViewsRun, LiveMergeRecheckIntegration, FakeRun whose worktree `git status --porcelain` reports a tracked change., 2026-09-02, group feature-3: the ci-fix worker had already formatted the     fil, FakeRun whose failing CI log names a test file, plus a `gh pr diff     --name-on (+6 more)
 
 ### Community 195 - "Community 195"
 Cohesion: 0.16
@@ -3005,7 +3032,7 @@ Nodes (27): audit_all_specs(), audit_all_specs_with_hints(), _changed_paths_via_
 
 ### Community 204 - "Community 204"
 Cohesion: 0.08
-Nodes (15): _score_routes(), Replay every golden scenario and assert its expectations exactly., The H ('refactor-debt') scoring previously fired its bare 'refactor-word'     si, The G ('spec-change') scoring previously fired its bare     'change ... from ..., The H ('refactor-debt') scoring previously fired its bare 'refactor-word'     si, The D ('implementation') scoring's 'spec-id' signal (_SPEC_ID_RE)     previously, The C ('feature-planning') scoring previously fired its bare     'feature-word', The G ('spec-change') scoring previously fired its bare     'change ... from ... (+7 more)
+Nodes (16): _score_routes(), Replay every golden scenario and assert its expectations exactly., The H ('refactor-debt') scoring previously fired its bare 'refactor-word'     si, The B ('epic-planning') scoring previously fired its 'epic-word' signal on     a, The G ('spec-change') scoring previously fired its bare     'change ... from ..., The H ('refactor-debt') scoring previously fired its bare 'refactor-word'     si, The D ('implementation') scoring's 'spec-id' signal (_SPEC_ID_RE)     previously, The C ('feature-planning') scoring previously fired its bare     'feature-word' (+8 more)
 
 ### Community 205 - "Community 205"
 Cohesion: 0.19
@@ -3044,7 +3071,7 @@ Cohesion: 0.08
 Nodes (13): _fake_gh_many_candidates(), _fake_gh_single_pr(), _FakeCompleted, Unit tests for router/audit_postmerge.py marker persistence — no live `gh` calls, A fake `subprocess.run` returning one merged PR whose `statusCheckRollup`     is, A fake `subprocess.run` whose `gh pr list` returns `count` candidate     merged, test_first_run_lookback_is_n_days_before_now(), test_list_merged_prs_only_fetches_max_prs_worth_of_candidates() (+5 more)
 
 ### Community 214 - "Community 214"
-Cohesion: 0.09
+Cohesion: 0.10
 Nodes (7): _attestation_entry(), `decision` subcommand / `record_decision_event`: the run-record side of     the, The narrow, versioned managed-attestation entry API., `decision` subcommand / `record_decision_event`: the run-record side of     the, The narrow, versioned managed-attestation entry API., TestManagedCodexAttestation, TestPendingDecisionEvents
 
 ### Community 215 - "Community 215"
@@ -3081,7 +3108,7 @@ Nodes (11): _brief(), Even with an explicit constant `--by` label. Without the p
 
 ### Community 223 - "Community 223"
 Cohesion: 0.10
-Nodes (36): CreateFn, FeedbackAckFn, PersistFn, RecordFn, Any, Path, PullHookItem, MonkeyPatch (+28 more)
+Nodes (31): CreateFn, FeedbackAckFn, PersistFn, RecordFn, Any, Path, PullHookItem, MonkeyPatch (+23 more)
 
 ### Community 224 - "Community 224"
 Cohesion: 0.07
@@ -3112,8 +3139,8 @@ Cohesion: 0.11
 Nodes (12): CiFixLoopCapacityBlock, ExhaustedSpawn, LiveSpawnFailsClosed, _no_mutations(), OkSpawn, A capacity block costs no group-worker strike (spawn-caller-exhausted-audit 2.2), Minimal stand-in for spawnlib.SpawnResult., A group-worker spawn whose every cell was capacity-gated. (+4 more)
 
 ### Community 231 - "Community 231"
-Cohesion: 0.16
-Nodes (27): dashboard_snapshot(), effective_since(), first_run_lookback(), list_merged_prs(), load_state(), main(), The repo's persisted `last_swept_at` ISO8601 string, or `None` if     absent/cor, Persist `last_swept_at`, preserving any other keys already in the     repo's sta (+19 more)
+Cohesion: 0.10
+Nodes (41): dashboard_snapshot(), effective_since(), first_run_lookback(), list_merged_prs(), load_state(), main(), The repo's persisted `last_swept_at` ISO8601 string, or `None` if     absent/cor, Persist `last_swept_at`, preserving any other keys already in the     repo's sta (+33 more)
 
 ### Community 232 - "Community 232"
 Cohesion: 0.17
@@ -3308,8 +3335,8 @@ Cohesion: 0.07
 Nodes (29): DepOnQuarantinedCascade, EdgeCases, EmptyDiffGuard, MultiGroupLoopShapes, MultipleGroupsReconciliation, NoExistingBranchOrPR, NoForceResetExistingRemoteBranch, PRLabels (+21 more)
 
 ### Community 280 - "Community 280"
-Cohesion: 0.09
-Nodes (12): _completed_claude_stream(), FormatAutomergeEvidenceNoteTests, JournalPathForTests, LiveSpawnCodexTests, A real completed claude `result` event -- non-zero API time, one turn,     non-z, One scripted `subprocess.run` worker outcome, recording each argv., `run_research_session` and `smoke` must reach the REAL `spawn_agent`.      Pre-c, route:J automerge_evidence consumer audit: verify.run_all()'s     automerge_evid (+4 more)
+Cohesion: 0.07
+Nodes (16): _completed_claude_stream(), FormatAutomergeEvidenceNoteTests, JournalPathForTests, LiveSpawnCodexTests, A real completed claude `result` event -- non-zero API time, one turn,     non-z, One scripted `subprocess.run` worker outcome, recording each argv., `run_research_session` and `smoke` must reach the REAL `spawn_agent`.      Pre-c, _role_agent_model is the shared per-role (agent, model) resolution used by     t (+8 more)
 
 ### Community 281 - "Community 281"
 Cohesion: 0.06
@@ -3336,16 +3363,16 @@ Cohesion: 0.16
 Nodes (8): _git_repo(), Writes each {filename: content} pair under docs/specs/<spec_id>/., A repo directory recognized by discover_repo_names() (has a `.git/`)., _spec_dir(), TestCheckRepo, TestCli, TestSweep, Path
 
 ### Community 287 - "Community 287"
-Cohesion: 0.16
-Nodes (21): RunFn, Exception, Path, _default_run(), _err(), _GitInvocationError, _has_staged_changes(), _invoke() (+13 more)
+Cohesion: 0.17
+Nodes (20): RunFn, Path, _default_run(), _err(), _GitInvocationError, _has_staged_changes(), _invoke(), _PathOutsideRoot (+12 more)
 
 ### Community 288 - "Community 288"
 Cohesion: 0.17
 Nodes (24): Any, Path, base_dir(), check_brief(), _default_fetch(), main(), _md_files(), parse_watch_entry() (+16 more)
 
 ### Community 289 - "Community 289"
-Cohesion: 0.14
-Nodes (21): PlanShapeError, A settled plan fails one of `parallelism.shape_problems`'s D2 rules.      Carrie, apply_to_tasks(), cache_path(), fingerprint(), load_cached(), _norm_str_list(), The compiled RunPlan: per-task file scope and dependency edges, cached by conten (+13 more)
+Cohesion: 0.16
+Nodes (20): apply_to_tasks(), cache_path(), fingerprint(), load_cached(), _norm_str_list(), The compiled RunPlan: per-task file scope and dependency edges, cached by conten, Content hash of everything a compile pass would read, minus run status.      Sta, One file per (change, content version). Old versions are left in place:     they (+12 more)
 
 ### Community 290 - "Community 290"
 Cohesion: 0.15
@@ -3388,8 +3415,8 @@ Cohesion: 0.10
 Nodes (8): CLIRunBudgetArgs, FireNotifyTests, LiveRunRealSignature, ProgressEmitterTests, --run-budget parses (and converts to seconds) from live.py's main()., _stop_emitter is set and the timer thread fires at the right cadence., Run a minimal fake fan-out with progress_interval wired in.          We replace, When progress_interval is None, no emitter thread is spawned.
 
 ### Community 300 - "Community 300"
-Cohesion: 0.13
-Nodes (16): _init_repo(), PipelineResumeTest, A MERGED group is terminal success — not quarantined — on resume., AC-013: A group with pr_url but state==OPEN is not re-integrated; resumes at ver, AC-013: Completed fan-out tasks are reconstructed as done and not re-driven., AC-013: Base-before-dependent order is preserved across the resumed run., Error scenario: an unreadable journal on resume starts fresh rather than crashin, --from-verify reads journal groups and passes correct group_branch to verify. (+8 more)
+Cohesion: 0.14
+Nodes (15): _init_repo(), PipelineResumeTest, A MERGED group is terminal success — not quarantined — on resume., AC-013: A group with pr_url but state==OPEN is not re-integrated; resumes at ver, AC-013: Completed fan-out tasks are reconstructed as done and not re-driven., AC-013: Base-before-dependent order is preserved across the resumed run., Error scenario: an unreadable journal on resume starts fresh rather than crashin, --from-verify reads journal groups and passes correct group_branch to verify. (+7 more)
 
 ### Community 301 - "Community 301"
 Cohesion: 0.12
@@ -3468,11 +3495,11 @@ Cohesion: 0.19
 Nodes (22): check(), _commit_touched_path_since(), correlate(), fetch_review_threads(), _find_matching_decision(), _format_human(), _load_decisions(), main() (+14 more)
 
 ### Community 320 - "Community 320"
-Cohesion: 0.15
+Cohesion: 0.16
 Nodes (8): _brief_id(), file_checkbox_drift_brief(), Write exactly one Checkbox Drift Brief for `repo` into `queue_base/queue/`., _render(), _slug(), FileCheckboxDriftBriefTest, Any, Path
 
 ### Community 321 - "Community 321"
-Cohesion: 0.15
+Cohesion: 0.16
 Nodes (8): _brief_id(), file_stale_bookkeeping_brief(), Write exactly one Stale Bookkeeping Drift Brief for `repo` into     `queue_base/, _render(), _slug(), FileStaleBookkeepingBriefTest, Any, Path
 
 ### Community 322 - "Community 322"
@@ -3485,15 +3512,15 @@ Nodes (11): E2EBase, The whole point: once claimed, another agent cannot claim t
 
 ### Community 324 - "Community 324"
 Cohesion: 0.05
-Nodes (25): _answers(), ApplyRelatednessJudgmentTest, ComputeClustersWiringTest, JudgePairsBatchTest, JudgePairTest, JudgmentCandidateSelectionTest, LogJudgedPairsTest, Builds real Cluster Signals through `_extract_signal`, so these tests     exerci (+17 more)
+Nodes (27): _answers(), ApplyRelatednessJudgmentTest, ComputeClustersWiringTest, JudgePairsBatchTest, JudgePairTest, JudgmentCandidateSelectionTest, LogJudgedPairsTest, _parse_fm() (+19 more)
 
 ### Community 325 - "Community 325"
 Cohesion: 0.12
 Nodes (18): extract_label_correction_mentions(), _phase_2_intake_gate_text(), _proves_ci_watch_loop_stamps_no_automerge_on_blocking(), _proves_generated_automerge_workflow_gates_on_risk_labels(), _proves_pre_pr_gate_computes_automerge_labels(), _proves_reconcile_repo_self_heals_both_labels(), _proves_run_record_finish_applies_risk_label_unconditionally(), worktrail-go SKILL.md claims worktrail-reconcile-pr-labels's periodic     sweep (+10 more)
 
 ### Community 326 - "Community 326"
-Cohesion: 0.12
-Nodes (38): SafeDumper, ScalarNode, _find_frontmatter_block(), is_canonical_style(), LiteralStr, Marker subclass so the YAML dumper renders this value as a literal     block sca, Strict counterpart to `split_frontmatter`: confirm `content` is a     well-forme, Canonically serialize a brief frontmatter dict to YAML text (no ``---`` fences). (+30 more)
+Cohesion: 0.10
+Nodes (30): build_seed(), main(), parse_brief(), _parse_sections(), Parse a brief and build the go `new`-pipeline brainstorm seed.      Mapping (see, Parse YAML frontmatter and ## sections from a brief file.      Returns {"frontma, Split body on `## ` headings; return {heading: content} dict., SafeDumper (+22 more)
 
 ### Community 327 - "Community 327"
 Cohesion: 0.26
@@ -3540,16 +3567,16 @@ Cohesion: 0.17
 Nodes (20): audit_all_specs(), _candidate_base_refs(), _changed_paths_via_git(), check_changed_specs(), check_spec_coverage(), collect_task_references(), discover_declared_identifiers(), _git_show() (+12 more)
 
 ### Community 338 - "Community 338"
-Cohesion: 0.07
-Nodes (49): build_pending_decision(), check(), _collect_task_files(), _decision_helpers(), _fallback_find_spec_file(), _files_from_traceability_matrix(), main(), _non_file_artifact_note() (+41 more)
+Cohesion: 0.08
+Nodes (46): build_pending_decision(), check(), _collect_task_files(), _decision_helpers(), _fallback_find_spec_file(), _files_from_traceability_matrix(), main(), _non_file_artifact_note() (+38 more)
 
 ### Community 339 - "Community 339"
 Cohesion: 0.11
 Nodes (20): _ambiguity_question(), _ci_repair_hits(), cited_pr_states(), _classify_risk_by_keyword(), main(), _pr_repair_settled(), _pr_state(), True when every PR number cited in `text` is known MERGED/CLOSED --     the pr-r (+12 more)
 
 ### Community 340 - "Community 340"
-Cohesion: 0.13
-Nodes (20): ask(), compose_tier(), is_configured(), judge_risk(), parse_answers(), True when an API key is present. No network call, no key value read., Ask every question about ``text`` in one request. Raises on any failure., Round a 0-3 blast-radius score onto ``_TIERS``, clamped to its range. (+12 more)
+Cohesion: 0.24
+Nodes (13): ask(), compose_tier(), is_configured(), judge_risk(), parse_answers(), True when an API key is present. No network call, no key value read., Ask every question about ``text`` in one request. Raises on any failure., Round a 0-3 blast-radius score onto ``_TIERS``, clamped to its range. (+5 more)
 
 ### Community 341 - "Community 341"
 Cohesion: 0.18
@@ -3672,8 +3699,8 @@ Cohesion: 0.12
 Nodes (4): DetachCliTests, DetachLaunchTests, DetachWaitTests, _wait_for()
 
 ### Community 371 - "Community 371"
-Cohesion: 0.06
-Nodes (60): has_policy_file(), check_repo(), discover_repo_names(), _header_block(), main(), _names_match(), _norm(), check_repo() for every repo under `repos_root` that has a policy file. (+52 more)
+Cohesion: 0.07
+Nodes (46): check_repo(), discover_repo_names(), _header_block(), main(), _names_match(), _norm(), check_repo() for every repo under `repos_root` that has a policy file., Normalize a repo/comment name for comparison (case + separators). (+38 more)
 
 ### Community 372 - "Community 372"
 Cohesion: 0.09
@@ -3736,8 +3763,8 @@ Cohesion: 0.10
 Nodes (19): managed-codex-runtime-attestation Specification, Requirements, Purpose, Requirement: Attestation evidence is sanitized and attributable, Requirement: Attestation runs the safe probe under the managed boundary, Requirement: Fresh managed-session evidence is repeatable and advisory, Requirement: Success attests all direct-runtime signals, Scenario: Authentication is rejected after startup (+11 more)
 
 ### Community 387 - "Community 387"
-Cohesion: 0.07
-Nodes (27): Requirements, Requirement: A 3-tier complexity fallback resolves independent of task-purpose classification, Requirement: A profile-backed api cell keeps its settings-injected hooks, Requirement: An infra failure hops within the same spawn after retries are exhausted, Requirement: Clear supports an expired-only scope, Requirement: Configuring nothing new preserves current behavior exactly, Requirement: Effort values are validated per harness, Requirement: Legacy routing keys fail loud and migrate deterministically (+19 more)
+Cohesion: 0.11
+Nodes (18): Requirements, Requirement: A 3-tier complexity fallback resolves independent of task-purpose classification, Requirement: A profile-backed api cell keeps its settings-injected hooks, Requirement: An infra failure hops within the same spawn after retries are exhausted, Requirement: Configuring nothing new preserves current behavior exactly, Requirement: Effort values are validated per harness, Requirement: Legacy routing keys fail loud and migrate deterministically, Requirement: Review role defaults to claude:opus (+10 more)
 
 ### Community 388 - "Community 388"
 Cohesion: 0.17
@@ -3792,12 +3819,12 @@ Cohesion: 0.27
 Nodes (19): agent_workers_in_worktrees(), _arg_value(), compute(), find_live_runs(), _fmt_age(), list_procs(), main(), _proc_cwd() (+11 more)
 
 ### Community 401 - "Community 401"
-Cohesion: 0.17
-Nodes (17): evaluate(), main(), _runs_dir(), The on-disk record was mutated outside run_record.py's own renderer., The on-disk record was mutated outside run_record.py's own renderer., RunRecordFormatError, Any, Path (+9 more)
+Cohesion: 0.22
+Nodes (13): default_run_record_dir(), Replace any wrong-typed policy value with its `DEFAULTS` entry, one     warning, Machine-default run-record root (`worktrail_home()/runs`), as a string     so it, Machine-default run-record root (`worktrail_home()/runs`), as a string     so it, _sweep_key_types(), evaluate(), main(), _runs_dir() (+5 more)
 
 ### Community 402 - "Community 402"
-Cohesion: 0.09
-Nodes (13): machine_wide_exclude_repos(), `routing.drain.exclude_repos` from the machine-wide routing file only.      Read, `routing.agents`: `{<agent>: {default_model: str}}` — the per-agent     default-, `routing.drain`: `{agent: str, fallback_agents: [str], max_workers: int>=1}` —, `routing.agents`: `{<agent>: {default_model: str}}` — the per-agent     default-, `routing.drain`: `{agent: str, fallback_agents: [str], max_workers: int>=1,, _validate_routing_agents(), _validate_routing_drain() (+5 more)
+Cohesion: 0.07
+Nodes (17): machine_wide_exclude_repos(), `routing.drain.exclude_repos` from the machine-wide routing file only.      Read, `routing.agents`: `{<agent>: {default_model: str}}` — the per-agent     default-, `routing.drain`: `{agent: str, fallback_agents: [str], max_workers: int>=1}` —, `routing.agents`: `{<agent>: {default_model: str}}` — the per-agent     default-, `routing.drain`: `{agent: str, fallback_agents: [str], max_workers: int>=1,, _validate_routing_agents(), _validate_routing_drain() (+9 more)
 
 ### Community 403 - "Community 403"
 Cohesion: 0.19
@@ -3892,8 +3919,8 @@ Cohesion: 0.20
 Nodes (6): pr_url_in_output(), The PR URL `gh pr create` printed, or None. gh prints the new PR's URL     as it, Register an agent-typed `gh pr create` in the shared PR ledger, but only     onc, record_pr_create(), `record-pr`: the hook-facing path that registers an agent-typed     `gh pr creat, TestRecordPrCreate
 
 ### Community 426 - "Community 426"
-Cohesion: 0.14
-Nodes (9): Heartbeat freshness + dispatch-identity match + detached-owner state     for one, Heartbeat freshness + dispatch-identity match + detached-owner state     for one, _run_liveness(), _legacy_record_text(), `updated_at` heartbeat + `dispatch_id` identity -- the Active-run-resume     evi, Directly rewrite `updated_at` bypassing `_save()`'s own auto-stamp         (ever, `updated_at` heartbeat + `dispatch_id` identity -- the Active-run-resume     evi, Directly rewrite `updated_at` bypassing `_save()`'s own auto-stamp         (ever (+1 more)
+Cohesion: 0.03
+Nodes (104): count_ready_briefs(), find_complete_openspec_changes(), find_resumable_quarantines(), find_stale_bookkeeping_specs(), find_stale_branches(), find_sync_pending_specs(), find_verify_pending_specs(), Resume every verify-pending spec found under `repos_root` with a plain     full- (+96 more)
 
 ### Community 427 - "Community 427"
 Cohesion: 0.17
@@ -4020,16 +4047,16 @@ Cohesion: 0.07
 Nodes (13): _completed_result_stream(), FakeRun, KeepTranscripts, _noop_result_stream(), OpenCodeSpawn, A synthesized claude `result` event for a spawn that made zero API calls.      S, Returns scripted outcomes in order (last repeats); an Exception is raised., The ordinary claude `result` event of a real completed turn: non-zero     `durat (+5 more)
 
 ### Community 458 - "Community 458"
-Cohesion: 0.08
-Nodes (30): InferenceResult, Any, Collection, consume_answered_guidance(), consume_repo_decision(), _extract_json_objects(), _format_candidates(), group_queue_by_repo() (+22 more)
+Cohesion: 0.05
+Nodes (48): InferenceResult, Any, Collection, consecutive_keep_count(), consume_answered_guidance(), consume_repo_decision(), escalation_due(), _escalation_limits() (+40 more)
 
 ### Community 459 - "Community 459"
 Cohesion: 0.07
 Nodes (28): Requirement: External provenance is retained, Requirement: Feedback source routing is trusted and bounded, Requirement: Invalid events remain available for diagnosis, Requirement: Materialization uses WorkTrail's canonical handoff writer, Requirement: Only supported versioned envelopes are materialized, Requirement: Redelivery cannot create duplicate handoffs, Requirement: Relay acknowledgement follows durable queue persistence, Requirement: WorkTrail consumes external handoff events by pulling (+20 more)
 
 ### Community 460 - "Community 460"
-Cohesion: 0.14
-Nodes (27): _assignment_dynamic_paths(), _dynamic_imported_paths(), _dynamic_path_literal(), _imported_paths(), _js_candidates(), _js_imported_paths(), _module_candidates(), _path_from_file_hops() (+19 more)
+Cohesion: 0.05
+Nodes (98): FakeQueue, install_fake_queue(), make_config(), _make_needs_tasks_repo(), _make_ready_to_implement_repo(), Writable stand-in for work_queue.py list output, patched into drain., Writable stand-in for work_queue.py list output, patched into drain., Live reproduction 2026-10-03 (worktrail-drain, drain-logs/     2026-10-03T09-17- (+90 more)
 
 ### Community 461 - "Community 461"
 Cohesion: 0.20
@@ -4164,7 +4191,7 @@ Cohesion: 0.06
 Nodes (31): Requirement: propose links the doc from AGENTS.md, Requirement: propose scaffolds the PR labels doc, Requirement: the doc is excluded from drift reporting, Requirement: the doc matches the repo's branch model, Scenario: AGENTS.md with a tool-managed block, Scenario: AGENTS.md without a tool-managed block, Scenario: Customized doc is not drift, Scenario: Existing doc is never rewritten (+23 more)
 
 ### Community 495 - "Community 495"
-Cohesion: 0.18
+Cohesion: 0.17
 Nodes (15): check_repo_drift(), Run check_spec() across every numbered spec dir under repo/docs/specs/.      Ret, CheckRepoDriftIntegrationTests, CheckRepoDriftTests, make_clean_spec(), make_drifting_spec(), make_parent_spec(), make_task() (+7 more)
 
 ### Community 496 - "Community 496"
@@ -4176,8 +4203,8 @@ Cohesion: 0.26
 Nodes (7): _fake_git_head(), _mkgit(), Patch target for `_git_head_short`: map repo Path -> sha string|None., TestCheck, TestCli, TestResolvedSha, Path
 
 ### Community 498 - "Community 498"
-Cohesion: 0.12
-Nodes (8): compute_clusters(), Public entry point: scan `queue_dir` for queued briefs, extract Cluster     Sign, ComputeClustersTests, FullRecallSizeTwoTests, Cluster-level counterpart to VerifySameWorkFailOpenTests: now that         `_ver, Full-recall decision (2026-08-13): the size-2 near-identical bar is     gone, so, Regression fixture for the real PR #93 pair (design.md D2/D3): two     briefs ab, RealPR93RegressionTests
+Cohesion: 0.17
+Nodes (5): FullRecallSizeTwoTests, Cluster-level counterpart to VerifySameWorkFailOpenTests: now that         `_ver, Full-recall decision (2026-08-13): the size-2 near-identical bar is     gone, so, Regression fixture for the real PR #93 pair (design.md D2/D3): two     briefs ab, RealPR93RegressionTests
 
 ### Community 499 - "Community 499"
 Cohesion: 0.18
@@ -4336,8 +4363,8 @@ Cohesion: 0.11
 Nodes (11): `routing.targets`: the ordered `{name: {harness, pool, api_opt_in?, auth?}}`, `routing.targets`: the ordered `{name: {harness, pool, api_opt_in?, auth?}}`, _validate_routing_targets(), `_validate_routing_targets()` (1.1): the ordered `routing.targets`     mapping i, `auth` is carried through `_validate_routing_targets` verbatim (the     spawn la, Two sources for one auth lane; the spawn hard-fails, but `--check`         shoul, The subscription lane strips ANTHROPIC_API_KEY after injection, so         a pro, Not a conflict: CODEX_HOME selects the home, a profile could still         add e (+3 more)
 
 ### Community 538 - "Community 538"
-Cohesion: 0.13
-Nodes (19): _entry_is_tracked(), find_parent_spec(), find_task_statuses(), fix_spec(), _git_tracked(), _looks_repo_relative(), main(), parent_spec_status() (+11 more)
+Cohesion: 0.19
+Nodes (17): _entry_is_tracked(), find_parent_spec(), find_task_statuses(), fix_spec(), _git_tracked(), _looks_repo_relative(), main(), parent_spec_status() (+9 more)
 
 ### Community 539 - "Community 539"
 Cohesion: 0.24
@@ -4637,7 +4664,7 @@ Nodes (5): FrontmatterKeyValidationTests, route:J loader-frontmatter-schema-vali
 
 ### Community 615 - "Community 615"
 Cohesion: 0.10
-Nodes (15): An OpenSpec task's `files:` is a checklist scope line with no create/modify, An OpenSpec task's `files:` is a checklist scope line with no create/modify, FR-4: tasks with files: [] are silently skipped, FR-4: tasks with files: [] are silently skipped, Task with empty files list should be skipped., Task with empty files list should be skipped., Task without files field should be skipped., Task without files field should be skipped. (+7 more)
+Nodes (15): An OpenSpec task's `files:` is a checklist scope line with no create/modify, An OpenSpec task's `files:` is a checklist scope line with no create/modify, AC-2: no files present → silent, exit code 0, AC-2: no files present → silent, exit code 0, Pending impl task with no files present., Pending impl task with no files present., Pending impl task with multiple files, none present., Pending impl task with multiple files, none present. (+7 more)
 
 ### Community 616 - "Community 616"
 Cohesion: 0.11
@@ -4664,20 +4691,20 @@ Cohesion: 0.07
 Nodes (25): Requirement: A non-existent, non-filename-shaped path needle produces no verdict, Requirement: Path probes drop a pytest node-id suffix, Requirement: Real path needles keep their existing verdicts, Scenario: a bare node-id-shaped token is not a path, Scenario: a class-qualified node-id yields the same file, Scenario: a missing filename-shaped path still refutes, Scenario: a node-id needle confirms against its file, Scenario: a node-id yields its file as the probe (+17 more)
 
 ### Community 622 - "Community 622"
-Cohesion: 0.14
-Nodes (36): changed_change_dirs(), check(), check_marker(), main(), Does `change_dir` carry a compile marker matching its current content?      Retu, Check every OpenSpec change touched between `base_ref` and `head_ref`.      `cha, Stderr only -- shared by both output modes, same convention as     `compile.py`', OpenSpec change directories touched by `tasks.md` changes between two refs. (+28 more)
+Cohesion: 0.26
+Nodes (23): _allowed(), _call(), _dirty_worktree_for_branch(), _gh_json(), load_manifest(), main(), _mergeability(), _pr() (+15 more)
 
 ### Community 623 - "Community 623"
-Cohesion: 0.18
-Nodes (10): ExecuteConsolidationConfirm, AC-003: confirmed=True with N resolvable members results in         exactly one, AC-005's execute-time half: a member claimed out-of-band         immediately bef, Write a realistic queued-brief .md file; return its stem (brief id)., Edge case: confirmed=True with an empty resolvable_ids list does         not wri, Edge case: the consolidated brief's status: frontmatter field is         queued, The consolidated brief stamps its own capture source, written         canonical-, End-to-end regression for the documented SKILL.md usage         (`execute <membe (+2 more)
+Cohesion: 0.20
+Nodes (7): ExecuteConsolidationConfirm, AC-003: confirmed=True with N resolvable members results in         exactly one, AC-005's execute-time half: a member claimed out-of-band         immediately bef, Edge case: confirmed=True with an empty resolvable_ids list does         not wri, Edge case: the consolidated brief's status: frontmatter field is         queued, The consolidated brief stamps its own capture source, written         canonical-, Path
 
 ### Community 625 - "Community 625"
 Cohesion: 0.44
 Nodes (13): _alive(), handle_paths(), launch(), main(), The detached parent of the real command. Runs in its own session., _read_int(), state_dir(), status() (+5 more)
 
 ### Community 626 - "Community 626"
-Cohesion: 0.31
-Nodes (12): Any, _artifacts(), _as_str(), _lookup(), map_envelope(), Strict allowlisted adapter for `datalena.worktrail-handoff.v1` envelopes.  Trans, Return the normalized envelope, or raise `EnvelopeError`., Validate `envelope` and return `create_handoff()` keyword arguments. (+4 more)
+Cohesion: 0.29
+Nodes (14): Any, _artifacts(), _as_str(), EnvelopeError, _lookup(), map_envelope(), Strict allowlisted adapter for `datalena.worktrail-handoff.v1` envelopes.  Trans, Return the normalized envelope, or raise `EnvelopeError`. (+6 more)
 
 ### Community 627 - "Community 627"
 Cohesion: 0.21
@@ -4732,8 +4759,8 @@ Cohesion: 0.14
 Nodes (12): devkit-task-file-scope-resolution Specification, Requirements, Purpose, Requirement: An explicit files list takes precedence over provides, Requirement: Malformed provides degrades to empty scope, Requirement: Task file scope falls back to provides entries, Scenario: Both keys present, Scenario: Entry without a file key is skipped (+4 more)
 
 ### Community 640 - "Community 640"
-Cohesion: 0.18
-Nodes (13): load_nightly_drain_summary_contract(), Versioned producer/consumer contract for nightly-drain stop summaries., Load the packaged v1 contract shared with drain-summary consumers., Flag/field contract for an optional drain summary block, or `None` for     an un, Return the contract semantics for a recognized ``stopped`` reason., stop_semantics(), summary_block_contract(), The `intake_triage`/`seed_backlog` block contract (task 4.2) documents     the e (+5 more)
+Cohesion: 0.17
+Nodes (14): load_nightly_drain_summary_contract(), Versioned producer/consumer contract for nightly-drain stop summaries., Load the packaged v1 contract shared with drain-summary consumers., Flag/field contract for an optional drain summary block, or `None` for     an un, Return the contract semantics for a recognized ``stopped`` reason., stop_semantics(), summary_block_contract(), The `intake_triage`/`seed_backlog` block contract (task 4.2) documents     the e (+6 more)
 
 ### Community 641 - "Community 641"
 Cohesion: 0.09
@@ -4820,16 +4847,16 @@ Cohesion: 0.05
 Nodes (31): AlreadyIntegratedGroupRegistersBranch, ClearIntegrationStatePreservesMerged, DepBranchGoneFallback, _GitDispatch, GroupBranchFromJournal, JournalMergedAfterVerify, _mock_group(), _mock_task() (+23 more)
 
 ### Community 662 - "Community 662"
-Cohesion: 0.15
-Nodes (9): REQ-004: path prefix is derived from ctx['spec_folder'], not hardcoded., REQ-004: path prefix is derived from ctx['spec_folder'], not hardcoded., REQ-NR006: missing spec_folder fails fast, no silent bare-path fallback., REQ-NR006: missing spec_folder fails fast, no silent bare-path fallback., A bare 'HEAD' base_commit is worktree-relative and renders ROLE_REVIEW's, A bare 'HEAD' base_commit is worktree-relative and renders ROLE_REVIEW's, Only ROLE_REVIEW's template consumes base_commit; other roles must not         b, Only ROLE_REVIEW's template consumes base_commit; other roles must not         b (+1 more)
+Cohesion: 0.06
+Nodes (55): Outcome, prune_stale_branch(), Delete one branch `find_stale_branches` proved is fully merged.      Removes the, Delete one branch `find_stale_branches` proved is fully merged.      Removes the, Delete one branch `find_stale_branches` proved is fully merged.      Removes the, One row of the remediation-sweep table. `finder(repos_root, go_repo)`     return, One row of the remediation-sweep table.     `finder(repos_root, go_repo, exclude, Run every `REMEDIATION_TABLE` row's finder + action (or only the rows     whose (+47 more)
 
 ### Community 663 - "Community 663"
 Cohesion: 0.13
 Nodes (13): AC-CHG-009 through AC-CHG-013: reviewer ticks AC/DoD checkboxes in its     own t, AC-CHG-009 through AC-CHG-013: reviewer ticks AC/DoD checkboxes in its     own t, AC-CHG-009: ROLE_REVIEW action names both checkbox sections to tick., AC-CHG-009: ROLE_REVIEW action names both checkbox sections to tick., AC-CHG-010: PASSED requires all AC/DoD ticked; FAILED + finding on         any u, AC-CHG-010: PASSED requires all AC/DoD ticked; FAILED + finding on         any u, AC-CHG-011: ROLE_REVIEW action instructs committing the task-file         checkb, AC-CHG-011: ROLE_REVIEW action instructs committing the task-file         checkb (+5 more)
 
 ### Community 664 - "Community 664"
-Cohesion: 0.30
-Nodes (5): LiveSpawnBaseCommitTests, Handoff 20260829-215209: base_commit must resolve to a real commit in the     ca, Handoff 20260829-215209: base_commit must resolve to a real commit in the     ca, _run_git(), CompletedProcess
+Cohesion: 0.37
+Nodes (4): LiveSpawnBaseCommitTests, Handoff 20260829-215209: base_commit must resolve to a real commit in the     ca, Handoff 20260829-215209: base_commit must resolve to a real commit in the     ca, _run_git()
 
 ### Community 665 - "Community 665"
 Cohesion: 0.18
@@ -4868,8 +4895,8 @@ Cohesion: 0.29
 Nodes (12): ahead_behind(), check(), current_branch(), fetch_remote(), main(), Is `repo`'s checked-out branch behind `<remote>/<branch>`?      Returns `{"check, The checked-out branch name, or None on a detached HEAD / non-repo., Best-effort `git fetch` of just `branch` from `remote`.      Failure (offline, a (+4 more)
 
 ### Community 675 - "Community 675"
-Cohesion: 0.19
-Nodes (23): _brief_blob(), _candidate_specs(), classify_handoff(), main(), _paths(), _read_text(), _sections_text(), _spec_blob() (+15 more)
+Cohesion: 0.47
+Nodes (12): _brief_blob(), _candidate_specs(), classify_handoff(), main(), _paths(), _read_text(), _sections_text(), _spec_blob() (+4 more)
 
 ### Community 676 - "Community 676"
 Cohesion: 0.20
@@ -4880,8 +4907,8 @@ Cohesion: 0.16
 Nodes (20): MonkeyPatch, Path, envelope(), Validation and canonical mapping for GGB feedback events., test_malformed_or_untrusted_envelopes_are_rejected(), test_oversized_envelope_is_rejected(), test_source_file_hint_is_retained_as_text_not_used_for_routing(), test_unknown_schema_has_specific_error() (+12 more)
 
 ### Community 678 - "Community 678"
-Cohesion: 0.25
-Nodes (4): _prune(), A malformed record must not abort the scan (previously: the whole         `_load, A malformed record must not abort the scan (previously: the whole         `_load, TestPrune
+Cohesion: 0.05
+Nodes (28): _docstring_subcommand_entry(), _find_by_worktree(), _prune(), Return the module docstring's block for one subcommand.      The docstring is `a, The module docstring is the `--help` text (`description=__doc__`), so a     stal, A local bare git repo standing in for `origin`, plus a working clone.      Lets, A local bare git repo standing in for `origin`, plus a working clone.      Lets, A malformed record must not abort the scan (previously: the whole         `_load (+20 more)
 
 ### Community 679 - "Community 679"
 Cohesion: 0.35
@@ -4956,7 +4983,7 @@ Cohesion: 0.17
 Nodes (11): ADDED Requirements, Purpose, Requirement: Codex dispatch refuses a canonical-checkout working root or additional directory, Requirement: Escape hatch overrides the canonical-checkout refusal, Scenario: Additional directory targets a canonical checkout, Scenario: Non-codex agents are unaffected, Scenario: Override is not set, Scenario: Override is set (+3 more)
 
 ### Community 697 - "Community 697"
-Cohesion: 0.12
+Cohesion: 0.13
 Nodes (12): _claim(), Regression guard: adding `--remote` must not change default `claim`         beha, A record tagged via plain `set` (not `claim`, e.g. from before this         prim, Regression: a hand-edited/generic-YAML sibling record used to make         `clai, The gap `#fix-branch-worktree-setup`'s advisory sibling-diff scan         only w, Omitting `--expected-files` (the pre-existing call shape) must         behave ex, Regression guard: adding `--remote` must not change default `claim`         beha, A record tagged via plain `set` (not `claim`, e.g. from before this         prim (+4 more)
 
 ### Community 698 - "Community 698"
@@ -5068,8 +5095,8 @@ Cohesion: 0.24
 Nodes (13): find_spec_file(), _is_spec_doc(), A spec-doc candidate: a `.md` that is not a known auxiliary artifact., A spec-doc candidate: a `.md` that is not a known auxiliary artifact., The brainstorm spec doc, recognized by EXCLUSION so every naming era is     cove, The brainstorm spec doc, recognized by EXCLUSION so every naming era is     cove, check_repo(), main() (+5 more)
 
 ### Community 726 - "Community 726"
-Cohesion: 0.25
-Nodes (22): produced_file_dep_edges(), `{consumer id: [producer ids]}` for files one task CREATES and another     task', _prose(), Ordering a task after the task that CREATES the file it names.  Brief 20260918-0, End to end through `_plan_from_tasks`, which is what the `source=seed`     path, A file already on disk is a modification: import inference and the     shared-`f, Two tasks declaring the same file collide on it, and the planner     already gro, repo() (+14 more)
+Cohesion: 0.05
+Nodes (28): detect_external_automerge(), Scan `.github/workflows/*.yml`/`*.yaml` for a repo's own auto-merge automation., Scan `.github/workflows/*.yml`/`*.yaml` for a repo's own auto-merge automation., _no_legacy_machine_wide_routing_file_by_default(), `tests/conftest.py`'s suite-wide `GO_ROUTING_FILE` fixture seeds a     legacy `a, `tests/conftest.py`'s suite-wide `GO_ROUTING_FILE` fixture seeds a     legacy `a, files: dict of workflow filename -> file content, written under .github/workflow, files: dict of workflow filename -> file content, written under .github/workflow (+20 more)
 
 ### Community 727 - "Community 727"
 Cohesion: 0.24
@@ -5084,8 +5111,8 @@ Cohesion: 0.46
 Nodes (11): Tests for the capability-spec Purpose drift guard., test_archive_placeholder_fails(), test_blank_purpose_body_fails(), test_change_delta_spec_path_is_ignored(), test_deleted_path_is_skipped(), test_missing_purpose_heading_fails(), test_real_prose_passes(), test_tbd_not_at_start_passes() (+3 more)
 
 ### Community 730 - "Community 730"
-Cohesion: 0.20
-Nodes (5): ExecuteConsolidationValidatesBeforeMutating, MainCliDraftContract, A draft that would build empty/invalid content (e.g. the         `--draft` wrapp, A cluster whose first member's title is a long focus sentence         must not p, SlugLengthCap
+Cohesion: 0.18
+Nodes (6): ExecuteConsolidationValidatesBeforeMutating, FullFidelityConsolidation, Regression coverage for the lossy flat-merge bug: a flat focus/bullets     merge, A draft that would build empty/invalid content (e.g. the         `--draft` wrapp, A cluster whose first member's title is a long focus sentence         must not p, SlugLengthCap
 
 ### Community 731 - "Community 731"
 Cohesion: 0.17
@@ -5244,8 +5271,8 @@ Cohesion: 0.17
 Nodes (10): Purpose, Requirement: Explicit no-op instruction for zero-file tail tasks, Requirement: No PR is opened for a tail task that made no commits, Scenario: Non-tail task with an empty files list is unaffected, Scenario: Tail task that legitimately produced commits is unaffected, Scenario: Tail task with a declared files list is unaffected, Scenario: Tail task with empty files list gets an explicit no-op instruction, Scenario: Zero-file tail task produces no commits (+2 more)
 
 ### Community 770 - "Community 770"
-Cohesion: 0.12
-Nodes (22): _delta_precheck(), flip_and_archive(), main(), Run the delta pre-check, then flip the given (or every) task checkbox     for `c, Read-only pre-check run before any checkbox flip (design.md D1-D3).      Returns, LandRequest, main(), _outcome_exit_code() (+14 more)
+Cohesion: 0.07
+Nodes (42): _automerge_mechanism(), _ensure_run_record(), _finish_or_checkpoint(), _is_transient_check(), land_pr(), _ledger_heartbeat(), _ledger_unwatch(), main() (+34 more)
 
 ### Community 772 - "Community 772"
 Cohesion: 0.18
@@ -5300,8 +5327,8 @@ Cohesion: 0.24
 Nodes (5): ConsolidateClusterTestCase, ExecuteConsolidationDecline, AC-002, AC-004: confirmed=False writes nothing to queue_dir/         picked_dir, AC-004: a work_queue.py list --json snapshot before and after a         confirme, Real `work_queue.py claim` subprocess call -- used to simulate an         out-of
 
 ### Community 785 - "Community 785"
-Cohesion: 0.22
-Nodes (5): Baseline for AC-005: all member ids still present in queue_dir are         retur, AC-005: a member claimed out-of-band (real work_queue.py claim)         between, AC-005, REQ-CHG-005: when the out-of-band claim(s) above drop         resolvable, REQ-CHG-002: draft_consolidated_brief() merges focus: text and         Suggested, ResolvableMembersAndPreview
+Cohesion: 0.24
+Nodes (7): Baseline for AC-005: all member ids still present in queue_dir are         retur, AC-005: a member claimed out-of-band (real work_queue.py claim)         between, AC-005, REQ-CHG-005: when the out-of-band claim(s) above drop         resolvable, REQ-CHG-002: draft_consolidated_brief() merges focus: text and         Suggested, Write a realistic queued-brief .md file; return its stem (brief id)., ResolvableMembersAndPreview, _write_brief()
 
 ### Community 786 - "Community 786"
 Cohesion: 0.21
@@ -5328,8 +5355,8 @@ Cohesion: 0.08
 Nodes (23): Purpose, Requirement: A brief can declare an external blocker, Requirement: An external blocker is cleared by an explicit command, Requirement: Automatic selection names the external blocker and never picks it, Requirement: Operator output and claim warnings name the external blocker, Scenario: A brief with an external blocker is reported blocked, Scenario: A brief without the field is unaffected, Scenario: A clean brief in the same queue is still pickable (+15 more)
 
 ### Community 793 - "Community 793"
-Cohesion: 0.12
-Nodes (17): _go_reference(), Each Phase 5.5 guard reference must document the provider-neutral     pending-de, Filing a decision must be auditable on the originating run record in     every u, Each Phase 5.5 guard reference must document the provider-neutral     pending-de, decision-queue.md is the canonical lifecycle doc. It must name the exact     sch, Auto-mode filing passes the run record to ask before finishing.      Ask stamps, The presentation/exact-id-resume pair is one contract with three     procedure s, decision-queue.md is the canonical lifecycle doc. It must name the exact     sch (+9 more)
+Cohesion: 0.10
+Nodes (21): _go_reference(), Each Phase 5.5 guard reference must document the provider-neutral     pending-de, Filing a decision must be auditable on the originating run record in     every u, Each Phase 5.5 guard reference must document the provider-neutral     pending-de, Each Phase 5.5 guard reference must document the provider-neutral     pending-de, Auto-mode filing passes the run record to ask before finishing.      Ask stamps, Auto-mode filing passes the run record to ask before finishing.      Ask stamps, The presentation/exact-id-resume pair is one contract with three     procedure s (+13 more)
 
 ### Community 794 - "Community 794"
 Cohesion: 0.17
@@ -5528,8 +5555,8 @@ Cohesion: 0.24
 Nodes (3): Probing a path that was never created would be a wasted /proc scan         on ev, RefuseRelaunchOverLiveWorkersTests, Path
 
 ### Community 845 - "Community 845"
-Cohesion: 0.27
-Nodes (6): AutoMergeMethodFallback, Fix 3: enablePullRequestAutoMerge rejects the detected method -> retry with squa, Runner: direct merge blocked by branch protection; --auto --merge rejected by, When --auto --merge fails with enablePullRequestAutoMerge, retry with --squash., When all method fallbacks fail, the group is quarantined., After a squash fallback succeeds, subsequent merges use squash directly.
+Cohesion: 0.08
+Nodes (25): ProbeReport, The fixed, ordered set of stages the probe classifies a run into.      Evaluated, Structured, JSON-serializable outcome of one probe run.      Every field here is, StageOutcome, Tests for codex_probe.py -- path-parity with skill_dispatch and spawnlib., Task 6.5: a secret-shaped value anywhere in the nested process's     stdout/stde, Task 6.4: the launcher requires a bounded `--timeout` -- no unbounded     run is, A parsed, bounded --timeout flows through to a real classified         outcome ( (+17 more)
 
 ### Community 846 - "Community 846"
 Cohesion: 0.17
@@ -5848,7 +5875,7 @@ Cohesion: 0.36
 Nodes (3): labels_in_command(), `--label`/`--label=` values present in a shell command line.      `shlex.split`, TestLabelsInCommand
 
 ### Community 926 - "Community 926"
-Cohesion: 0.16
+Cohesion: 0.15
 Nodes (8): _extract_path_candidate(), _is_stale(), Leading whitespace-delimited token of a `files_changed` entry.      Entries may, Whether `record`'s worktree is gone and its files already landed on `base_branch, Leading whitespace-delimited token of a `files_changed` entry.      Entries may, Whether `record`'s worktree is gone and its files already landed on `base_branch, TestExtractPathCandidate, TestIsStale
 
 ### Community 927 - "Community 927"
@@ -5956,8 +5983,8 @@ Cohesion: 0.33
 Nodes (7): Capabilities, Impact, Modified Capabilities, New Capabilities, Non-goals, What Changes, Why
 
 ### Community 954 - "Community 954"
-Cohesion: 0.12
-Nodes (10): 6.6: the Markdown report's verdict counts must match `verdict.json`'s     conten, Parse the `## Verdict counts` section's `- <type>: <n>` lines back into a dict., Drives `cmd_evaluate()`'s real accumulate-across-groups step         (`queue_tri, 6.6: the Markdown report's verdict counts must match `verdict.json`'s     conten, Parse the `## Verdict counts` section's `- <type>: <n>` lines back into a dict., Drives `cmd_evaluate()`'s real accumulate-across-groups step         (`queue_tri, 4.1(e): `compute_run_summary()`/`write_report()`'s escalation/repos-inferred fie, 4.1(e): `compute_run_summary()`/`write_report()`'s escalation/repos-inferred fie (+2 more)
+Cohesion: 0.06
+Nodes (19): 4.2's `apply_verdicts()`: `--confirm` false must be a pure dry run (no     files, The Route-C planning/implementation decision gate must not block a         triag, 4.2's `apply_verdicts()`: `--confirm` false must be a pure dry run (no     files, `keep` is never a stable verdict (design D2): it appends an         in-place `##, 3.5: without `--confirm`, fold-into-change/propose-change verdicts         previ, The Route-C planning/implementation decision gate must not block a         triag, `keep` is never a stable verdict (design D2): it appends an         in-place `##, 3.5: without `--confirm`, fold-into-change/propose-change verdicts         previ (+11 more)
 
 ### Community 955 - "Community 955"
 Cohesion: 0.22
@@ -6064,8 +6091,8 @@ Cohesion: 0.17
 Nodes (12): _fanout_failed_status(), _parallelism_lines(), _planned_tasks_without_llm(), precheck(), Best-effort read of the prior-run heartbeat sidecar for this spec., Check whether pending impl tasks have their declared files already present., Best-effort read of the prior-run heartbeat sidecar for this spec., Check whether pending impl tasks have their declared files already present. (+4 more)
 
 ### Community 982 - "Community 982"
-Cohesion: 0.09
-Nodes (23): _dependency_file_declared_path_exists(), A freshly created task worktree does not contain its own task file --     it bra, A dependency's declared `files:` are missing from the dependent task's     stack, A freshly created task worktree does not contain its own task file --     it bra, A dependency's declared `files:` are missing from the dependent task's     stack, Locate the file holding a task's definition inside a worktree.      Asks the `Ta, Fail fast, once, when the refs this run will fan out from do not carry     the s, Fail loud at dispatch time if a freshly created task worktree is missing     its (+15 more)
+Cohesion: 0.07
+Nodes (30): _carry_squash_merged_dependencies(), _dependency_file_declared_path_exists(), _is_ancestor(), True if `ancestor`'s content is already present in `descendant` (`git merge-base, Every linked worktree (this repo's own checkout included) that has     `refs/hea, Fetch `<remote>/<base>` and fast-forward the LOCAL `base` ref before     integra, True if `ancestor`'s content is already present in `descendant` (`git merge-base, Every linked worktree (this repo's own checkout included) that has     `refs/hea (+22 more)
 
 ### Community 983 - "Community 983"
 Cohesion: 0.10
@@ -6160,8 +6187,8 @@ Cohesion: 0.44
 Nodes (7): analyze_transcript(), classify_turn(), main(), match_journal(), Path, tool_uses: [(tool_name, bash_command_or_None), ...] for one assistant turn., Match each transcript file to its (task, role) by nearest finish     timestamp (
 
 ### Community 1009 - "Community 1009"
-Cohesion: 0.07
-Nodes (46): Return lowercase alphanumeric tokens of length >= 3 from text., _tokenize(), Any, Path, Path, append_duplicate_signal(), _brief_body(), check_duplicate() (+38 more)
+Cohesion: 0.08
+Nodes (39): _overlap_coefficient(), Return lowercase alphanumeric tokens of length >= 3 from text., Overlap coefficient: |A ∩ B| / min(|A|, |B|). 0.0 if either set is empty., _tokenize(), Any, Path, append_duplicate_signal(), _brief_body() (+31 more)
 
 ### Community 1010 - "Community 1010"
 Cohesion: 0.39
@@ -7104,8 +7131,8 @@ Cohesion: 0.20
 Nodes (10): _epic_citation_patterns(), _epic_gate_candidates(), _epic_gate_pairwise_re(), Compile the pairwise gate pattern for a specific feature number.      Always cas, Candidate gating feature numbers for `next_n`, from both gate shapes.      Pairw, Compile the pairwise gate pattern for a specific feature number.      Always cas, Candidate gating feature numbers for `next_n`, from both gate shapes.      Pairw, Signals that count a spec/change folder as citing this epic.      The literal ep (+2 more)
 
 ### Community 1249 - "Community 1249"
-Cohesion: 0.12
-Nodes (20): apply_run_plan(), clear_task_entries(), clear_tasks(), _gate_blockers(), journal_path_for(), _pinned_plan_fingerprint(), Blocker task ids recorded on a `dependency-gate` journal entry.      Prefers the, Surgically remove failed/escalated journal entries for *task_ids* so the next (+12 more)
+Cohesion: 0.07
+Nodes (31): apply_run_plan(), clear_task_entries(), clear_tasks(), _gate_blockers(), _journal_failure_entry(), journal_path_for(), _pinned_plan_fingerprint(), _print_missing_context_recovery() (+23 more)
 
 ### Community 1250 - "Community 1250"
 Cohesion: 0.29
@@ -7648,8 +7675,8 @@ Cohesion: 0.11
 Nodes (17): Requirement: A verdict is applied only against the brief state it was evaluated from, Scenario: A concurrent rewrite refuses the stale verdict, Scenario: A confirmed apply consumes the verdict file, Scenario: A file-form payload without provenance is refused, Scenario: A stale digest is refused on preview too, Scenario: A verdict for an unchanged brief applies, Scenario: An inline payload without provenance is unchanged, Scenario: Ownership refusal keeps precedence (+9 more)
 
 ### Community 1387 - "Community 1387"
-Cohesion: 0.22
-Nodes (7): AC-2: no files present → silent, exit code 0, AC-2: no files present → silent, exit code 0, Pending impl task with no files present., Pending impl task with no files present., Pending impl task with multiple files, none present., Pending impl task with multiple files, none present., TestPrecheckSilent
+Cohesion: 0.09
+Nodes (23): `--intake-triage`'s pre-loop pass: run `queue_triage`'s `evaluate` over     ever, `--intake-triage`'s pre-loop pass: run `queue_triage`'s `evaluate` over     ever, `--intake-triage`'s pre-loop pass: run `queue_triage`'s `evaluate` over     ever, run_intake_triage_prepass(), An OpenSpec change with one unchecked task, committed and pushed to     `origin/, `apply` has no `--queue-dir` of its own -- it must see the override via     `WOR, Under `--dry-run`, no evaluator agent may be spawned -- `evaluate`'s     real im, A real (non-dry-run) pass returns the `intake_triage` summary block's     contra (+15 more)
 
 ### Community 1388 - "Community 1388"
 Cohesion: 0.22
@@ -7724,8 +7751,8 @@ Cohesion: 0.33
 Nodes (5): Business rules / invariants, Critical files (purpose, not inventory), Critical Rules, Domain purpose, Non-obvious behaviors
 
 ### Community 1408 - "Community 1408"
-Cohesion: 0.22
-Nodes (9): _h2_sections(), Split a markdown body into h2-delimited sections, keyed by heading line.      YA, PR #290 gave go's three Phase 5.5 asks an $AUTO_MODE=true fallback     (AskUserQ, Split a markdown body into h2-delimited sections, keyed by heading line.      YA, PR #290 gave go's three Phase 5.5 asks an $AUTO_MODE=true fallback     (AskUserQ, `worktrail-compile` is a hard pre-launch gate, but its failure sites used     to, `worktrail-compile` is a hard pre-launch gate, but its failure sites used     to, test_compile_gate_documents_failure_recovery() (+1 more)
+Cohesion: 0.17
+Nodes (12): _h2_sections(), Split a markdown body into h2-delimited sections, keyed by heading line.      YA, PR #290 gave go's three Phase 5.5 asks an $AUTO_MODE=true fallback     (AskUserQ, Split a markdown body into h2-delimited sections, keyed by heading line.      YA, Split a markdown body into h2-delimited sections, keyed by heading line.      YA, PR #290 gave go's three Phase 5.5 asks an $AUTO_MODE=true fallback     (AskUserQ, PR #290 gave go's three Phase 5.5 asks an $AUTO_MODE=true fallback     (AskUserQ, `worktrail-compile` is a hard pre-launch gate, but its failure sites used     to (+4 more)
 
 ### Community 1409 - "Community 1409"
 Cohesion: 0.29
@@ -8175,6 +8202,10 @@ Nodes (4): 1. Un-quarantine command, 2. Surface the recovery action in quarantin
 Cohesion: 0.50
 Nodes (3): matches_deferral_phrase(), Case-insensitive substring match of `text` against `DEFERRAL_PHRASES`., MatchesDeferralPhraseTests
 
+### Community 1523 - "Community 1523"
+Cohesion: 0.11
+Nodes (22): _migrate_default_tier(), _migrate_roles(), _migrate_routing_dict(), _migrate_targets(), _migrate_tiers(), _normalize_effort(), `<harness>-sub` for a subscription-pool harness, `opencode-free` for     opencod, `routing.targets` from `routing.fallback`'s harness order (design D9):     each (+14 more)
+
 ### Community 1524 - "Community 1524"
 Cohesion: 0.33
 Nodes (4): Commands, Cross-repo, When to run `--apply`, Worktrail rulesets drift guard
@@ -8440,8 +8471,8 @@ Cohesion: 0.80
 Nodes (3): usage(), version_gt(), release_metadata_check.sh script
 
 ### Community 1590 - "Community 1590"
-Cohesion: 0.60
-Nodes (4): fail(), PATH, test_dev_install.sh script, test_dev_install.sh script
+Cohesion: 0.53
+Nodes (5): fail(), PATH, test_dev_install.sh script, test_dev_install.sh script, test_dev_install.sh script
 
 ### Community 1591 - "Community 1591"
 Cohesion: 0.50
@@ -8504,7 +8535,7 @@ Cohesion: 0.50
 Nodes (4): Requirement: Needs-decision files a pending decision and keeps the brief queued, Scenario: Answer names no checkout, Scenario: Decision answered, Scenario: Null-repo brief
 
 ### Community 1606 - "Community 1606"
-Cohesion: 0.19
+Cohesion: 0.20
 Nodes (9): discover_repos_with_specs(), Every git repo under `repos_root` that currently has a `docs/specs/` directory., _empty_record(), main(), Run one unattended spec-sync drift sweep.      Acquires a non-blocking exclusive, run_sweep(), Path, Any (+1 more)
 
 ### Community 1607 - "Community 1607"
@@ -8639,9 +8670,13 @@ Nodes (3): The counterpart: full scope in `--json` mode must not trip the gap ch
 Cohesion: 0.27
 Nodes (6): Decision D1: devkit frontmatter is ground truth, so every devkit spec     skips, Requirement: Declared scope satisfies compilation without a model call.      Eve, Decision D1: devkit frontmatter is ground truth, so every devkit spec     skips, Requirement: Declared scope satisfies compilation without a model call.      Eve, test_a_change_with_full_declared_scope_is_seeded_with_tail_tasks_exempt(), test_a_format_that_already_declares_file_scope_is_seeded_not_compiled()
 
+### Community 1733 - "Community 1733"
+Cohesion: 0.50
+Nodes (3): dev-install.sh script, dev-install.sh script, dev-install.sh script
+
 ### Community 1734 - "Community 1734"
-Cohesion: 0.20
-Nodes (7): Path, IntakeConvergenceE2ETestBase, End-to-end regression for the motivating brief that drove autonomous-intake-brie, Fails only `gh` invocations; real `git grep` calls pass through         unpatche, A `git init`'d `<repos_root>/worktrail/` with the drain.py needle         and an, TestMotivatingBriefConvergesOnFirstPass, TestNullRepoBriefFirstPassNeedsDecision
+Cohesion: 0.16
+Nodes (19): check_no_op_scope_violation(), extract_effective_identity(), extract_final_reply(), extract_session_started_marker(), GitStatusUnavailable, _home_preparation_succeeds_without_auth(), NoOpScopeSnapshot, Live contract probe: verify the direct orchestrator codex spawn path (`skill_dis (+11 more)
 
 ### Community 1735 - "Community 1735"
 Cohesion: 0.14
@@ -8720,8 +8755,8 @@ Cohesion: 0.22
 Nodes (5): main(), is_task_file(), Return True iff the file's basename matches TASK-<digits>.md or TASK-CHG-<digits, Direct unit coverage for is_task_file() — TASK-NNN.md and TASK-CHG-NNN.md shapes, TestIsTaskFileRegex
 
 ### Community 1797 - "Community 1797"
-Cohesion: 0.23
-Nodes (8): _permissive_policy(), The most permissive policy the loader accepts (max_risk tops out at medium)., classify -> policy -> automerge_eligible, per cassette scenario., Safe default (no go-policy.yaml): nothing ever auto-merges., Even fully-enabled policy: blocking gates and high+ risk still veto;         eve, The non-overridable invariant: protected ops veto regardless of policy., _scenarios(), TestMergeGateEndToEnd
+Cohesion: 0.32
+Nodes (19): CaptureFixture, MonkeyPatch, Path, _canonical_brief(), queue_base(), Tests for the work-queue corpus canonical-style scan., Map each file under `base` to its content hash and mtime_ns., _snapshot() (+11 more)
 
 ### Community 1798 - "Community 1798"
 Cohesion: 0.15
@@ -8740,8 +8775,8 @@ Cohesion: 0.15
 Nodes (12): ADDED Requirements, Requirement: new PR-label guidance identifies the effective workflow, Requirement: propose recognizes the legacy auto-merge workflow, Requirement: recognized auto-merge workflows participate in drift reporting, Scenario: Apply provisions labels for a legacy-only repo, Scenario: Both names are checked independently, Scenario: Both workflow names remain operator-owned, Scenario: Canonical path is preferred for new guidance (+4 more)
 
 ### Community 1802 - "Community 1802"
-Cohesion: 0.15
-Nodes (13): _iter_openspec_delta_sections(), _openspec_delta_current_requirements(), _openspec_delta_reconciled(), _openspec_headings(), Return stable requirement and scenario names from an OpenSpec spec., Return stable requirement and scenario names from an OpenSpec spec., Yield (kind, body) per `## ADDED|MODIFIED|REMOVED|RENAMED Requirements` section., Yield (kind, body) per `## ADDED|MODIFIED|REMOVED|RENAMED Requirements` section. (+5 more)
+Cohesion: 0.10
+Nodes (22): _git_added_commit_time(), _git_last_commit_time(), _iter_openspec_delta_sections(), _openspec_delta_current_requirements(), _openspec_delta_drift(), _openspec_delta_reconciled(), _openspec_headings(), Return stable requirement and scenario names from an OpenSpec spec. (+14 more)
 
 ### Community 1803 - "Community 1803"
 Cohesion: 0.15
@@ -8776,8 +8811,8 @@ Cohesion: 0.17
 Nodes (11): Purpose, Requirement: Already-converged remote delta is an edit-free no-op, Requirement: Both bundled sync entry surfaces retain the staleness preflight, Requirement: Sync preflight uses the remote canonical baseline, Scenario: plugin instruction surfaces are checked, Scenario: remote canonical requirement contains a later variation, Scenario: remote preflight cannot complete, Scenario: remotely converged modified requirement is re-dispatched (+3 more)
 
 ### Community 1811 - "Community 1811"
-Cohesion: 0.29
-Nodes (11): main(), Repair retained task branches and clear their quarantine journal state.  This mo, A recovery precondition was not met; the journal must remain unchanged., Check out an existing retained branch without moving its ref., Merge ``base_ref`` into a retained branch and return its outcome text., Repair selected retained branches, then atomically clear the journal., recover(), _recovery_worktree() (+3 more)
+Cohesion: 0.09
+Nodes (29): OrphanedWorkersHoldWorktreesError, A freshly created task worktree does not contain its own task file --     it bra, A freshly created task worktree does not contain its own task file --     it bra, Locate the file holding a task's definition inside a worktree.      Asks the `Ta, Live agent workers from an earlier run still hold this spec's task     worktrees, Refuse a fan-out while another run's workers still hold the worktrees.      The, Fail loud at dispatch time if a freshly created task worktree is missing     its, Live agent workers from an earlier run still hold this spec's task     worktrees (+21 more)
 
 ### Community 1812 - "Community 1812"
 Cohesion: 0.32
@@ -8844,8 +8879,8 @@ Cohesion: 0.18
 Nodes (10): Requirement: Local development installation uses Python 3.14 explicitly, Requirement: Repository-managed local gates use Python 3.14 explicitly, Scenario: A developer follows the documented commands, Scenario: Canonical checkout has Python 3.14, Scenario: Linked worktree is refused first, Scenario: Python 3.14 is unavailable, Scenario: Worktrail runs its own policy gate, Purpose (+2 more)
 
 ### Community 1828 - "Community 1828"
-Cohesion: 0.18
-Nodes (11): _format_migration_quarantine_warning(), _group_branch_from_journal(), _group_superseded_by_tail_prs(), Explicit warning when a migration-touching group is quarantined while     other, Explicit warning when a migration-touching group is quarantined while     other, A quarantine reason when every task originally bundled into a group has     inde, Build a resumed group_branch map from journal records, quarantining any     grou, Validate one group's journaled head_branch before trusting it for VERIFY.      R (+3 more)
+Cohesion: 0.20
+Nodes (17): CompletedProcess, merge(), response(), Runner, test_accepted_then_terminal(), test_empty_head_never_submits(), test_immediate(), test_malformed_or_error_submit() (+9 more)
 
 ### Community 1829 - "Community 1829"
 Cohesion: 0.18
@@ -8927,9 +8962,13 @@ Nodes (9): A stacked deliverable with nothing of its own records the delivered/m
 Cohesion: 0.20
 Nodes (9): ADDED Requirements, Purpose, Requirement: CI parses every tracked Python file, Requirement: Parse failures identify every invalid file, Scenario: A tracked source file is invalid, Scenario: Bookkeeping-only change bypasses executable CI steps, Scenario: Multiple invalid files are reported together, Scenario: Parsing is side-effect free (+1 more)
 
+### Community 1849 - "Community 1849"
+Cohesion: 0.17
+Nodes (6): Fail loud on any pre-target-selector `routing:` shape, rather than     silently, Fail loud on any pre-target-selector `routing:` shape, rather than     silently, _reject_legacy_routing_keys(), LegacyRoutingKeys, `_reject_legacy_routing_keys()` (task 1.4): a pre-target-selector     `routing:`, `_reject_legacy_routing_keys()` (task 1.4): a pre-target-selector     `routing:`
+
 ### Community 1850 - "Community 1850"
-Cohesion: 0.29
-Nodes (4): `worktree-conflict`: the single-call find-by-worktree + liveness     combination, `worktree-conflict`: the single-call find-by-worktree + liveness     combination, TestWorktreeConflict, _worktree_conflict()
+Cohesion: 0.13
+Nodes (16): _apply_skip_review_commit(), _apply_step_commit(), _build_pending_decision(), _file_review_decision(), _inject_fold_in_fields(), worker-fold-in-policy journal half: attach declared fold-ins (and, for a     doo, Best-effort lazy import of the decision primitives (the way     `dispatch._decis, The `worktrail.pending-decision` envelope for a decision-required     escalation (+8 more)
 
 ### Community 1851 - "Community 1851"
 Cohesion: 0.20
@@ -9012,8 +9051,8 @@ Cohesion: 0.22
 Nodes (8): ADDED Requirements, Requirement: A new main spec converges on the repository's existing shape, Requirement: The sync never adds a title line to an existing main spec, Scenario: a repository whose canonical specs carry a title line, Scenario: a repository whose canonical specs have no title line, Scenario: existing spec gains delta content but keeps its heading shape, Scenario: no canonical spec exists to converge on, Scenario: the no-restyle rule is present in the bundled skill
 
 ### Community 1871 - "Community 1871"
-Cohesion: 0.22
-Nodes (9): _apply_missing_context_recovery(), Replay a run journal onto in-memory task state so a RESUMED run skips     roles, Design D2 journal half: record the triggering report with     `auto_recovered: t, Shared by the live path and journal replay (design D4)., Design D2 journal half: record the triggering report with     `auto_recovered: t, Shared by the live path and journal replay (design D4)., Replay a run journal onto in-memory task state so a RESUMED run skips     roles, reconcile_from_journal() (+1 more)
+Cohesion: 0.18
+Nodes (5): EnvSettingTests, _isolated_home(), worktrail_home() resolution order.  Every case runs against a monkeypatched HOME, Fake $HOME per test; no WORKTRAIL_HOME unless the test sets one., TestEnvOverride
 
 ### Community 1872 - "Community 1872"
 Cohesion: 0.22
@@ -9040,8 +9079,8 @@ Cohesion: 0.22
 Nodes (8): 1. Recovery engine and command, 2. Operator reference, 3. Verification, 4. Folded from 20261003-191621-quarantine-journal-never-cleared, 5. Folded from 20260930-112541-worktrail-has-orchestrator-groups-stuck, 6. Folded from 20260930-112546-worktrail-has-orchestrator-groups-stuck, 7. Folded from 20261004-112540-worktrail-has-orchestrator-groups-stuck, 8. Folded from 20260930-112548-worktrail-has-orchestrator-groups-stuck
 
 ### Community 1879 - "Community 1879"
-Cohesion: 0.22
-Nodes (9): _ensure_run_record(), _finish_or_checkpoint(), Finish the run record, or (checkpoint mode, all-pass case only)     append a dec, Finish the run record, or (checkpoint mode, all-pass case only)     append a dec, `run_record.main(argv)`, capturing whatever it printed to stdout and     stderr., Start a run record for a caller that has none -- see module docstring     step 6, `run_record.main(argv)`, capturing whatever it printed to stdout and     stderr., Start a run record for a caller that has none -- see module docstring     step 6 (+1 more)
+Cohesion: 0.27
+Nodes (13): changed_change_dirs(), check(), check_marker(), main(), Does `change_dir` carry a compile marker matching its current content?      Retu, Check every OpenSpec change touched between `base_ref` and `head_ref`.      `cha, Stderr only -- shared by both output modes, same convention as     `compile.py`', OpenSpec change directories touched by `tasks.md` changes between two refs. (+5 more)
 
 ### Community 1880 - "Community 1880"
 Cohesion: 0.22
@@ -9052,12 +9091,12 @@ Cohesion: 0.22
 Nodes (8): ADDED Requirements, Purpose, Requirement: Devkit Router Scanners Share the Non-Spec Directory Boundary, Requirement: Non-Denylisted Devkit Children Retain Existing Eligibility, Scenario: A newly denylisted name takes effect everywhere, Scenario: OpenSpec container discovery is unchanged, Scenario: Shared addenda are absent from scanner results, Scenario: Unmarked candidate directory remains visible
 
 ### Community 1882 - "Community 1882"
-Cohesion: 0.22
-Nodes (3): EpicsSectionInRenderDashboard, `render_dashboard()` -- the "🧭 Outstanding epics" section shown/omitted     base, `render_dashboard()` -- the "🧭 Outstanding epics" section shown/omitted     base
+Cohesion: 0.23
+Nodes (3): find_spec_file recognizes every naming era and excludes auxiliaries., find_spec_file recognizes every naming era and excludes auxiliaries., SpecFileDiscovery
 
 ### Community 1883 - "Community 1883"
-Cohesion: 0.22
-Nodes (3): `build_category_actions`/`build_category_items` must not surface another     rep, `build_category_actions`/`build_category_items` must not surface another     rep, RepoScopedCategoryPickers
+Cohesion: 0.26
+Nodes (3): `--evaluate-brief-triage` / `--apply-brief-triage[-file]` re-resolve the     bri, `--evaluate-brief-triage` / `--apply-brief-triage[-file]` re-resolve the     bri, SingleBriefClaimGuardTests
 
 ### Community 1884 - "Community 1884"
 Cohesion: 0.31
@@ -9412,8 +9451,8 @@ Cohesion: 0.43
 Nodes (3): Regression for handoff 20260712-214530: run_research_session's     --fork-resear, Regression for handoff 20260712-214530: run_research_session's     --fork-resear, RunResearchSessionExcludesUserSettingSourceTests
 
 ### Community 1974 - "Community 1974"
-Cohesion: 0.29
-Nodes (3): _role_agent_model is the shared per-role (agent, model) resolution used by     t, _role_agent_model is the shared per-role (agent, model) resolution used by     t, RoleAgentModelHelperTests
+Cohesion: 0.15
+Nodes (14): _first_bash_block_after(), CompletedProcess, Run a skill-doc bash block with `stubs` (command name -> script body) on PATH., `worktrail-live precheck` loads the spec through the same format     detection a, Run a skill-doc bash block with `stubs` (command name -> script body) on PATH., Run a skill-doc bash block with `stubs` (command name -> script body) on PATH., `worktrail-live precheck` loads the spec through the same format     detection a, `worktrail-live precheck` loads the spec through the same format     detection a (+6 more)
 
 ### Community 1975 - "Community 1975"
 Cohesion: 0.43
@@ -9448,8 +9487,8 @@ Cohesion: 0.29
 Nodes (6): Capabilities, Impact, Modified Capabilities, New Capabilities, What Changes, Why
 
 ### Community 1983 - "Community 1983"
-Cohesion: 0.29
-Nodes (3): The B ('epic-planning') scoring previously fired its 'epic-word' signal on     a, The B ('epic-planning') scoring previously fired its 'epic-word' signal on     a, TestEpicWordIntent
+Cohesion: 0.21
+Nodes (13): acquire_lock(), _pid_alive(), Atomic O_EXCL lock; a lock owned by a dead pid is stale and replaced., Atomic O_EXCL lock; a lock owned by a dead pid is stale and replaced., Atomic O_EXCL lock; a lock owned by a dead pid is stale and replaced., release_lock(), drain()'s built-in spawner path threads worker_scratch_dir(slot) through     as, drain()'s built-in spawner path threads worker_scratch_dir(slot) through     as (+5 more)
 
 ### Community 1984 - "Community 1984"
 Cohesion: 0.48
@@ -9598,6 +9637,10 @@ Nodes (6): parse_explicit_reset(), _parse_lenient_reset(), Extract an explicit r
 ### Community 2020 - "Community 2020"
 Cohesion: 0.60
 Nodes (3): AddStackedWorktreeIdempotent, _git(), _init_repo()
+
+### Community 2022 - "Community 2022"
+Cohesion: 0.17
+Nodes (13): _is_reconciled_task(), _load_tasks(), _provides_files(), TASK-*.md files directly in `d`, skipping generated/aux files whose stem     con, TASK-*.md files directly in `d`, skipping generated/aux files whose stem     con, Every directory holding this spec's TASK-*.md files: the original     top-level, Every directory holding this spec's TASK-*.md files: the original     top-level, Ordered, de-duplicated `file` strings from a TASK-*.md's `provides:`     list. _ (+5 more)
 
 ### Community 2023 - "Community 2023"
 Cohesion: 0.33
@@ -9760,8 +9803,8 @@ Cohesion: 0.40
 Nodes (5): The load-bearing assumption of the whole design: worktrail replaces     `/opsx:a, The load-bearing assumption of the whole design: worktrail replaces     `/opsx:a, The gap this closes. Without `kind`, e2e/cleanup land in an independent     sect, test_archive_accepts_checkboxes_this_adapter_wrote(), test_tail_tasks_are_held_out_of_the_fan_out()
 
 ### Community 2063 - "Community 2063"
-Cohesion: 0.40
-Nodes (5): Effective fan-out width. An explicit invocation value wins; else the repo     po, Halve `width` once when other specifications have live runs on this repo.      R, Effective fan-out width. An explicit invocation value wins; else the repo     po, _resolve_max_workers(), _same_repo_width_note()
+Cohesion: 0.32
+Nodes (10): _delta_precheck(), flip_and_archive(), main(), Run the delta pre-check, then flip the given (or every) task checkbox     for `c, Read-only pre-check run before any checkbox flip (design.md D1-D3).      Returns, LandRequest, Everything `land_pr()` needs to land one PR. See module docstring for     the st, Everything `land_pr()` needs to land one PR. See module docstring for     the st (+2 more)
 
 ### Community 2064 - "Community 2064"
 Cohesion: 0.40
@@ -10028,68 +10071,156 @@ Cohesion: 0.67
 Nodes (3): A tail-kind (e2e/cleanup) task that happens to be first in its group must     no, A tail-kind (e2e/cleanup) task that happens to be first in its group must     no, test_impl_task_baseline_dep_skips_a_tail_kind_predecessor()
 
 ### Community 2161 - "Community 2161"
-Cohesion: 0.67
-Nodes (3): _ledger_heartbeat(), Best-effort: a missed heartbeat only means the sweep may file a     (deduplicate, Best-effort: a missed heartbeat only means the sweep may file a     (deduplicate
+Cohesion: 0.17
+Nodes (9): AC-015: ROLE_IMPLEMENT prompt surfaces a satisfied external-dependency's     res, AC-015: ROLE_IMPLEMENT prompt surfaces a satisfied external-dependency's     res, A ref absent from external_deps_by_ref (unresolved/unsatisfied,         per the, A ref absent from external_deps_by_ref (unresolved/unsatisfied,         per the, external_deps_by_ref is ROLE_IMPLEMENT-only; review/fix/cleanup         prompts, external_deps_by_ref is ROLE_IMPLEMENT-only; review/fix/cleanup         prompts, A task with zero external_deps entries is byte-identical to before         this, A task with zero external_deps entries is byte-identical to before         this (+1 more)
 
 ### Community 2164 - "Community 2164"
-Cohesion: 0.67
-Nodes (3): The tasks-artifact step's task-sizing, test-co-scoping, and `review: skip`     s, The tasks-artifact step's task-sizing, test-co-scoping, and `review: skip`     s, test_openspec_propose_tasks_artifact_documents_decomposition_rules()
+Cohesion: 0.50
+Nodes (4): The tasks-artifact step's task-sizing, test-co-scoping, and `review: skip`     s, The tasks-artifact step's task-sizing, test-co-scoping, and `review: skip`     s, The tasks-artifact step's task-sizing, test-co-scoping, and `review: skip`     s, test_openspec_propose_tasks_artifact_documents_decomposition_rules()
 
 ### Community 2165 - "Community 2165"
-Cohesion: 0.67
-Nodes (3): The Phase 2 intake-brief triage gate must name all three single-brief     guard, The Phase 2 intake-brief triage gate must name all three single-brief     guard, test_intake_triage_gate_names_claim_guard_blocks()
+Cohesion: 0.50
+Nodes (4): The Phase 2 intake-brief triage gate must name all three single-brief     guard, The Phase 2 intake-brief triage gate must name all three single-brief     guard, The Phase 2 intake-brief triage gate must name all three single-brief     guard, test_intake_triage_gate_names_claim_guard_blocks()
 
 ### Community 2166 - "Community 2166"
-Cohesion: 0.67
-Nodes (3): The SDD executor's direct-invocation guard requires route:X even for handoffs., The SDD executor's direct-invocation guard requires route:X even for handoffs., test_handoff_dispatch_includes_explicit_executor_route()
+Cohesion: 0.50
+Nodes (4): The SDD executor's direct-invocation guard requires route:X even for handoffs., The SDD executor's direct-invocation guard requires route:X even for handoffs., The SDD executor's direct-invocation guard requires route:X even for handoffs., test_handoff_dispatch_includes_explicit_executor_route()
 
 ### Community 2167 - "Community 2167"
-Cohesion: 0.67
-Nodes (3): The adapter must send the resolved seed, not the raw handoff args.      A raw ``, The adapter must send the resolved seed, not the raw handoff args.      A raw ``, test_adapter_dispatch_seeds_the_parent_run_record()
+Cohesion: 0.38
+Nodes (10): history_path(), load(), Cross-sweep detection of remediation-table findings that keep recurring despite, Extend the streak for every identity re-affirmed this sweep and drop     every o, record_and_detect(), save(), sweep_and_record(), Any (+2 more)
 
 ### Community 2168 - "Community 2168"
-Cohesion: 0.67
-Nodes (3): Phase 7 of worktrail-go/SKILL.md branches on the `dispatch_mode` values     `inv, Phase 7 of worktrail-go/SKILL.md branches on the `dispatch_mode` values     `inv, test_go_dispatch_mode_table_pins_invocation_context_constants()
+Cohesion: 0.50
+Nodes (4): Phase 7 of worktrail-go/SKILL.md branches on the `dispatch_mode` values     `inv, Phase 7 of worktrail-go/SKILL.md branches on the `dispatch_mode` values     `inv, Phase 7 of worktrail-go/SKILL.md branches on the `dispatch_mode` values     `inv, test_go_dispatch_mode_table_pins_invocation_context_constants()
 
 ### Community 2169 - "Community 2169"
-Cohesion: 0.67
-Nodes (3): `worktrail-close-stale-openspec` runs `openspec validate --strict` plus a     de, `worktrail-close-stale-openspec` runs `openspec validate --strict` plus a     de, test_close_stale_row_documents_delta_precheck()
+Cohesion: 0.50
+Nodes (4): `worktrail-close-stale-openspec` runs `openspec validate --strict` plus a     de, `worktrail-close-stale-openspec` runs `openspec validate --strict` plus a     de, `worktrail-close-stale-openspec` runs `openspec validate --strict` plus a     de, test_close_stale_row_documents_delta_precheck()
 
 ### Community 2170 - "Community 2170"
-Cohesion: 0.67
-Nodes (3): `openspec new change` rejects any name not starting with a letter     (verified, `openspec new change` rejects any name not starting with a letter     (verified, test_spec_worktree_setup_does_not_number_openspec_change_ids()
+Cohesion: 0.50
+Nodes (4): `openspec new change` rejects any name not starting with a letter     (verified, `openspec new change` rejects any name not starting with a letter     (verified, `openspec new change` rejects any name not starting with a letter     (verified, test_spec_worktree_setup_does_not_number_openspec_change_ids()
 
 ### Community 2171 - "Community 2171"
-Cohesion: 0.67
-Nodes (3): `worktrail-live full-real --spec` must resolve to the tree that actually     own, `worktrail-live full-real --spec` must resolve to the tree that actually     own, test_orchestrator_invocation_branches_spec_ref_on_detected_format()
+Cohesion: 0.50
+Nodes (4): `worktrail-live full-real --spec` must resolve to the tree that actually     own, `worktrail-live full-real --spec` must resolve to the tree that actually     own, `worktrail-live full-real --spec` must resolve to the tree that actually     own, test_orchestrator_invocation_branches_spec_ref_on_detected_format()
 
 ### Community 2172 - "Community 2172"
-Cohesion: 0.67
-Nodes (3): The `modify` pipeline's pre-launch uncommitted-output guard only ever     catche, The `modify` pipeline's pre-launch uncommitted-output guard only ever     catche, test_modify_pipeline_runs_scope_check_before_uncommitted_output_guard()
+Cohesion: 0.50
+Nodes (4): The `modify` pipeline's pre-launch uncommitted-output guard only ever     catche, The `modify` pipeline's pre-launch uncommitted-output guard only ever     catche, The `modify` pipeline's pre-launch uncommitted-output guard only ever     catche, test_modify_pipeline_runs_scope_check_before_uncommitted_output_guard()
 
 ### Community 2173 - "Community 2173"
 Cohesion: 0.67
 Nodes (3): 1.1: "X has no `p`" confirms exactly when `p` really is absent., 1.1: "X has no `p`" confirms exactly when `p` really is absent., test_absence_claim_path_needle_confirms_when_path_absent()
 
+### Community 2210 - "Community 2210"
+Cohesion: 0.36
+Nodes (9): Path, Best-effort concise summary from a provider-backed backend.      Returns None wh, _semantic_slug_summary(), _patch_routing(), An exhausted summariser spawn must never name a brief.  `_semantic_slug_summary(, Make `_semantic_slug_summary` reach its spawn., test_capture_names_brief_from_focus_when_spawn_exhausted(), test_exhausted_spawn_yields_no_summary() (+1 more)
+
+### Community 2211 - "Community 2211"
+Cohesion: 0.18
+Nodes (5): 2.3: the evaluator prompt states the fold/propose candidate-target rule,     the, 1.1: `needs-update` must classify itself as a mechanical         `refuted_span`, 2.3: the evaluator prompt states the fold/propose candidate-target rule,     the, 1.1: `needs-update` must classify itself as a mechanical         `refuted_span`, TestEvaluatorPromptTemplate
+
+### Community 2212 - "Community 2212"
+Cohesion: 0.31
+Nodes (3): _feature_summary_from_spec(), _summary_from_problem_statement(), TestFeatureSummaryExtraction
+
+### Community 2213 - "Community 2213"
+Cohesion: 0.29
+Nodes (4): list_opencode_models(), `opencode/*`, `openrouter/*`, `google/*` ids `opencode models` currently     ser, `opencode/*`, `openrouter/*`, `google/*` ids `opencode models` currently     ser, ListOpencodeModelsTests
+
+### Community 2214 - "Community 2214"
+Cohesion: 0.20
+Nodes (7): Two machines never share a local run-record dir, so this uses two         separa, Two machines racing a reclaim both read the same stale claim SHA         before, The bare repo backing `origin` is removed after the claim succeeds,         so `, Two machines never share a local run-record dir, so this uses two         separa, Two machines racing a reclaim both read the same stale claim SHA         before, The bare repo backing `origin` is removed after the claim succeeds,         so `, TestRemoteClaim
+
+### Community 2215 - "Community 2215"
+Cohesion: 0.33
+Nodes (9): Any, Path, adjudicate(), build_fixture_brief(), main(), Build the fixture brief, run one evaluator over it, return the recording.      `, Return the Step 2b conditions this recording failed, `[]` when it passed.      T, Write the single fixture intake brief under `queue_root`/queue/.      `queue_roo (+1 more)
+
+### Community 2216 - "Community 2216"
+Cohesion: 0.22
+Nodes (9): _default_spawn(), The tier (and, if declared, a preferred target) compile() spawns     against: `r, Spawn the compile worker.      No `agent`/`model` (the common case, `--agent`/`-, The tier (and, if declared, a preferred target) compile() spawns     against: `r, Spawn the compile worker.      No `agent`/`model` (the common case, `--agent`/`-, The `--agent`/`--model` explicit-cell override: reuse `target`'s     declared ha, The `--agent`/`--model` explicit-cell override: reuse `target`'s     declared ha, _resolve_compile_tier() (+1 more)
+
+### Community 2217 - "Community 2217"
+Cohesion: 0.22
+Nodes (9): newest_run_record(), The run-record YAML this iteration produced, across repos.      Attribution is b, The run-record YAML this iteration produced, across repos.      Attribution is b, Regression for the mtime-comparison race (20260724-163128): two records     writ, Regression for the mtime-comparison race (20260724-163128): two records     writ, test_newest_run_record_excludes_known_paths(), test_newest_run_record_repo_filter_none_matches_unfiltered_default(), test_newest_run_record_repo_filter_scopes_to_one_repo() (+1 more)
+
+### Community 2218 - "Community 2218"
+Cohesion: 0.31
+Nodes (7): is_configured(), noul(), post(), True when a credential is present. No network call; the value is not read., Ask every question about `state` in one request. Raises on any failure.      One, The numeric `noul` for `key`, raising `ValueError` on any other shape., Any
+
+### Community 2219 - "Community 2219"
+Cohesion: 0.31
+Nodes (5): extract_authenticated_marker(), Return `True` if the nested process's own output shows the provider     served i, Tests for the positive half of the authentication stage (task 4.3):     the "(if, Absence of a served turn is not evidence of an auth failure -- a         timeout, TestExtractAuthenticatedMarker
+
+### Community 2220 - "Community 2220"
+Cohesion: 0.22
+Nodes (7): FR-4: tasks with files: [] are silently skipped, FR-4: tasks with files: [] are silently skipped, Task with empty files list should be skipped., Task with empty files list should be skipped., Task without files field should be skipped., Task without files field should be skipped., TestPrecheckEmptyFiles
+
+### Community 2222 - "Community 2222"
+Cohesion: 0.29
+Nodes (6): automerge_labels(), GitHub labels encoding `automerge_eligible()`'s verdict on a PR.      A repo's o, GitHub labels encoding `automerge_eligible()`'s verdict on a PR.      A repo's o, automerge_labels(): the deterministic go:risk-*/go:no-automerge mapping     a re, automerge_labels(): the deterministic go:risk-*/go:no-automerge mapping     a re, TestAutomergeLabels
+
+### Community 2223 - "Community 2223"
+Cohesion: 0.29
+Nodes (5): PlanShapeError, A settled plan fails one of `parallelism.shape_problems`'s D2 rules.      Carrie, A spawn gave up without a verdict: every cell was capacity-gated.      Subclasse, A spawn gave up without a verdict: every cell was capacity-gated.      Subclasse, SpawnExhausted
+
+### Community 2224 - "Community 2224"
+Cohesion: 0.38
+Nodes (7): list_queue stand-in that serves `briefs` exactly once and then an empty     queu, list_queue stand-in that serves `briefs` exactly once and then an empty     queu, _ready_brief(), _repo_queue(), test_drain_go_repo_override_keeps_excluded_repo_in_scope(), test_drain_only_excluded_briefs_stops_queue_empty_and_spawns_nothing(), test_drain_still_runs_when_only_some_ready_briefs_are_excluded()
+
+### Community 2227 - "Community 2227"
+Cohesion: 0.50
+Nodes (4): Handoff 20260813-104029: the Phase 5.5 guard docs' `$AUTO_MODE=true`     code bl, Handoff 20260813-104029: the Phase 5.5 guard docs' `$AUTO_MODE=true`     code bl, Handoff 20260813-104029: the Phase 5.5 guard docs' `$AUTO_MODE=true`     code bl, test_phase55_auto_mode_blocks_actually_file_a_decision()
+
+### Community 2228 - "Community 2228"
+Cohesion: 0.50
+Nodes (4): The full-real launch must bind its detach handle to `$RUN` before monitoring., The full-real launch must bind its detach handle to `$RUN` before monitoring., The full-real launch must bind its detach handle to `$RUN` before monitoring., test_full_real_launch_binds_detached_owner_to_run_record()
+
+### Community 2229 - "Community 2229"
+Cohesion: 0.50
+Nodes (4): worktrail-skill-dispatch always sends `--skill openspec-propose`, which     skil, worktrail-skill-dispatch always sends `--skill openspec-propose`, which     skil, worktrail-skill-dispatch always sends `--skill openspec-propose`, which     skil, test_opencode_bridge_registers_openspec_propose_deterministically()
+
+### Community 2230 - "Community 2230"
+Cohesion: 0.50
+Nodes (4): The `implement` pipeline must move the shell to a neutral cwd (outside     every, The `implement` pipeline must move the shell to a neutral cwd (outside     every, The `implement` pipeline must move the shell to a neutral cwd (outside     every, test_implement_pipeline_runs_from_neutral_cwd()
+
+### Community 2231 - "Community 2231"
+Cohesion: 0.50
+Nodes (4): `#fix-branch-worktree-setup`'s sibling diff overlap scan must catch a     siblin, `#fix-branch-worktree-setup`'s sibling diff overlap scan must catch a     siblin, `#fix-branch-worktree-setup`'s sibling diff overlap scan must catch a     siblin, test_sibling_diff_overlap_scan_also_checks_untracked_files()
+
+### Community 2232 - "Community 2232"
+Cohesion: 0.67
+Nodes (3): Requirement: Clear supports an expired-only scope, Scenario: Nothing expired, Scenario: Only expired entries are removed
+
+### Community 2233 - "Community 2233"
+Cohesion: 0.67
+Nodes (3): Requirement: Provider/model intent has exactly one machine-wide file, Scenario: Candidates carry real model names, Scenario: Capacity gating keys on the spawned model
+
+### Community 2234 - "Community 2234"
+Cohesion: 0.67
+Nodes (3): Requirement: Status distinguishes an expired gate from an active one, Scenario: Active gate keeps its label, Scenario: Expired drain gate is labelled
+
 ## Knowledge Gaps
-- **7415 isolated node(s):** `name`, `plugins`, `targets`, `backend`, `version` (+7410 more)
+- **7417 isolated node(s):** `name`, `plugins`, `targets`, `backend`, `version` (+7412 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **170 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **171 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `load_policy()` connect `Community 4` to `Community 1`, `Community 5`, `Community 1797`, `Community 2063`, `Community 401`, `Community 402`, `Community 534`, `Community 151`, `Community 153`, `Community 25`, `Community 29`, `Community 30`, `Community 157`, `Community 32`, `Community 33`, `Community 36`, `Community 169`, `Community 43`, `Community 302`, `Community 47`, `Community 59`, `Community 62`, `Community 65`, `Community 66`, `Community 74`, `Community 1872`, `Community 84`, `Community 1494`, `Community 108`, `Community 1009`, `Community 371`, `Community 116`?**
-  _High betweenness centrality (0.020) - this node is a cross-community bridge._
-- **Why does `serialize_frontmatter()` connect `Community 326` to `Community 1382`, `Community 1734`, `Community 9`, `Community 11`, `Community 75`, `Community 270`, `Community 1009`, `Community 467`, `Community 54`?**
-  _High betweenness centrality (0.019) - this node is a cross-community bridge._
-- **Why does `worktrail_home()` connect `Community 95` to `Community 0`, `Community 1`, `Community 5`, `Community 10`, `Community 151`, `Community 25`, `Community 283`, `Community 284`, `Community 29`, `Community 30`, `Community 33`, `Community 171`, `Community 59`, `Community 75`, `Community 211`, `Community 102`, `Community 231`, `Community 625`, `Community 371`, `Community 125`?**
+- **Why does `load_policy()` connect `Community 4` to `Community 1`, `Community 770`, `Community 5`, `Community 401`, `Community 402`, `Community 534`, `Community 151`, `Community 153`, `Community 25`, `Community 29`, `Community 157`, `Community 32`, `Community 33`, `Community 2210`, `Community 36`, `Community 2216`, `Community 169`, `Community 43`, `Community 302`, `Community 47`, `Community 59`, `Community 62`, `Community 65`, `Community 66`, `Community 74`, `Community 1872`, `Community 84`, `Community 726`, `Community 1494`, `Community 231`, `Community 108`, `Community 1009`, `Community 371`, `Community 116`?**
+  _High betweenness centrality (0.023) - this node is a cross-community bridge._
+- **Why does `serialize_frontmatter()` connect `Community 326` to `Community 1797`, `Community 1382`, `Community 9`, `Community 11`, `Community 75`, `Community 270`, `Community 1009`, `Community 114`, `Community 467`, `Community 54`?**
+  _High betweenness centrality (0.017) - this node is a cross-community bridge._
+- **Why does `OperatorConfigError` connect `Community 170` to `Community 4`, `Community 5`, `Community 908`, `Community 402`, `Community 151`, `Community 25`, `Community 537`, `Community 33`, `Community 43`, `Community 2220`, `Community 2222`, `Community 1849`, `Community 59`, `Community 571`, `Community 840`, `Community 841`, `Community 842`, `Community 73`, `Community 74`, `Community 1874`, `Community 726`, `Community 988`, `Community 989`, `Community 615`, `Community 616`, `Community 1513`, `Community 1388`, `Community 1389`, `Community 1523`, `Community 1789`?**
   _High betweenness centrality (0.016) - this node is a cross-community bridge._
 - **Are the 154 inferred relationships involving `load_policy()` (e.g. with `_check_shape()` and `_resolve_compile_tier()`) actually correct?**
   _`load_policy()` has 154 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 2 inferred relationships involving `Path` (e.g. with `StageOutcome` and `RemoteClaimError`) actually correct?**
   _`Path` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `name`, `plugins`, `targets` to the rest of the system?**
-  _12780 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _12860 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community 0` be split into smaller, more focused modules?**
-  _Cohesion score 0.0182528190952569 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.01955954795711388 - nodes in this community are weakly interconnected._

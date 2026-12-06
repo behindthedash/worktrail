@@ -253,6 +253,24 @@ def test_opsx_sync_surfaces_require_remote_staleness_preflight():
         )
 
 
+def test_openspec_sync_skill_converges_new_specs_without_restyling_existing_specs():
+    text = " ".join(
+        (SKILLS_DIR / "openspec-sync-specs" / "SKILL.md").read_text().split()
+    )
+    required = (
+        "Read the other `openspec/specs/*/spec.md` files to match the repository's existing shape",
+        "If those specs carry no top-level `# <capability> Specification` title line, begin with `## Purpose` and omit the title line",
+        "Include the title line when the existing specs use it, or when no canonical spec exists to establish a shape",
+        "Never restyle an existing main spec: do not add, remove, reword, or reposition its title line",
+        "edit only requirement/scenario content named by the delta",
+        "a title-less main spec validates clean",
+    )
+    missing = [phrase for phrase in required if phrase not in text]
+    assert not missing, f"OpenSpec sync skill lost heading guardrails: {missing}"
+    assert "openspec validate` requires this line" not in text
+    assert "a spec missing its title line" not in text
+
+
 def test_go_dispatches_worktrail_executor_only():
     """The front door must resolve to the executor shipped by this plugin."""
     go_docs = [

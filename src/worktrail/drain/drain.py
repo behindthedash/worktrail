@@ -1079,6 +1079,62 @@ def _existing_sync_pending_pr(repo: Path, branch: str, timeout: int) -> str | No
     return url or None
 
 
+def _added_title_to_existing_openspec(repo: Path, timeout: int) -> str | None:
+    """Return the canonical spec path if a diff adds a top-level title to it."""
+    changed = subprocess.run(
+        [
+            "git",
+            "diff",
+            "--name-status",
+            "--no-renames",
+            "-z",
+            "HEAD",
+            "--",
+            "openspec/specs",
+        ],
+        check=False,
+        capture_output=True,
+        text=True,
+        cwd=str(repo),
+        timeout=timeout,
+    )
+    if changed.returncode != 0:
+        raise RuntimeError(
+            "could not inspect canonical OpenSpec changes: "
+            f"{(changed.stderr or changed.stdout).strip()}"
+        )
+
+    tokens = changed.stdout.split("\0")
+    modified_paths = [
+        tokens[index + 1]
+        for index in range(0, len(tokens) - 1, 2)
+        if tokens[index] == "M"
+        and re.fullmatch(r"openspec/specs/[^/]+/spec\.md", tokens[index + 1])
+    ]
+    for path in modified_paths:
+        diff = subprocess.run(
+            ["git", "diff", "--unified=0", "HEAD", "--", path],
+            check=False,
+            capture_output=True,
+            text=True,
+            cwd=str(repo),
+            timeout=timeout,
+        )
+        if diff.returncode != 0:
+            raise RuntimeError(
+                f"could not inspect canonical OpenSpec diff for {path}: "
+                f"{(diff.stderr or diff.stdout).strip()}"
+            )
+        if any(
+            not line.startswith("+++")
+            and re.fullmatch(r"\+# .+ Specification\s*", line)
+            for line in diff.stdout.splitlines()
+            if line.startswith("+")
+        ):
+            return path
+    return None
+
+
 def _run_sync_pending(
     finding: dict[str, Any],
     agent: str,
@@ -1142,6 +1198,12 @@ def _run_sync_pending(
                 timeout=timeout,
             )
             if status.stdout.strip():
+                offending_path = _added_title_to_existing_openspec(wt, timeout)
+                if offending_path:
+                    raise RuntimeError(
+                        "sync-pending refused added title line to existing "
+                        f"canonical spec {offending_path}"
+                    )
                 _run_git(wt, "add", "-A", timeout=timeout)
                 _run_git(
                     wt,
