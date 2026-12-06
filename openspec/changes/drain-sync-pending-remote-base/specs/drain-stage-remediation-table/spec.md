@@ -27,6 +27,28 @@ When a format-native sync exits successfully but produces no worktree diff, the 
 - **WHEN** the common dashboard scan reports an active OpenSpec change as `sync-pending`
 - **THEN** the finder records `format: openspec` and the sweep dispatches `/opsx:sync <change-id>` for that change
 
+#### Scenario: A draft adds a title line to an existing canonical spec
+
+- **WHEN** a sync exits zero and its draft adds a top-level
+  `# <capability> Specification` line to an `openspec/specs/<capability>/spec.md`
+  that already existed at base
+- **THEN** the action rejects the draft by raising an error naming the spec
+  path, and no commit, push, or pull request is attempted for that finding
+- **AND** the sweep continues to other findings
+
+#### Scenario: A draft that adds a newly created canonical spec lands
+
+- **WHEN** a sync exits zero and its draft creates a new
+  `openspec/specs/<capability>/spec.md` that did not exist at base
+- **THEN** the action commits, pushes, and opens the pull request as before,
+  regardless of whether the new file carries a title line
+
+#### Scenario: A draft that edits only existing spec content lands
+
+- **WHEN** a sync exits zero and its draft changes only requirement or
+  scenario content beneath a pre-existing canonical spec's heading
+- **THEN** the action commits, pushes, and opens the pull request as before
+
 #### Scenario: A successful sync makes no diff but remains pending
 
 - **WHEN** a format-native sync exits zero, leaves the remediation worktree unchanged, and the finding still evaluates to `sync-pending`
