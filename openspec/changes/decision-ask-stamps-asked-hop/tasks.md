@@ -28,7 +28,7 @@
 
 ## 2. Remove the manual hop from the filing procedures
 
-- [ ] 2.1 [docs] In `skills/worktrail-go/references/decision-queue.md`: add
+- [x] 2.1 [docs] In `skills/worktrail-go/references/decision-queue.md`: add
       `--run-record "$RUN"` to the auto-mode `worktrail-decision ask` invocation (~line 90)
       and delete the following `worktrail-run-record decision "$RUN" --event asked
       --decision-id "$DECISION" --note ...` line, leaving `worktrail-run-record finish`

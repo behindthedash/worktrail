@@ -109,10 +109,8 @@ DECISION=$(worktrail-decision ask \
   --option "Wait for <ids> to land first" \
   --option-cost "medium -- re-release with --next-check-after on next pass" \
   --recommendation "Read what each in-flight brief touches: if the file/module surface is disjoint from this dispatch, proceed; if it overlaps, wait." \
-  --repo "$REPO" --brief "$BRIEF_ID" --release --json \
+  --repo "$REPO" --brief "$BRIEF_ID" --release --run-record "$RUN" --json \
   | python3 -c "import sys, json; print(json.load(sys.stdin)['id'])")
-worktrail-run-record decision "$RUN" --event asked --decision-id "$DECISION" \
-  --note "related-brief collision envelope filed; brief released awaiting the answer"
 worktrail-run-record finish "$RUN" --status blocked_product_decision --merge-result \
   "Auto-mode related-brief collision: <id list> actively claimed right now. Decision $DECISION filed; brief released awaiting the answer."
 ```
@@ -162,9 +160,8 @@ Whatever the dispatch mode, the decision's hops land on the run record's
 end:
 
 - **Auto mode** (the `$AUTO_MODE=true` branch of the operator prompt below):
-  file via `worktrail-decision ask`, then stamp the `[asked]` hop with
-  `worktrail-run-record decision "$RUN" --event asked --decision-id "$DECISION"`
-  before finishing `blocked_product_decision`.
+  file via `worktrail-decision ask --run-record`, which stamps the `[asked]`
+  hop itself, before finishing `blocked_product_decision`.
 - **Attended**: present the exact record through the provider-neutral boundary
   — `worktrail-skill-dispatch --present-decision "$DECISION" --run "$RUN"`
   prints the same versioned JSON for every host and stamps `[presented]`
