@@ -3160,3 +3160,82 @@ class TestDependencyDiagnostics(QueueTestBase):
         printed = self._list_output()
         self.assertIn("[blocked — waiting on prerequisites]", printed)
         self.assertNotIn("blocked-by reference", printed)
+
+
+class TestReconcileTerminalRun(QueueTestBase):
+    def claim_brief(self, name, by="dispatch", extra=""):
+        self.write(f"{name}.md", focus="work", brief_id=name, extra=extra)
+        q.claim(name, by=by)
+        return self.picked / f"{name}.md"
+
+    def reconcile(self, ids, status, run=None, dispatch="dispatch"):
+        return q.reconcile_terminal_run(
+            ids, status, run or "missing.yaml", "run-1", dispatch
+        )
+
+    def test_terminal_classes_and_repeat(self):
+        for status in q._IMPLEMENTATION_TERMINAL_STATES:
+            with self.subTest(status=status):
+                name = status
+                path = self.claim_brief(name)
+                run = _write_verified_run_record(str(self.base), final_status=status)
+                result = self.reconcile([name], status, run)
+                self.assertEqual(result["closed"], [name])
+                self.assertEqual(q._read_frontmatter(path)["status"], "done")
+                before = path.read_bytes()
+                self.assertEqual(
+                    self.reconcile([name], status, run)["skipped"][0]["id"], name
+                )
+                self.assertEqual(path.read_bytes(), before)
+        path = self.claim_brief("planning", extra="route: C")
+        self.assertEqual(
+            self.reconcile(["planning"], "planned_ready_for_implementation")["closed"],
+            ["planning"],
+        )
+        self.assertEqual(q._read_frontmatter(path)["status"], "done")
+        self.claim_brief("investigation")
+        self.assertEqual(
+            self.reconcile(["investigation"], "investigation_complete")["closed"],
+            ["investigation"],
+        )
+        for status in ("failed_recoverable", "blocked_external_dependency"):
+            self.claim_brief(status)
+            self.assertEqual(self.reconcile([status], status)["released"], [status])
+            self.assertIn(
+                "released-at", q._read_frontmatter(self.queue / f"{status}.md")
+            )
+            before = (self.queue / f"{status}.md").read_bytes()
+            self.assertTrue(self.reconcile([status], status)["skipped"])
+            self.assertEqual((self.queue / f"{status}.md").read_bytes(), before)
+
+    def test_ownership_status_and_missing(self):
+        self.claim_brief("own")
+        live = self.claim_brief("live", by="foreign")
+        unknown = self.claim_brief("unknown", by="foreign")
+        q._set_fm_fields(unknown, {"claimed-by-host": "foreign-host"})
+        done_path = self.claim_brief("already")
+        q._set_fm_fields(done_path, {"status": "done"})
+        result = self.reconcile(
+            ["own", "live", "unknown", "already", "missing"], "failed_recoverable"
+        )
+        self.assertEqual(result["released"], ["own"])
+        self.assertEqual(
+            {x["id"] for x in result["skipped"]},
+            {"live", "unknown", "already", "missing"},
+        )
+        self.assertEqual(q.claim_liveness(live), "live")
+        self.assertEqual(q.claim_liveness(unknown), "unknown")
+
+    def test_dead_claim_without_dispatch_and_refused_closure(self):
+        dead = self.claim_brief("dead", by="foreign")
+        q._set_fm_fields(dead, {"claimed-by-pid": str(_a_pid_that_is_gone())})
+        self.assertEqual(
+            self.reconcile(["dead"], "failed_recoverable", dispatch=None)["released"],
+            ["dead"],
+        )
+        refused = self.claim_brief("refused")
+        before = refused.read_bytes()
+        result = self.reconcile(["refused"], "completed_and_merged")
+        self.assertEqual(result["failed"][0]["id"], "refused")
+        self.assertEqual(refused.read_bytes(), before)
+        self.assertFalse((self.queue / "refused.md").exists())
