@@ -214,6 +214,7 @@ def _resolve_active_match(
     return {
         "id": related_id,
         "path": str(candidate),
+        "owner_liveness": _wq.claim_liveness(candidate),
         "claimed-by": candidate_fm.get("claimed-by"),
         # PyYAML auto-parses an unquoted ISO-8601 `claimed-at:` value into a
         # `datetime`, which `json.dumps` can't serialize -- stringified here
@@ -280,7 +281,7 @@ def check(
 
     Returns `{"checked": bool, "active": [...], "warning": str|None,
     "pending_decision": envelope|None}`.
-    `active` entries carry `id`, `path`, `claimed-by`, `claimed-at`, `repo`,
+    `active` entries carry `id`, `path`, `owner_liveness`, `claimed-by`, `claimed-at`, `repo`,
     `focus` (see `_resolve_active_match`), and -- when the match is claimed
     by this same machine and a local run record can be found -- `run_record`
     (see `_enrich_with_run_record`). When `active` is non-empty,
@@ -366,6 +367,9 @@ def check(
             warnings.append(f"could not resolve related id {related_id!r}: {exc!r}")
             continue
         if entry is not None:
+            if entry["owner_liveness"] == "dead":
+                warnings.append(f"related id {related_id!r} has a dead claimant")
+                continue
             if resolved_agent_label:
                 _enrich_with_run_record(entry, resolved_agent_label, resolved_runs_dir)
             active.append(entry)
