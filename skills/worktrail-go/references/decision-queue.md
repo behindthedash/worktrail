@@ -100,10 +100,8 @@ DECISION=$(worktrail-decision ask \
   --option "<option 2 — the alternative, with its tradeoff>" \
   --option-cost "high -- <e.g. better long-term architecture, ~3 days>" \
   --recommendation "<which option and why; condition it on product priority when it genuinely depends, e.g. 'quick to production: option 1; long-term architecture: option 2'>" \
-  --repo "$REPO" --brief "$BRIEF_ID" --release --json \
+  --repo "$REPO" --brief "$BRIEF_ID" --release --run-record "$RUN" --json \
   | python3 -c "import sys, json; print(json.load(sys.stdin)['id'])")
-worktrail-run-record decision "$RUN" --event asked --decision-id "$DECISION" \
-  --note "pending-decision envelope filed; brief released awaiting the answer"
 worktrail-run-record finish "$RUN" --status blocked_product_decision --merge-result \
   "<site's own one-line block summary> -- decision $DECISION filed; brief released awaiting the answer."
 ```
@@ -138,18 +136,15 @@ Every lifecycle hop of a filed decision is stamped onto the originating run
 record's `pending_decisions` audit list — one `<ts> [<event>] <decision-id>`
 entry per hop, idempotent per (event, decision-id) pair — so a later session
 (attended, adapter, or unattended) can reconstruct what happened to a decision
-from the run record alone:
-
-```bash
-worktrail-run-record decision "$RUN" --event asked --decision-id "$DECISION"
-```
+from the run record alone. `worktrail-decision ask --run-record` stamps the
+`asked` hop itself; later hops are stamped by the actor named in the table.
 
 The event vocabulary is fixed by `run_record.py`'s `DECISION_EVENTS`; each
 dispatch mode contributes its own hops:
 
 | Event | Who stamps it | When |
 |---|---|---|
-| `asked` | the blocking run | a guard or procedure files the decision (the filing blocks above stamp this before `finish`) |
+| `asked` | `worktrail-decision ask --run-record` | a guard or procedure files the decision before `finish` |
 | `presented` | the attended host | `worktrail-skill-dispatch --present-decision` showed the envelope (`--run "$RUN"` stamps it automatically) |
 | `answered` | whoever relays the human's reply | `worktrail-decision answer <id> --answer "..."` landed |
 | `consumed` | the resuming run | the validated answer was applied to exactly one continuation (`#resume-from-decision`) |

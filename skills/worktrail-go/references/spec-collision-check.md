@@ -157,8 +157,7 @@ Whatever the dispatch mode, the decision's hops land on the run record's
 end:
 
 - **Auto mode** (the `$AUTO_MODE=true` branch below): file via
-  `worktrail-decision ask`, then stamp the `[asked]` hop with
-  `worktrail-run-record decision "$RUN" --event asked --decision-id "$DECISION"`
+  `worktrail-decision ask --run-record`, which stamps the `[asked]` hop itself,
   before finishing `blocked_product_decision`.
 - **Attended**: present the exact record through the provider-neutral boundary
   — `worktrail-skill-dispatch --present-decision "$DECISION" --run "$RUN"`
@@ -239,10 +238,8 @@ DECISION=$(worktrail-decision ask \
   --option "Separate duplicate -- close/redirect the brief" \
   --option-cost "low -- work_queue.py done on next pass, no dispatch" \
   --recommendation "Read the match: if it plainly is the request's own scope, proceed against it; if it is a distinct pre-existing feature, close/redirect." \
-  --repo "$REPO" --brief "$BRIEF_ID" --release --json \
+  --repo "$REPO" --brief "$BRIEF_ID" --release --run-record "$RUN" --json \
   | python3 -c "import sys, json; print(json.load(sys.stdin)['id'])")
-worktrail-run-record decision "$RUN" --event asked --decision-id "$DECISION" \
-  --note "spec-collision envelope filed; brief released awaiting the answer"
 worktrail-run-record finish "$RUN" --status blocked_product_decision --merge-result \
   "Auto-mode spec collision: matches $MATCHED_SPEC_ID ($MATCHED_TITLE, Status: Implemented, files: $VERIFY_FILES all git-tracked on $BASE). Decision $DECISION filed; brief released awaiting the answer."
 ```
