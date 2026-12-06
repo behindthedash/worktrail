@@ -3573,6 +3573,168 @@ def test_resume_sync_pending_invokes_skill_dispatch_once_per_spec(
     assert committed == "synced\n"
 
 
+def test_sync_pending_uses_fresh_remote_base(tmp_path, monkeypatch):
+    from worktrail.router.land_pr import LandOutcome
+
+    repo = _init_repo_with_origin(tmp_path, "repo-a")
+    _write_sync_pending_spec(repo, "spec-a")
+    subprocess.run(["git", "-C", str(repo), "add", "-A"], check=True)
+    subprocess.run(["git", "-C", str(repo), "commit", "-qm", "seed spec"], check=True)
+    subprocess.run(["git", "-C", str(repo), "push", "-q", "origin", "dev"], check=True)
+    other = tmp_path / "other-clone"
+    subprocess.run(
+        [
+            "git",
+            "clone",
+            "-q",
+            "-b",
+            "dev",
+            str(tmp_path / "repo-a-origin.git"),
+            str(other),
+        ],
+        check=True,
+    )
+    subprocess.run(["git", "-C", str(other), "config", "user.email", "t@t"], check=True)
+    subprocess.run(["git", "-C", str(other), "config", "user.name", "t"], check=True)
+    (other / "REMOTE.marker").write_text("remote only\n")
+    subprocess.run(["git", "-C", str(other), "add", "REMOTE.marker"], check=True)
+    subprocess.run(
+        ["git", "-C", str(other), "commit", "-qm", "remote advance"], check=True
+    )
+    remote_commit = subprocess.check_output(
+        ["git", "-C", str(other), "rev-parse", "HEAD"], text=True
+    ).strip()
+    subprocess.run(["git", "-C", str(other), "push", "-q", "origin", "dev"], check=True)
+    assert (
+        subprocess.check_output(
+            ["git", "-C", str(repo), "rev-parse", "dev"], text=True
+        ).strip()
+        != remote_commit
+    )
+
+    monkeypatch.setattr(drain, "_existing_sync_pending_pr", lambda *args: None)
+    monkeypatch.setattr(
+        drain,
+        "land_pr",
+        lambda request: LandOutcome(
+            outcome="landed", pr_url="https://example.invalid/pr/9"
+        ),
+    )
+    calls = []
+    result = resume_sync_pending(
+        repo.parent,
+        None,
+        ["claude"],
+        tmp_path / "capacity.json",
+        60,
+        _fake_sync_spawner(calls),
+        lambda _line: None,
+    )
+
+    assert len(calls) == 1
+    assert result[0]["pr_url"] == "https://example.invalid/pr/9"
+    subprocess.run(
+        [
+            "git",
+            "-C",
+            str(repo),
+            "merge-base",
+            "--is-ancestor",
+            remote_commit,
+            "chore/sync-spec-a",
+        ],
+        check=True,
+    )
+    assert (
+        subprocess.check_output(
+            ["git", "-C", str(repo), "show", "chore/sync-spec-a:REMOTE.marker"],
+            text=True,
+        )
+        == "remote only\n"
+    )
+
+
+def test_sync_pending_existing_pr_skips_fetch_and_worktree(tmp_path, monkeypatch):
+    repo = _init_repo_with_origin(tmp_path, "repo-a")
+    finding = {"repo": repo, "repo_name": "repo-a", "spec_id": "spec-a"}
+    monkeypatch.setattr(
+        drain, "_existing_sync_pending_pr", lambda *args: "https://example.invalid/pr/9"
+    )
+    calls = []
+    monkeypatch.setattr(drain, "_run_git", lambda *args, **kwargs: calls.append(args))
+    result = drain._run_sync_pending(
+        finding, "claude", 60, _fake_sync_spawner([]), lambda _line: None
+    )
+    assert result["pr_url"] == "https://example.invalid/pr/9"
+    assert calls == []
+    assert not (repo.parent / "repo-a-worktrees" / "sync-spec-a").exists()
+
+
+def test_sync_pending_fetch_failure_does_not_block_sweep(tmp_path, monkeypatch):
+    from worktrail.router.land_pr import LandOutcome
+
+    repo_a = _init_repo_with_origin(tmp_path, "repo-a")
+    repo_b = _init_repo_with_origin(tmp_path, "repo-b")
+    for repo, spec in ((repo_a, "spec-a"), (repo_b, "spec-b")):
+        _write_sync_pending_spec(repo, spec)
+        subprocess.run(["git", "-C", str(repo), "add", "-A"], check=True)
+        subprocess.run(
+            ["git", "-C", str(repo), "commit", "-qm", "seed spec"], check=True
+        )
+        subprocess.run(
+            ["git", "-C", str(repo), "push", "-q", "origin", "dev"], check=True
+        )
+    subprocess.run(
+        [
+            "git",
+            "-C",
+            str(repo_a),
+            "remote",
+            "set-url",
+            "origin",
+            str(tmp_path / "missing.git"),
+        ],
+        check=True,
+    )
+    monkeypatch.setattr(drain, "_existing_sync_pending_pr", lambda *args: None)
+    land_calls = []
+
+    def land(request):
+        land_calls.append(request)
+        return LandOutcome(outcome="landed", pr_url="https://example.invalid/pr/9")
+
+    monkeypatch.setattr(drain, "land_pr", land)
+    calls, logs = [], []
+    result = resume_sync_pending(
+        repo_a.parent,
+        None,
+        ["claude"],
+        tmp_path / "capacity.json",
+        60,
+        _fake_sync_spawner(calls),
+        logs.append,
+    )
+    assert [item["spec_id"] for item in result] == ["spec-b"]
+    assert len(calls) == len(land_calls) == 1
+    assert any("resume-sync-pending error: repo-a spec-a" in line for line in logs)
+    assert not (repo_a.parent / "repo-a-worktrees" / "sync-spec-a").exists()
+    assert (
+        subprocess.run(
+            [
+                "git",
+                "-C",
+                str(repo_a),
+                "show-ref",
+                "--verify",
+                "--quiet",
+                "refs/heads/chore/sync-spec-a",
+            ],
+            check=False,
+        ).returncode
+        != 0
+    )
+
+
 def test_resume_sync_pending_no_hits_is_noop(tmp_path):
     _make_repo(tmp_path, "repo-a")  # no sync-pending spec at all
     calls = []
