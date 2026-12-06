@@ -53,7 +53,7 @@
 
 ## 2. Dead-claim collision determination
 
-- [ ] 2.1 In `src/worktrail/router/check_related_brief_claims.py`, make active-match resolution
+- [x] 2.1 In `src/worktrail/router/check_related_brief_claims.py`, make active-match resolution
       liveness-aware. `_resolve_active_match` must keep returning a `picked` brief's entry but
       carry its `owner_liveness` from `work_queue.claim_liveness`, and `check()` must partition
       entries: `dead` claimants are excluded from `active` and named in the result's warning
