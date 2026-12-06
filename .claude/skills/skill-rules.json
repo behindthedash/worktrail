@@ -124,46 +124,12 @@
       "priority": "high",
       "scope": "all",
       "alwaysActivate": false,
-      "filePatterns": [
-        "src/worktrail/router/**"
-      ],
+      "filePatterns": [],
       "promptTriggers": {
         "keywords": [
-          "worktrail-go",
-          "worktrail-classify",
-          "worktrail-dashboard",
-          "worktrail-run-record",
-          "worktrail-pre-pr-gate",
-          "worktrail-land-pr",
-          "worktrail-reconcile-stack",
-          "selected_route",
-          "pre_pr_cmd",
-          "integrate_smoke_cmd",
-          "compile marker",
-          ".compile-ok",
-          "stacked PR",
-          "trigger PR",
-          "stack manifest",
-          "task_paths",
-          "force-with-lease",
-          "mergeability",
-          "statusCheckRollup",
-          "router",
-          "front",
-          "door",
-          "internals",
-          "policy",
-          "resolution",
-          "worktrail"
+          "router"
         ],
-        "intentPatterns": [
-          "(create|update|fix|add|modify|change|debug|refactor|implement|build).*compile marker",
-          "compile marker.*(create|update|fix|add|modify|change|debug|refactor|implement|build)",
-          "(create|update|fix|add|modify|change|debug|refactor|implement|build).*stacked PR",
-          "stacked PR.*(create|update|fix|add|modify|change|debug|refactor|implement|build)",
-          "(create|update|fix|add|modify|change|debug|refactor|implement|build).*trigger PR",
-          "trigger PR.*(create|update|fix|add|modify|change|debug|refactor|implement|build)"
-        ]
+        "intentPatterns": []
       }
     },
     "tests": {
