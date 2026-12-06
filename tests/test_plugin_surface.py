@@ -1169,7 +1169,10 @@ def test_guard_docs_carry_their_guard_s_envelope_provenance():
 
 
 def test_auto_mode_filing_blocks_delegate_asked_hop_to_ask():
-    """Every unattended filing delegates the asked hop to ask before finishing."""
+    """Auto-mode filing passes the run record to ask before finishing.
+
+    Ask stamps the asked hop itself, so these blocks must not stamp it manually.
+    """
     block_re = re.compile(r"```bash\n(.*?)```", re.DOTALL)
     targets = [doc for _m, doc in _GUARD_DOC_PAIRS] + ["decision-queue.md"]
     for doc_name in targets:
@@ -1182,11 +1185,11 @@ def test_auto_mode_filing_blocks_delegate_asked_hop_to_ask():
             assert '--run-record "$RUN"' in ask.group(), (
                 f"{doc_name}: ask must pass the run record to stamp the [asked] hop"
             )
-            assert "run-record finish" in block, (
-                f"{doc_name}: missing run-record finish"
+            assert "worktrail-run-record finish" in block, (
+                f"{doc_name}: missing worktrail-run-record finish"
             )
-            assert ask.start() < block.index("run-record finish"), (
-                f"{doc_name}: ask must precede `run-record finish`"
+            assert ask.start() < block.index("worktrail-run-record finish"), (
+                f"{doc_name}: ask must precede `worktrail-run-record finish`"
             )
             assert "--event asked" not in block, (
                 f"{doc_name}: ask stamps the [asked] hop; remove the manual stamp"
