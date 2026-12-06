@@ -1,6 +1,6 @@
 ## 1. Terminal-run brief reconciliation
 
-- [ ] 1.1 In `src/worktrail/workqueue/work_queue.py`, add the terminal-run reconciliation helper
+- [x] 1.1 In `src/worktrail/workqueue/work_queue.py`, add the terminal-run reconciliation helper
       and its terminal-state classification. Given the consumed brief ids, the final status, the
       run path, the run id, and the optional dispatch id, it must: resolve each id against
       `picked_dir()`; skip (and report) anything that does not resolve uniquely or whose
