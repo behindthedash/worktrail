@@ -1,6 +1,6 @@
 ## 1. Add the async merge adapter
 
-- [ ] 1.1 Add `src/worktrail/github_async_merge.py` with a typed result and a runner-injected
+- [x] 1.1 Add `src/worktrail/github_async_merge.py` with a typed result and a runner-injected
       `direct_merge(...)` entry point. Submit
       `PUT repos/{owner}/{repo}/pulls/{pull_number}/merge-async` with API version
       `2026-03-10`, `merge_action=direct_merge`, the requested `merge_method`, mandatory
