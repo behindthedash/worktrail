@@ -3,6 +3,9 @@
 
 from __future__ import annotations
 
+import os
+import socket
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -21,6 +24,8 @@ def _write_brief(
     repo: str | None = None,
     focus: str | None = "Some focus text.",
     brief_id: str | None = None,
+    claimed_pid: int | None = None,
+    claimed_host: str | None = None,
 ) -> Path:
     """Write a brief-shaped markdown file with the given frontmatter fields."""
     lines = ["---"]
@@ -30,6 +35,10 @@ def _write_brief(
         lines.append(f"status: {status}")
     if claimed_by is not None:
         lines.append(f"claimed-by: {claimed_by}")
+    if claimed_pid is not None:
+        lines.append(f"claimed-by-pid: {claimed_pid}")
+    if claimed_host is not None:
+        lines.append(f"claimed-by-host: {claimed_host}")
     if claimed_at is not None:
         lines.append(f"claimed-at: '{claimed_at}'")
     if repo is not None:
@@ -130,6 +139,36 @@ class TestRelatedIdResolution:
 # Active vs done vs still-queued status determination
 # --------------------------------------------------------------------------- #
 class TestStatusDetermination:
+    def test_liveness_partitions_picked_claims(self, tmp_path, queue_dirs):
+        picked_dir, queue_dir = queue_dirs
+        child = subprocess.Popen(["true"])
+        dead_pid = child.pid
+        child.wait()
+        for name, pid, host in (
+            ("live", os.getpid(), socket.gethostname()),
+            ("dead", dead_pid, socket.gethostname()),
+            ("foreign", dead_pid, "foreign-host"),
+            ("unstamped", None, None),
+        ):
+            _write_brief(
+                picked_dir / f"{name}.md",
+                status="picked",
+                claimed_pid=pid,
+                claimed_host=host,
+            )
+        claimed = _write_brief(
+            tmp_path / "claimed.md", related=["live", "dead", "foreign", "unstamped"]
+        )
+
+        res = crbc.check(claimed, picked_dir, queue_dir)
+
+        assert {entry["id"]: entry["owner_liveness"] for entry in res["active"]} == {
+            "live": "live",
+            "foreign": "unknown",
+            "unstamped": "unknown",
+        }
+        assert "dead" in res["warning"]
+
     def test_picked_status_is_active(self, tmp_path, queue_dirs):
         picked_dir, queue_dir = queue_dirs
         _write_brief(

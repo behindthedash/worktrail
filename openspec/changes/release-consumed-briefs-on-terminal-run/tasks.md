@@ -28,7 +28,7 @@
       picked and reported; and a repeat invocation mutating nothing (idempotence).
       files: src/worktrail/workqueue/work_queue.py tests/workqueue/test_work_queue.py
 
-- [ ] 1.2 In `src/worktrail/router/run_record.py`, call the reconciliation helper from
+- [x] 1.2 In `src/worktrail/router/run_record.py`, call the reconciliation helper from
       `cmd_finish` after `_save` has written the terminal state, so the run-evidenced closure
       verifies a record that is already `status: done` with its `final_status` and
       `pull_request`. Normalize `handoffs_consumed` through the existing
@@ -53,7 +53,7 @@
 
 ## 2. Dead-claim collision determination
 
-- [ ] 2.1 In `src/worktrail/router/check_related_brief_claims.py`, make active-match resolution
+- [x] 2.1 In `src/worktrail/router/check_related_brief_claims.py`, make active-match resolution
       liveness-aware. `_resolve_active_match` must keep returning a `picked` brief's entry but
       carry its `owner_liveness` from `work_queue.claim_liveness`, and `check()` must partition
       entries: `dead` claimants are excluded from `active` and named in the result's warning
