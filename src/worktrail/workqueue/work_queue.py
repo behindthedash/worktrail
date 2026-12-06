@@ -1889,6 +1889,78 @@ def done(
     return result
 
 
+def reconcile_terminal_run(
+    brief_ids: list[str],
+    final_status: str,
+    run_path: str | Path,
+    run_id: str,
+    dispatch_id: str | None = None,
+) -> dict[str, list]:
+    """Reconcile consumed briefs owned by a finishing run or a dead claimant.
+
+    The run id identifies the caller for reporting; ownership is established only
+    by the dispatch id or positive evidence that the claimant is dead.
+    """
+    report: dict[str, list] = {
+        "closed": [],
+        "released": [],
+        "skipped": [],
+        "failed": [],
+    }
+    for identifier in brief_ids:
+        try:
+            match = resolve(identifier, picked_dir())
+            if match["status"] != "match":
+                report["skipped"].append({"id": identifier, "reason": match["status"]})
+                continue
+            path = Path(match["candidates"][0])
+            fm = _read_frontmatter(path)
+            if fm.get("status") != "picked":
+                report["skipped"].append({"id": identifier, "reason": "not picked"})
+                continue
+            if not (dispatch_id and fm.get("claimed-by") == dispatch_id):
+                liveness = claim_liveness(path)
+                if liveness != "dead":
+                    report["skipped"].append(
+                        {"id": identifier, "reason": f"claim is {liveness}"}
+                    )
+                    continue
+            if final_status in _IMPLEMENTATION_TERMINAL_STATES:
+                result = done(
+                    str(path), implementation_complete=True, run=str(run_path)
+                )
+                expected, category = "done", "closed"
+            elif final_status == "planned_ready_for_implementation":
+                result = done(str(path), planning_only=True)
+                expected, category = "done", "closed"
+            elif final_status == "investigation_complete":
+                result = done(str(path))
+                expected, category = "done", "closed"
+            elif final_status.startswith(("blocked_", "failed_")):
+                result = release(str(path))
+                expected, category = "released", "released"
+            else:
+                report["skipped"].append(
+                    {
+                        "id": identifier,
+                        "reason": f"unknown terminal status: {final_status}",
+                    }
+                )
+                continue
+            if result["status"] == expected:
+                report[category].append(identifier)
+            else:
+                report["failed"].append(
+                    {
+                        "id": identifier,
+                        "reason": result.get("error") or result["status"],
+                    }
+                )
+        except Exception as exc:  # noqa: BLE001 -- isolate each brief
+            report["failed"].append({"id": identifier, "reason": str(exc)})
+    return report
+
+
 def release(
     identifier: str,
     next_check_after: str | None = None,
