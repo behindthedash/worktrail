@@ -3642,6 +3642,132 @@ def test_resume_sync_pending_one_failure_does_not_block_others(tmp_path, monkeyp
     assert len(land_pr_calls) == 1  # Only called for repo-b, not repo-a (which failed)
 
 
+def test_resume_sync_pending_rejects_title_on_existing_spec_and_continues_sweep(
+    tmp_path, monkeypatch
+):
+    repo = _init_repo_with_origin(tmp_path, "repo-a")
+    for change_id, capability in (
+        ("add-a-title", "existing-capability"),
+        ("add-b-new-title", "new-capability"),
+        ("add-c-content", "content-capability"),
+    ):
+        change = repo / "openspec" / "changes" / change_id
+        delta = change / "specs" / capability / "spec.md"
+        canonical = repo / "openspec" / "specs" / capability / "spec.md"
+        delta.parent.mkdir(parents=True)
+        (change / "tasks.md").write_text("## 1. Export\n\n- [x] 1.1 Add export\n")
+        delta.write_text(
+            "## ADDED Requirements\n\n### Requirement: CSV export\n\n"
+            "#### Scenario: Successful export\n"
+        )
+        if change_id != "add-b-new-title":
+            canonical.parent.mkdir(parents=True)
+            canonical.write_text("## Purpose\n\nExisting canonical spec.\n")
+    subprocess.run(["git", "-C", str(repo), "add", "-A"], check=True)
+    subprocess.run(
+        ["git", "-C", str(repo), "commit", "-qm", "seed changes"], check=True
+    )
+    subprocess.run(["git", "-C", str(repo), "push", "-q", "origin", "dev"], check=True)
+
+    land_pr_calls = []
+
+    def mock_land_pr(request):
+        land_pr_calls.append(request)
+        from worktrail.router.land_pr import LandOutcome
+
+        return LandOutcome(outcome="landed", pr_url="https://example.invalid/pr/9")
+
+    monkeypatch.setattr(drain, "land_pr", mock_land_pr)
+    monkeypatch.setattr(
+        drain.subprocess, "run", _fake_gh_subprocess_run("https://example.invalid/pr/9")
+    )
+
+    calls = []
+
+    def spawner(cmd, timeout):
+        calls.append(cmd)
+        spec_id = cmd[cmd.index("--args") + 1]
+        wt = Path(cmd[cmd.index("--cwd") + 1])
+        if spec_id == "add-a-title":
+            canonical = wt / "openspec/specs/existing-capability/spec.md"
+            canonical.write_text(
+                "# existing-capability Specification\n\n" + canonical.read_text()
+            )
+        elif spec_id == "add-b-new-title":
+            canonical = wt / "openspec/specs/new-capability/spec.md"
+            canonical.parent.mkdir(parents=True)
+            canonical.write_text(
+                "# new-capability Specification\n\n## Purpose\n\nNew canonical spec.\n"
+            )
+        else:
+            canonical = wt / "openspec/specs/content-capability/spec.md"
+            canonical.write_text(
+                canonical.read_text().replace(
+                    "Existing canonical spec.", "Updated content."
+                )
+            )
+        return SpawnOutcome(0)
+
+    logs = []
+    result = resume_sync_pending(
+        repo.parent,
+        None,
+        ["claude"],
+        tmp_path / "capacity.json",
+        60,
+        spawner,
+        logs.append,
+    )
+
+    assert [cmd[cmd.index("--args") + 1] for cmd in calls] == [
+        "add-a-title",
+        "add-b-new-title",
+        "add-c-content",
+    ]
+    assert result == [
+        {
+            "repo": "repo-a",
+            "spec_id": "add-b-new-title",
+            "exit_code": 0,
+            "pr_url": "https://example.invalid/pr/9",
+        },
+        {
+            "repo": "repo-a",
+            "spec_id": "add-c-content",
+            "exit_code": 0,
+            "pr_url": "https://example.invalid/pr/9",
+        },
+    ], logs
+    assert [call.title for call in land_pr_calls] == [
+        "chore(add-b-new-title): sync specs from change",
+        "chore(add-c-content): sync specs from change",
+    ]
+    assert any(
+        "sync-pending refused added title line to existing canonical spec "
+        "openspec/specs/existing-capability/spec.md" in line
+        for line in logs
+    )
+    for branch in (
+        "chore/sync-add-a-title",
+        "chore/sync-add-b-new-title",
+        "chore/sync-add-c-content",
+    ):
+        remote = subprocess.run(
+            ["git", "-C", str(repo), "ls-remote", "--heads", "origin", branch],
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout
+        assert bool(remote) is (branch != "chore/sync-add-a-title")
+    bad_branch = subprocess.run(
+        ["git", "-C", str(repo), "rev-list", "--count", "dev..chore/sync-add-a-title"],
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout.strip()
+    assert bad_branch == "0"
+
+
 def test_resume_verify_pending_invokes_full_real_once_per_spec(tmp_path):
     repo = _make_repo(tmp_path, "repo-a")
     _write_verify_pending_spec(repo, "spec-a", "https://github.com/test/repo/pull/1")
