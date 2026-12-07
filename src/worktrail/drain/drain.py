@@ -1178,7 +1178,17 @@ def _run_sync_pending(
         }
 
     _reset_stale_bookkeeping_worktree(repo, branch, wt, timeout)
-    _run_git(repo, "worktree", "add", "-b", branch, str(wt), base, timeout=timeout)
+    _run_git(repo, "fetch", "origin", base, timeout=timeout)
+    _run_git(
+        repo,
+        "worktree",
+        "add",
+        "-b",
+        branch,
+        str(wt),
+        f"origin/{base}",
+        timeout=timeout,
+    )
     pr_url: str | None = None
     try:
         cmd = build_sync_command(agent, wt, spec_id)
