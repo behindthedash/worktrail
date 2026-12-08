@@ -10,7 +10,7 @@ const STATE_DIR = join(homedir(), ".opencode", "state", "worktrail-suggest-next"
 
 /**
  * Strip a skill file's YAML frontmatter and return its instruction body, so a
- * command template can embed the real procedure instead of pointing at a path
+ * command's prompt can embed the real procedure instead of pointing at a path
  * the model would otherwise have to glob-search for and read itself.
  */
 function skillBody(skillName) {
@@ -47,66 +47,123 @@ function sentinelPath(sessionId) {
   return join(STATE_DIR, `${sessionId}.done`)
 }
 
+async function handleSessionEvent(ctx, event) {
+  const sessionId = event.data?.sessionID
+  if (!sessionId) return
+  const sentinel = sentinelPath(sessionId)
+
+  if (event.type === "session.compaction.ended") {
+    if (existsSync(sentinel)) unlinkSync(sentinel)
+    return
+  }
+
+  const directory = event.location?.directory || ctx.location?.directory || process.cwd()
+  if (existsSync(sentinel) || !hasSubstantiveWork(directory)) return
+  mkdirSync(STATE_DIR, { recursive: true })
+  writeFileSync(sentinel, "1", "utf-8")
+  await ctx.session.synthetic({ sessionID: sessionId, text: SESSION_END_INSTRUCTION })
+}
+
 /**
  * Native OpenCode command surface for Worktrail.
  *
- * The package owns the orchestration implementation; these commands are thin
- * prompt adapters that tell OpenCode to use the installed Worktrail console
- * scripts. No external checkout or plugin path is required.
+ * OpenCode V2 loads a default definition with `id` plus `setup(ctx)`; a V1
+ * `server` export (a function returning hook keys) is rejected at load time
+ * with "Plugin must export a default definition with an id and an effect or
+ * setup function." The package owns the orchestration implementation; these
+ * commands are thin prompt adapters that tell OpenCode to use the installed
+ * Worktrail console scripts. No external checkout or plugin path is required.
  */
-export const Worktrail = async ({ directory } = {}) => ({
-    "session.idle": async (input, output) => {
-      const sessionId = input?.session?.id || "unknown"
-      const sentinel = sentinelPath(sessionId)
-      if (existsSync(sentinel) || !hasSubstantiveWork(directory || process.cwd())) return
-      mkdirSync(STATE_DIR, { recursive: true })
-      writeFileSync(sentinel, "1", "utf-8")
-      output.context = output.context || []
-      output.context.push(SESSION_END_INSTRUCTION)
-    },
-
-    "session.compacted": async (input) => {
-      const sessionId = input?.session?.id
-      if (sessionId) {
-        const sentinel = sentinelPath(sessionId)
-        if (existsSync(sentinel)) unlinkSync(sentinel)
-      }
-    },
-
-    config: async (input) => {
-      input.command = input.command || {}
-      input.command["worktrail.go"] = {
-        description: "Route engineering work through Worktrail",
-        template: [
-          "Use Worktrail for this request.",
-          "Run `worktrail-dashboard` when orientation is needed, then follow the installed",
-          "Worktrail workflow. Use `drain` for unattended queue processing and preserve the exact request below.",
-          "\nRequest: $ARGUMENTS",
-        ].join("\n"),
-      }
-      input.command["worktrail.handoff"] = {
-        description: "Create a Worktrail handoff brief",
-        template: [
-          "Create a handoff with the Worktrail CLI, not by writing Markdown directly.",
-          "Run `worktrail-handoff --focus \"$ARGUMENTS\" --json`, then report the created path.",
-        ].join("\n"),
-      }
-      input.command["worktrail.spec-create"] = {
-        description: "Create a DevKit or OpenSpec scaffold through Worktrail",
-        template: [
-          "Use `worktrail-spec-create` to create the requested spec scaffold.",
-          "Choose OpenSpec by default unless the user explicitly requests DevKit format.",
-          "\nRequest: $ARGUMENTS",
-        ].join("\n"),
-      }
-      input.command["openspec-propose"] = {
-        description: "Propose a new OpenSpec change with all planning artifacts",
-        template: [OPENSPEC_PROPOSE_INSTRUCTIONS, "\nRequest: $ARGUMENTS"].join("\n"),
-      }
-    },
-})
-
-export default {
+const plugin = {
   id: "worktrail",
-  server: Worktrail,
+  async setup(ctx) {
+    const controller = new AbortController()
+    const reportError = (error) => {
+      if (!controller.signal.aborted) console.error("worktrail: session-end suggestion failed", error)
+    }
+
+    void (async () => {
+      try {
+        for await (const event of ctx.event.subscribe({
+          types: ["session.idle", "session.compaction.ended"],
+          signal: controller.signal,
+        })) {
+          // One failed nudge (for example, a session removed mid-flight) must
+          // not tear down the subscription for every later session.
+          await handleSessionEvent(ctx, event).catch(reportError)
+        }
+      } catch (error) {
+        reportError(error)
+      }
+    })()
+
+    await ctx.command.transform((editor) => {
+      editor.add({
+        name: "worktrail.go",
+        description: "Route engineering work through Worktrail",
+        execute: async ({ sessionID, prompt, delivery }) => {
+          await ctx.session.prompt({
+            ...prompt,
+            sessionID,
+            text: [
+              "Use Worktrail for this request.",
+              "Run `worktrail-dashboard` when orientation is needed, then follow the installed",
+              "Worktrail workflow. Use `drain` for unattended queue processing and preserve the exact request below.",
+              "",
+              `Request: ${prompt.text}`,
+            ].join("\n"),
+            delivery,
+          })
+        },
+      })
+      editor.add({
+        name: "worktrail.handoff",
+        description: "Create a Worktrail handoff brief",
+        execute: async ({ sessionID, prompt, delivery }) => {
+          await ctx.session.prompt({
+            ...prompt,
+            sessionID,
+            text: [
+              "Create a handoff with the Worktrail CLI, not by writing Markdown directly.",
+              `Run \`worktrail-handoff --focus "${prompt.text}" --json\`, then report the created path.`,
+            ].join("\n"),
+            delivery,
+          })
+        },
+      })
+      editor.add({
+        name: "worktrail.spec-create",
+        description: "Create a DevKit or OpenSpec scaffold through Worktrail",
+        execute: async ({ sessionID, prompt, delivery }) => {
+          await ctx.session.prompt({
+            ...prompt,
+            sessionID,
+            text: [
+              "Use `worktrail-spec-create` to create the requested spec scaffold.",
+              "Choose OpenSpec by default unless the user explicitly requests DevKit format.",
+              "",
+              `Request: ${prompt.text}`,
+            ].join("\n"),
+            delivery,
+          })
+        },
+      })
+      editor.add({
+        name: "openspec-propose",
+        description: "Propose a new OpenSpec change with all planning artifacts",
+        execute: async ({ sessionID, prompt, delivery }) => {
+          await ctx.session.prompt({
+            ...prompt,
+            sessionID,
+            text: [OPENSPEC_PROPOSE_INSTRUCTIONS, `\nRequest: ${prompt.text}`].join("\n"),
+            delivery,
+          })
+        },
+      })
+    })
+
+    return () => controller.abort()
+  },
 }
+
+export default plugin

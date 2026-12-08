@@ -522,22 +522,51 @@ def test_opencode_bridge_exposes_worktrail_commands_without_devkit_paths():
     bridge = REPO_ROOT / ".opencode" / "plugins" / "worktrail.js"
     text = bridge.read_text()
     for command in ("worktrail.go", "worktrail.handoff", "worktrail.spec-create"):
-        assert command in text
+        assert f'name: "{command}"' in text
     assert (
         "drain"
-        in text.split('input.command["worktrail.go"]', 1)[1].split(
-            'input.command["worktrail.handoff"]', 1
+        in text.split('name: "worktrail.go"', 1)[1].split(
+            'name: "worktrail.handoff"', 1
         )[0]
     )
     assert "developer-kit" not in text
     assert "developer_kit" not in text
 
 
+@pytest.mark.skipif(shutil.which("node") is None, reason="node not on PATH")
+def test_opencode_bridge_exports_v2_plugin_definition():
+    """OpenCode V2 rejects a V1 `server` export at load time with "Plugin must
+    export a default definition with an id and an effect or setup function."
+    The bridge must ship the V2 default shape or the whole plugin fails."""
+    bridge = REPO_ROOT / ".opencode" / "plugins" / "worktrail.js"
+    script = f"""
+    import({json.dumps(bridge.as_uri())}).then((m) => {{
+      const definition = m.default
+      if (!definition || definition.id !== "worktrail" || typeof definition.setup !== "function") {{
+        console.error(JSON.stringify({{
+          id: definition?.id,
+          setup: typeof definition?.setup,
+          server: typeof definition?.server,
+        }}))
+        process.exit(1)
+      }}
+    }})
+    """
+    result = subprocess.run(
+        ["node", "--input-type=module", "-e", script],
+        check=False,
+        capture_output=True,
+        text=True,
+        timeout=15,
+    )
+    assert result.returncode == 0, result.stderr
+
+
 def test_opencode_bridge_exposes_session_end_parity():
     bridge = REPO_ROOT / ".opencode" / "plugins" / "worktrail.js"
     text = bridge.read_text()
     assert '"session.idle"' in text
-    assert '"session.compacted"' in text
+    assert '"session.compaction.ended"' in text
     assert "worktrail-handoff" in text
 
 
@@ -545,8 +574,8 @@ def test_opencode_bridge_exposes_session_end_parity():
 def test_opencode_bridge_registers_openspec_propose_deterministically():
     """worktrail-skill-dispatch always sends `--skill openspec-propose`, which
     skill_dispatch.py's `_prompt` turns into `/openspec-propose <args>` for opencode.
-    Without a matching `input.command["openspec-propose"]` entry, that command name
-    resolves only if the model happens to glob-search for and read
+    Without a matching `command.transform` registration for `openspec-propose`, that
+    command name resolves only if the model happens to glob-search for and read
     skills/openspec-propose/SKILL.md itself — verified live 2026-08-09 (PR #264
     follow-up) to work only by luck, not by design. The bridge must register the
     command and embed the skill's real procedure so resolution never depends on
@@ -560,12 +589,32 @@ def test_opencode_bridge_registers_openspec_propose_deterministically():
 
     script = f"""
     import({json.dumps(bridge.as_uri())}).then(async (m) => {{
-      const plugin = await m.Worktrail({{ directory: {json.dumps(str(REPO_ROOT))} }})
-      const input = {{}}
-      await plugin.config(input)
-      const cmd = input.command["openspec-propose"]
+      const commands = {{}}
+      const prompts = []
+      const ctx = {{
+        location: {{ directory: {json.dumps(str(REPO_ROOT))} }},
+        command: {{
+          transform: async (callback) => {{
+            callback({{ add: (definition) => {{ commands[definition.name] = definition }} }})
+          }},
+        }},
+        event: {{
+          subscribe: () => ({{ async *[Symbol.asyncIterator]() {{}} }}),
+        }},
+        session: {{
+          prompt: async (input) => {{ prompts.push(input) }},
+          synthetic: async () => {{}},
+        }},
+      }}
+      await m.default.setup(ctx)
+      const cmd = commands["openspec-propose"]
       if (!cmd) {{ console.error("MISSING"); process.exit(1) }}
-      process.stdout.write(cmd.template)
+      await cmd.execute({{
+        sessionID: "ses_test",
+        prompt: {{ text: "propose it" }},
+        delivery: "steer",
+      }})
+      process.stdout.write(prompts[0].text)
     }})
     """
     result = subprocess.run(
@@ -577,10 +626,10 @@ def test_opencode_bridge_registers_openspec_propose_deterministically():
     )
     assert result.returncode == 0, result.stderr
     template = result.stdout
-    # The template must carry the real propose procedure, not a bare pointer.
+    # The prompt must carry the real propose procedure, not a bare pointer.
     assert "openspec new change" in template
     assert "openspec instructions" in template
-    assert "$ARGUMENTS" in template
+    assert "propose it" in template
 
 
 def test_spec_worktree_setup_does_not_number_openspec_change_ids():
