@@ -80,7 +80,7 @@ def validate_envelope(envelope: Any) -> dict[str, Any]:
     event_id = _text(envelope.get("event_id"), "event_id")
     try:
         uuid.UUID(event_id)
-    except ValueError, AttributeError:
+    except (ValueError, AttributeError):
         raise FeedbackEnvelopeError("event_id must be a UUID") from None
 
     source = _object(envelope.get("source"), "source", _SOURCE_KEYS)
@@ -104,7 +104,7 @@ def validate_envelope(envelope: Any) -> dict[str, Any]:
     feedback_id = _text(feedback.get("id"), "feedback.id")
     try:
         uuid.UUID(feedback_id)
-    except ValueError, AttributeError:
+    except (ValueError, AttributeError):
         raise FeedbackEnvelopeError("feedback.id must be a UUID") from None
     if feedback_id != event_id:
         raise FeedbackEnvelopeError("event_id and feedback.id must match")
@@ -178,7 +178,7 @@ def map_envelope(envelope: Any) -> dict[str, Any]:
         encoded = json.dumps(
             envelope, ensure_ascii=False, separators=(",", ":")
         ).encode("utf-8")
-    except TypeError, ValueError:
+    except (TypeError, ValueError):
         raise FeedbackEnvelopeError("envelope must contain JSON values") from None
     if len(encoded) > MAX_ENVELOPE_BYTES:
         raise FeedbackEnvelopeError(

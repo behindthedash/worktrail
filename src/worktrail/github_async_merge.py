@@ -34,7 +34,7 @@ def _request(runner: Callable, cmd: list[str]) -> tuple[int | None, dict, str]:
         payload = json.loads(body) if separator else None
         if not isinstance(payload, dict):
             raise TypeError("response is not an object")
-    except ValueError, IndexError, TypeError:
+    except (ValueError, IndexError, TypeError):
         return None, {}, response.stderr or "Malformed GitHub API response"
     return code, payload, response.stderr or ""
 

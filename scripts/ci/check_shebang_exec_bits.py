@@ -142,7 +142,7 @@ def opens_with_matching_parens(span: str) -> bool:
     """
     try:
         tokens = list(tokenize.generate_tokens(io.StringIO(span).readline))
-    except SyntaxError, tokenize.TokenError, IndentationError:
+    except (SyntaxError, tokenize.TokenError, IndentationError):
         return False  # unlexable: do not claim it is parenthesized
     depth = 0
     for index, token in enumerate(tokens):
@@ -169,7 +169,7 @@ def decoded_source(content: bytes) -> str | None:
     try:
         encoding, _ = tokenize.detect_encoding(io.BytesIO(content).readline)
         return content.decode(encoding)
-    except SyntaxError, UnicodeDecodeError, LookupError:
+    except (SyntaxError, UnicodeDecodeError, LookupError):
         return None
 
 
@@ -188,7 +188,7 @@ def has_unparenthesized_multi_except(source: bytes) -> bool:
     """
     try:
         tree = ast.parse(source)
-    except SyntaxError, ValueError:
+    except (SyntaxError, ValueError):
         return False
     text = decoded_source(source)
     if text is None:
