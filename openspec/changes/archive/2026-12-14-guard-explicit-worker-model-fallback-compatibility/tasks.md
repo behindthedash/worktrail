@@ -1,6 +1,6 @@
 ## 1. Guard explicit models at the selected fallback cell
 
-- [ ] 1.1 Add a routing-snapshot compatibility check for live explicit model overrides. After
+- [x] 1.1 Add a routing-snapshot compatibility check for live explicit model overrides. After
       `LiveSpawn.__call__` selects its authoritative fallback cell, derive the deterministic,
       de-duplicated models declared by targets with that cell's harness and reject a requested
       role model that is absent before entering `explicit_cell_override()` or calling either spawn
