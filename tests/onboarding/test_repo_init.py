@@ -1781,7 +1781,7 @@ class ApplyTests(unittest.TestCase):
         self.assertEqual(
             result["rulesets"]["protect-prd.json"], "created and verified live"
         )
-        self.assertNotIn("labels", result)
+        self.assertEqual(set(result["labels"]), {"dependencies"})
         self.assertEqual(rc, 0)
 
     def test_labels_created_when_automerge_workflow_was_scaffolded(self):
@@ -1831,10 +1831,11 @@ class ApplyTests(unittest.TestCase):
             rc = repo_init.cmd_apply(args)
 
         result = json.loads(printed.call_args[0][0])
-        self.assertEqual(len(label_calls), 5)
+        self.assertEqual(len(label_calls), 6)
         self.assertEqual(
             set(result["labels"].keys()),
             {
+                "dependencies",
                 "go:risk-low",
                 "go:risk-medium",
                 "go:risk-high",
@@ -1889,6 +1890,8 @@ class ApplyTests(unittest.TestCase):
                     stdout=json.dumps([{"name": "RELEASE_NOTES_APP_PRIVATE_KEY"}]),
                     stderr="",
                 )
+            if cmd[:3] == ["gh", "label", "create"]:
+                return subprocess.CompletedProcess(cmd, 0, stdout="", stderr="")
             # Any attempt to touch branches (create/rename) or re-enable an
             # already-enabled setting is a bug on a re-run.
             self.fail(
@@ -1948,6 +1951,8 @@ class ApplyTests(unittest.TestCase):
                     stderr="",
                 )
             if cmd[:4] == ["gh", "api", "--method", "PUT"]:
+                return subprocess.CompletedProcess(cmd, 0, stdout="", stderr="")
+            if cmd[:3] == ["gh", "label", "create"]:
                 return subprocess.CompletedProcess(cmd, 0, stdout="", stderr="")
             if joined == "gh variable list --json name -R acme/widget":
                 data = [{"name": name} for name in variable_names]
@@ -2042,6 +2047,11 @@ class ApplyMainOnlyTests(unittest.TestCase):
             mock.patch.object(
                 repo_init, "app_credentials_configured", return_value=True
             ),
+            mock.patch.object(
+                repo_init,
+                "ensure_repo_default_labels",
+                return_value={"dependencies": "ok"},
+            ) as default_labels,
             mock.patch("builtins.print") as printed,
         ):
             rc = repo_init.cmd_apply(args)
@@ -2057,6 +2067,8 @@ class ApplyMainOnlyTests(unittest.TestCase):
         self.assertEqual(result["default_branch"], "already main")
         self.assertEqual(result["delete_branch_on_merge"], "enabled")
         self.assertEqual(result["rulesets"], {"protect-main.json": "created (id 1)"})
+        self.assertEqual(result["labels"], {"dependencies": "ok"})
+        default_labels.assert_called_once()
 
     def test_main_only_apply_fails_closed_when_default_is_not_main(self):
         repo = self._repo_with_rulesets(["main"])
@@ -2210,6 +2222,22 @@ class EnsureAutomergeLabelsTests(unittest.TestCase):
         self.assertIn("FAILED", result["go:risk-high"])
         self.assertEqual(result["go:risk-low"], "ok")
         self.assertEqual(result["go:no-automerge"], "ok")
+
+    def test_creates_dependencies_label_for_dependabot(self):
+        calls = []
+
+        def fake_run(cmd, **kw):
+            calls.append(cmd)
+            return subprocess.CompletedProcess(cmd, 0, stdout="", stderr="")
+
+        with mock.patch.object(repo_init, "_run", side_effect=fake_run):
+            result = repo_init.ensure_repo_default_labels("acme/widget")
+
+        self.assertEqual(result, {"dependencies": "ok"})
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(calls[0][:4], ["gh", "label", "create", "dependencies"])
+        self.assertEqual(calls[0][calls[0].index("--color") + 1], "0366d6")
+        self.assertEqual(calls[0][calls[0].index("--repo") + 1], "acme/widget")
 
 
 class InitOpenspecTests(unittest.TestCase):

@@ -25,7 +25,8 @@ an unmerged PR:
            current default branch to `prd`, set `dev` as the new GitHub
            default branch, enable "delete branch on merge", live-apply
            and verify the committed rulesets (same PUT-then-reverify idiom as
-           ruleset-fleet-rollout.py), and -- if the auto-merge workflow was
+           ruleset-fleet-rollout.py), idempotently create/update the
+           `dependencies` default label, and -- if the auto-merge workflow was
            scaffolded -- idempotently create/update the go:risk-*/
            go:no-automerge labels it depends on.
 
@@ -724,19 +725,25 @@ AUTOMERGE_LABELS: list[dict[str, str]] = [
 ]
 
 
-def ensure_automerge_labels(gh_repo: str) -> dict[str, str]:
-    """Idempotently create (or update in place) the go:risk-*/go:no-automerge
-    labels the generated auto-merge workflow (build_automerge_workflow())
-    depends on. `gh label create --force` create-or-updates in a single call,
-    so unlike apply_ruleset()'s PUT-then-reverify there is no separate
-    existence check needed here.
+# Repo-wide labels seeded into every onboarded repo, independent of the
+# auto-merge workflow. `dependencies` matches GitHub's default Dependabot
+# label (same color/description as the live fleet repos); without it
+# pre-existing, Dependabot's dependency-update PRs arrive unlabeled.
+REPO_DEFAULT_LABELS: list[dict[str, str]] = [
+    {
+        "name": "dependencies",
+        "color": "0366d6",
+        "description": "Pull requests that update a dependency file",
+    },
+]
 
-    Without these labels pre-existing, ensure_pr_risk_label()/
-    ensure_pr_no_automerge_label() (router/pr_labels.py) log a stderr warning
-    and silently no-op on a freshly onboarded repo -- PRs never get labeled at
-    all until an operator notices and creates the labels by hand."""
+
+def _ensure_labels(gh_repo: str, labels: list[dict[str, str]]) -> dict[str, str]:
+    """Create or update each label in `labels` in place via `gh label create
+    --force` (a single create-or-update call, so unlike apply_ruleset()'s
+    PUT-then-reverify there is no separate existence check needed here)."""
     result: dict[str, str] = {}
-    for label in AUTOMERGE_LABELS:
+    for label in labels:
         p = _run(
             [
                 "gh",
@@ -756,6 +763,24 @@ def ensure_automerge_labels(gh_repo: str) -> dict[str, str]:
             "ok" if p.returncode == 0 else f"FAILED: {p.stderr.strip()}"
         )
     return result
+
+
+def ensure_automerge_labels(gh_repo: str) -> dict[str, str]:
+    """Idempotently create (or update in place) the go:risk-*/go:no-automerge
+    labels the generated auto-merge workflow (build_automerge_workflow())
+    depends on.
+
+    Without these labels pre-existing, ensure_pr_risk_label()/
+    ensure_pr_no_automerge_label() (router/pr_labels.py) log a stderr warning
+    and silently no-op on a freshly onboarded repo -- PRs never get labeled at
+    all until an operator notices and creates the labels by hand."""
+    return _ensure_labels(gh_repo, AUTOMERGE_LABELS)
+
+
+def ensure_repo_default_labels(gh_repo: str) -> dict[str, str]:
+    """Idempotently create (or update in place) the repo-wide default labels
+    (currently `dependencies` for Dependabot)."""
+    return _ensure_labels(gh_repo, REPO_DEFAULT_LABELS)
 
 
 # --------------------------------------------------------------------------
@@ -1876,10 +1901,10 @@ def cmd_apply(args: argparse.Namespace) -> int:
         if not ok:
             rulesets_failed = True
 
-    labels_failed = False
+    result["labels"] = ensure_repo_default_labels(gh_repo)
     if (repo / AUTOMERGE_WORKFLOW_RELPATH).is_file():
-        result["labels"] = ensure_automerge_labels(gh_repo)
-        labels_failed = any("FAILED" in status for status in result["labels"].values())
+        result["labels"].update(ensure_automerge_labels(gh_repo))
+    labels_failed = any("FAILED" in status for status in result["labels"].values())
 
     if not app_credentials_configured(gh_repo):
         result["warnings"].append(

@@ -26,7 +26,8 @@ Applies the workspace's repo-standards doctrine to one repo at a time: the
 `.github/workflows/dependabot_manifest_check.yml` (plus its vendored
 `scripts/ci/dependabot/test_dependabot_config.py` + `requirements.txt`),
 `docs/engineering/pull-requests.md` (agent-facing `go:risk-*` label instructions,
-linked from `AGENTS.md`), and a seeded `.worktrail/policy.yaml`. The CLI
+linked from `AGENTS.md`), a seeded `.worktrail/policy.yaml`, and on `apply` the
+`dependencies` label for Dependabot plus the `go:risk-*` labels. The CLI
 (`worktrail-repo-init`) owns file generation and the GitHub API calls; this
 skill owns the git workflow
 around it (worktree, commit, PR) and the judgment calls the CLI deliberately
