@@ -166,11 +166,16 @@ skips branches/renames already done, and PUT-then-reverifies rulesets
 whether or not they already exist).
 
 If the repo's `RELEASE_NOTES_APP_ID` variable and
-`RELEASE_NOTES_APP_PRIVATE_KEY` secret aren't both already set, `apply`
-prints a warning that the scaffolded `rulesets_drift_guard.yml` will skip
-until the release-notes GitHub App is installed on the repo and those two
-credentials are configured — pass this reminder on to the user rather than
-treating it as a failure.
+`RELEASE_NOTES_APP_PRIVATE_KEY` secret aren't both already set, `apply` can
+create the missing ones when given `--release-notes-app-id` and a PEM file via
+`--release-notes-app-private-key-file` (or the `RELEASE_NOTES_APP_ID` /
+`RELEASE_NOTES_APP_PRIVATE_KEY_FILE` environment variables). The private key
+is fed to `gh secret set` on stdin and never echoed. The App installation is
+account-wide ("all repositories"), so a new repo already has the App; only the
+per-repo variable/secret remain. Without both values `apply` still prints a
+warning that the scaffolded `rulesets_drift_guard.yml` will skip until they
+are configured — pass that reminder on to the user rather than treating it as
+a failure.
 
 ## Examples
 
