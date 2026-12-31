@@ -2104,6 +2104,50 @@ class ApplyMainOnlyTests(unittest.TestCase):
         self.assertEqual(rc, 1)
         resolve.assert_not_called()
 
+    def test_apply_provisions_missing_app_credentials_from_flags(self):
+        repo = self._repo_with_rulesets(["main"])
+        args = mock.Mock(
+            repo=str(repo),
+            as_json=True,
+            release_notes_app_id="Iv23liTestApp",
+            release_notes_app_private_key_file="/tmp/test-key.pem",
+        )
+        with (
+            mock.patch.object(repo_init, "resolve_gh_repo", return_value="acme/widget"),
+            mock.patch.object(repo_init, "current_default_branch", return_value="main"),
+            mock.patch.object(
+                repo_init, "get_delete_branch_on_merge", return_value=True
+            ),
+            mock.patch.object(
+                repo_init, "apply_ruleset", return_value=(True, "updated")
+            ),
+            mock.patch.object(
+                repo_init,
+                "ensure_repo_default_labels",
+                return_value={"dependencies": "ok"},
+            ),
+            mock.patch.object(
+                repo_init, "app_credentials_configured", side_effect=[False, True]
+            ),
+            mock.patch.object(
+                repo_init,
+                "provision_app_credentials",
+                return_value={"variable": "ok", "secret": "ok"},
+            ) as provision,
+            mock.patch("builtins.print") as printed,
+        ):
+            rc = repo_init.cmd_apply(args)
+
+        self.assertEqual(rc, 0)
+        provision.assert_called_once_with(
+            "acme/widget",
+            app_id="Iv23liTestApp",
+            private_key_file="/tmp/test-key.pem",
+        )
+        result = json.loads(printed.call_args[0][0])
+        self.assertEqual(result["app_credentials"], {"variable": "ok", "secret": "ok"})
+        self.assertFalse(any("RELEASE_NOTES_APP_ID" in w for w in result["warnings"]))
+
 
 class ResolveRepoDisplayNameTests(unittest.TestCase):
     def test_no_git_remote_falls_back_to_directory_name(self):
@@ -2238,6 +2282,101 @@ class EnsureAutomergeLabelsTests(unittest.TestCase):
         self.assertEqual(calls[0][:4], ["gh", "label", "create", "dependencies"])
         self.assertEqual(calls[0][calls[0].index("--color") + 1], "0366d6")
         self.assertEqual(calls[0][calls[0].index("--repo") + 1], "acme/widget")
+
+
+class ProvisionAppCredentialsTests(unittest.TestCase):
+    def _key_file(self) -> tuple[Path, str]:
+        repo = _tmp_repo()
+        key_file = repo / "app.private-key.pem"
+        key_text = "-----BEGIN RSA PRIVATE KEY-----\nsynthetic-test-key\n"
+        key_file.write_text(key_text)
+        return key_file, key_text
+
+    def test_sets_missing_variable_and_secret_without_echoing_key(self):
+        key_file, key_text = self._key_file()
+        calls = []
+
+        def fake_run(cmd, **kw):
+            calls.append((cmd, kw))
+            joined = " ".join(cmd)
+            if joined.startswith(("gh variable list", "gh secret list")):
+                return subprocess.CompletedProcess(cmd, 0, stdout="[]", stderr="")
+            return subprocess.CompletedProcess(cmd, 0, stdout="", stderr="")
+
+        with mock.patch.object(repo_init, "_run", side_effect=fake_run):
+            result = repo_init.provision_app_credentials(
+                "acme/widget",
+                app_id="Iv23liTestApp",
+                private_key_file=str(key_file),
+            )
+
+        self.assertEqual(result, {"variable": "ok", "secret": "ok"})
+        self.assertNotIn(key_text, json.dumps(result))
+        variable_calls = [c for c in calls if c[0][:3] == ["gh", "variable", "set"]]
+        secret_calls = [c for c in calls if c[0][:3] == ["gh", "secret", "set"]]
+        self.assertEqual(len(variable_calls), 1)
+        cmd, _ = variable_calls[0]
+        self.assertEqual(
+            cmd[:4],
+            ["gh", "variable", "set", "RELEASE_NOTES_APP_ID"],
+        )
+        self.assertEqual(cmd[cmd.index("--body") + 1], "Iv23liTestApp")
+        self.assertEqual(len(secret_calls), 1)
+        self.assertEqual(
+            secret_calls[0][0][:4],
+            ["gh", "secret", "set", "RELEASE_NOTES_APP_PRIVATE_KEY"],
+        )
+        self.assertEqual(secret_calls[0][1]["input"], key_text)
+        self.assertNotIn(key_text, " ".join(secret_calls[0][0]))
+
+    def test_already_configured_credentials_are_not_rewritten(self):
+        calls = []
+
+        def fake_run(cmd, **kw):
+            calls.append(cmd)
+            joined = " ".join(cmd)
+            if joined.startswith("gh variable list"):
+                return subprocess.CompletedProcess(
+                    cmd,
+                    0,
+                    stdout=json.dumps([{"name": "RELEASE_NOTES_APP_ID"}]),
+                    stderr="",
+                )
+            if joined.startswith("gh secret list"):
+                return subprocess.CompletedProcess(
+                    cmd,
+                    0,
+                    stdout=json.dumps([{"name": "RELEASE_NOTES_APP_PRIVATE_KEY"}]),
+                    stderr="",
+                )
+            return subprocess.CompletedProcess(cmd, 0, stdout="", stderr="")
+
+        with mock.patch.object(repo_init, "_run", side_effect=fake_run):
+            result = repo_init.provision_app_credentials(
+                "acme/widget", app_id="unused", private_key_file="/unused"
+            )
+
+        self.assertEqual(result, {"variable": "already set", "secret": "already set"})
+        self.assertEqual(len(calls), 2)
+
+    def test_missing_key_file_reports_failure_without_raising(self):
+        key_file, _ = self._key_file()
+        key_file.unlink()
+
+        def fake_run(cmd, **kw):
+            if " list " in " ".join(cmd):
+                return subprocess.CompletedProcess(cmd, 0, stdout="[]", stderr="")
+            return subprocess.CompletedProcess(cmd, 0, stdout="", stderr="")
+
+        with mock.patch.object(repo_init, "_run", side_effect=fake_run):
+            result = repo_init.provision_app_credentials(
+                "acme/widget",
+                app_id="Iv23liTestApp",
+                private_key_file=str(key_file),
+            )
+
+        self.assertEqual(result["variable"], "ok")
+        self.assertIn("FAILED", result["secret"])
 
 
 class InitOpenspecTests(unittest.TestCase):

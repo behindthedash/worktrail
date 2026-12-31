@@ -28,7 +28,12 @@ an unmerged PR:
            ruleset-fleet-rollout.py), idempotently create/update the
            `dependencies` default label, and -- if the auto-merge workflow was
            scaffolded -- idempotently create/update the go:risk-*/
-           go:no-automerge labels it depends on.
+           go:no-automerge labels it depends on. Also creates the missing
+           release-notes App credentials (`RELEASE_NOTES_APP_ID` variable and
+           `RELEASE_NOTES_APP_PRIVATE_KEY` secret) when supplied via
+           `--release-notes-app-id` / `--release-notes-app-private-key-file`
+           (or `$RELEASE_NOTES_APP_ID` /
+           `$RELEASE_NOTES_APP_PRIVATE_KEY_FILE`).
 
 `propose` deliberately never auto-populates `required_status_checks` from CI
 discovery -- it reports discovered CI job display names (from
@@ -50,6 +55,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -1335,18 +1341,97 @@ def _gh_json_names(args: list[str]) -> list[str]:
     return [item.get("name") for item in data if isinstance(item, dict)]
 
 
-def app_credentials_configured(gh_repo: str) -> bool:
-    """True only if both `RELEASE_NOTES_APP_ID` (a repo variable) and
-    `RELEASE_NOTES_APP_PRIVATE_KEY` (a repo secret) are present -- the two
-    credentials the rulesets drift-guard workflow's App-token mint step needs."""
+RELEASE_NOTES_APP_ID_VAR = "RELEASE_NOTES_APP_ID"
+RELEASE_NOTES_APP_PRIVATE_KEY_SECRET = "RELEASE_NOTES_APP_PRIVATE_KEY"
+
+
+def app_credential_state(gh_repo: str) -> dict[str, bool]:
+    """Which of the two release-notes App credentials already exist on the repo."""
     variable_names = _gh_json_names(
         ["variable", "list", "--json", "name", "-R", gh_repo]
     )
     secret_names = _gh_json_names(["secret", "list", "--json", "name", "-R", gh_repo])
-    return (
-        "RELEASE_NOTES_APP_ID" in variable_names
-        and "RELEASE_NOTES_APP_PRIVATE_KEY" in secret_names
-    )
+    return {
+        "variable": RELEASE_NOTES_APP_ID_VAR in variable_names,
+        "secret": RELEASE_NOTES_APP_PRIVATE_KEY_SECRET in secret_names,
+    }
+
+
+def app_credentials_configured(gh_repo: str) -> bool:
+    """True only if both `RELEASE_NOTES_APP_ID` (a repo variable) and
+    `RELEASE_NOTES_APP_PRIVATE_KEY` (a repo secret) are present -- the two
+    credentials the rulesets drift-guard workflow's App-token mint step needs."""
+    state = app_credential_state(gh_repo)
+    return state["variable"] and state["secret"]
+
+
+def provision_app_credentials(
+    gh_repo: str,
+    *,
+    app_id: str | None = None,
+    private_key_file: str | None = None,
+) -> dict[str, str]:
+    """Set whichever release-notes App credential is missing on the repo.
+
+    Only a value supplied by the caller is written: `app_id` for the
+    `RELEASE_NOTES_APP_ID` variable and the contents of `private_key_file`
+    for the `RELEASE_NOTES_APP_PRIVATE_KEY` secret (fed via stdin so the key
+    never appears in argv or output). Never echoes the key material."""
+    state = app_credential_state(gh_repo)
+    result: dict[str, str] = {}
+    if state["variable"]:
+        result["variable"] = "already set"
+    elif app_id:
+        p = _run(
+            [
+                "gh",
+                "variable",
+                "set",
+                RELEASE_NOTES_APP_ID_VAR,
+                "-R",
+                gh_repo,
+                "--body",
+                app_id,
+            ]
+        )
+        result["variable"] = (
+            "ok" if p.returncode == 0 else f"FAILED: {p.stderr.strip()}"
+        )
+    else:
+        result["variable"] = (
+            f"missing (pass --release-notes-app-id or set ${RELEASE_NOTES_APP_ID_VAR})"
+        )
+
+    if state["secret"]:
+        result["secret"] = "already set"
+    elif private_key_file:
+        try:
+            private_key = (
+                Path(private_key_file).expanduser().read_text(encoding="utf-8")
+            )
+        except OSError as exc:
+            result["secret"] = f"FAILED to read private key file: {exc}"
+        else:
+            p = _run(
+                [
+                    "gh",
+                    "secret",
+                    "set",
+                    RELEASE_NOTES_APP_PRIVATE_KEY_SECRET,
+                    "-R",
+                    gh_repo,
+                ],
+                input=private_key,
+            )
+            result["secret"] = (
+                "ok" if p.returncode == 0 else f"FAILED: {p.stderr.strip()}"
+            )
+    else:
+        result["secret"] = (
+            "missing (pass --release-notes-app-private-key-file or set "
+            "$RELEASE_NOTES_APP_PRIVATE_KEY_FILE)"
+        )
+    return result
 
 
 # --------------------------------------------------------------------------
@@ -1906,12 +1991,25 @@ def cmd_apply(args: argparse.Namespace) -> int:
         result["labels"].update(ensure_automerge_labels(gh_repo))
     labels_failed = any("FAILED" in status for status in result["labels"].values())
 
+    credentials_failed = False
     if not app_credentials_configured(gh_repo):
-        result["warnings"].append(
-            "rulesets drift-guard workflow will skip -- install the release-notes GitHub App "
-            "on this repo and set the RELEASE_NOTES_APP_ID variable / "
-            "RELEASE_NOTES_APP_PRIVATE_KEY secret to enable it"
-        )
+        app_id = getattr(args, "release_notes_app_id", None)
+        key_file = getattr(args, "release_notes_app_private_key_file", None)
+        app_id = app_id if isinstance(app_id, str) and app_id else None
+        key_file = key_file if isinstance(key_file, str) and key_file else None
+        if app_id or key_file:
+            result["app_credentials"] = provision_app_credentials(
+                gh_repo, app_id=app_id, private_key_file=key_file
+            )
+            credentials_failed = any(
+                "FAILED" in status for status in result["app_credentials"].values()
+            )
+        if not app_credentials_configured(gh_repo):
+            result["warnings"].append(
+                "rulesets drift-guard workflow will skip -- install the release-notes GitHub App "
+                "on this repo and set the RELEASE_NOTES_APP_ID variable / "
+                "RELEASE_NOTES_APP_PRIVATE_KEY secret to enable it"
+            )
 
     if args.as_json:
         print(json.dumps(result, indent=2))
@@ -1925,6 +2023,8 @@ def cmd_apply(args: argparse.Namespace) -> int:
             print(f"  ruleset {name}: {status}")
         for name, status in result.get("labels", {}).items():
             print(f"  label {name}: {status}")
+        for name, status in result.get("app_credentials", {}).items():
+            print(f"  app credential {name}: {status}")
         for w in result["warnings"]:
             print(f"  warning: {w}")
         if branch_model != "main":
@@ -1941,6 +2041,7 @@ def cmd_apply(args: argparse.Namespace) -> int:
         or "FAILED" in str(result.get("delete_branch_on_merge", ""))
         or rulesets_failed
         or labels_failed
+        or credentials_failed
     )
     return 1 if failed else 0
 
@@ -1995,6 +2096,19 @@ def main(argv: list[str] | None = None) -> int:
         "committed rulesets",
     )
     apply_p.add_argument("--repo", required=True)
+    apply_p.add_argument(
+        "--release-notes-app-id",
+        default=os.environ.get("RELEASE_NOTES_APP_ID"),
+        help="GitHub App client ID used to create the missing RELEASE_NOTES_APP_ID "
+        "repo variable (default: $RELEASE_NOTES_APP_ID)",
+    )
+    apply_p.add_argument(
+        "--release-notes-app-private-key-file",
+        default=os.environ.get("RELEASE_NOTES_APP_PRIVATE_KEY_FILE"),
+        help="path to the GitHub App private key PEM used to create the missing "
+        "RELEASE_NOTES_APP_PRIVATE_KEY repo secret (default: "
+        "$RELEASE_NOTES_APP_PRIVATE_KEY_FILE)",
+    )
     apply_p.add_argument("--json", action="store_true", dest="as_json")
 
     args = parser.parse_args(argv)

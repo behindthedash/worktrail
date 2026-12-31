@@ -15,7 +15,7 @@ triggers:
     - go:risk
 ---
 
-You are working on **`worktrail-repo-init`**, which bootstraps/migrates a repo onto the repo-standards doctrine (`src/worktrail/onboarding/repo_init.py`). `propose` scaffolds files; `apply` makes the GitHub API calls (e.g. creating the `AUTOMERGE_LABELS` and `REPO_DEFAULT_LABELS`).
+You are working on **`worktrail-repo-init`**, which bootstraps/migrates a repo onto the repo-standards doctrine (`src/worktrail/onboarding/repo_init.py`). `propose` scaffolds files; `apply` makes the GitHub API calls (e.g. creating the `AUTOMERGE_LABELS` and `REPO_DEFAULT_LABELS`, and optionally provisioning the release-notes App `RELEASE_NOTES_APP_ID` variable / `RELEASE_NOTES_APP_PRIVATE_KEY` secret from a supplied PEM file).
 
 ## Domain purpose
 The scaffolded auto-merge workflow **fails closed**: a green PR with no `go:risk-low` / `go:risk-medium` label is never armed and sits unmerged with `mergeStateStatus: CLEAN` and no error. Nothing in an onboarded repo told agents this, so `propose` now also scaffolds an agent-facing doc and links it from `AGENTS.md`.
